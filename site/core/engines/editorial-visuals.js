@@ -1,0 +1,347 @@
+/**
+ * core/engines/editorial-visuals.js
+ * Motor de laminas editoriales organicas estilo The Economist / Stripe Press / Cubee:
+ * combina fotografia editorial de estudio con graficas vectoriales de datos reales
+ * (Mankiw, CORE Econ 2.0, INEGI y Banco de Mexico) 100% adaptables a modo oscuro y claro.
+ */
+
+function svgHeader(viewBox, label) {
+  return `<svg viewBox="${viewBox}" role="img" aria-label="${label}" class="ed-chart-svg">`;
+}
+
+const CHARTS = {
+  'core-hockey-stick': () => ({
+    kicker: 'CORE Econ 2.0 — Unidad 1 (Maddison Project)',
+    title: 'El "Palo de Hockey" de la historia económica',
+    caption: 'PIB per cápita real estimado (USD 1990 PPP, años 1000–2020). Tras siglos de crecimiento casi nulo, la revolución tecnológica dispara la productividad.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Gráfica del Palo de Hockey de CORE Econ')}
+        <defs>
+          <linearGradient id="hkArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="44" y1="184" x2="438" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="44" y1="22" x2="44" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="44" y1="140" x2="438" y2="140" stroke="var(--lab-border)" stroke-dasharray="3 4"/>
+        <line x1="44" y1="90" x2="438" y2="90" stroke="var(--lab-border)" stroke-dasharray="3 4"/>
+        <line x1="312" y1="26" x2="312" y2="184" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7"/>
+        <text x="306" y="38" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="600">Rev. Industrial (~1800)</text>
+        <path d="M 48,176 L 140,175 L 230,173 L 310,166 L 352,146 L 388,96 L 430,30 L 430,184 L 48,184 Z" fill="url(#hkArea)"/>
+        <path d="M 48,176 L 140,175 L 230,173 L 310,166 L 352,146 L 388,96 L 430,30" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 48,178 L 230,176 L 312,174 L 365,162 L 400,136 L 430,104" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="430" cy="30" r="4.5" fill="#38bdf8"/>
+        <circle cx="430" cy="104" r="4" fill="#34d399"/>
+        <text x="424" y="24" text-anchor="end" fill="#38bdf8" font-size="10.5" font-weight="700">Reino Unido / EE. UU.</text>
+        <text x="424" y="96" text-anchor="end" fill="#34d399" font-size="10.5" font-weight="700">México</text>
+        <text x="48" y="202" fill="var(--lab-muted)" font-size="10">1000</text>
+        <text x="180" y="202" fill="var(--lab-muted)" font-size="10">1400</text>
+        <text x="304" y="202" fill="var(--lab-muted)" font-size="10">1800</text>
+        <text x="412" y="202" fill="var(--lab-muted)" font-size="10">2020</text>
+        <text x="38" y="34" text-anchor="end" fill="var(--lab-muted)" font-size="9.5">$30k</text>
+        <text x="38" y="144" text-anchor="end" fill="var(--lab-muted)" font-size="9.5">$5k</text>
+      </svg>
+    `,
+  }),
+
+  'inegi-huevo-inpc': () => ({
+    kicker: 'INEGI — INPC Alimentos (Choque de oferta)',
+    title: 'Precio del huevo vs. INPC general (choque aviar)',
+    caption: 'Contraste ilustrativo con datos INPC: cuando cae la oferta de un bien básico inelástico, el precio salta mucho más que la inflación general.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Índice de precios del huevo frente a INPC general')}
+        <defs>
+          <linearGradient id="eggGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="42" y1="184" x2="438" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="42" y1="24" x2="42" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <rect x="206" y="24" width="126" height="160" fill="#fb7185" opacity="0.08"/>
+        <text x="269" y="39" text-anchor="middle" fill="#fb7185" font-size="9.8" font-weight="700">Brote Influenza Aviar (↓Oferta)</text>
+        <path d="M 48,154 L 116,150 L 184,146 L 240,86 L 298,46 L 366,78 L 430,96 L 430,184 L 48,184 Z" fill="url(#eggGrad)"/>
+        <path d="M 48,154 L 116,150 L 184,146 L 240,86 L 298,46 L 366,78 L 430,96" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 48,158 L 116,155 L 184,151 L 240,147 L 298,142 L 366,138 L 430,134" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <circle cx="298" cy="46" r="5" fill="#fb7185"/>
+        <text x="308" y="54" fill="#fb7185" font-size="10.5" font-weight="700">Huevo (+34%)</text>
+        <text x="428" y="126" text-anchor="end" fill="#34d399" font-size="10.5" font-weight="700">INPC general</text>
+        <text x="48" y="202" fill="var(--lab-muted)" font-size="10">T1</text>
+        <text x="180" y="202" fill="var(--lab-muted)" font-size="10">T2</text>
+        <text x="294" y="202" fill="var(--lab-muted)" font-size="10">Pico choque</text>
+        <text x="406" y="202" fill="var(--lab-muted)" font-size="10">Ajuste</text>
+      </svg>
+    `,
+  }),
+
+  'mankiw-laffer': () => ({
+    kicker: 'Mankiw Cap. 8 — Impuestos y eficiencia',
+    title: 'Curva de Laffer vs. Peso Muerto cuadrático',
+    caption: 'Al duplicar el impuesto t, la pérdida irrecuperable (PIE) se cuadruplica, mientras la recaudación primero sube y luego cae al contraer la base.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Curva de Laffer y crecimiento cuadrático del peso muerto')}
+        <line x1="44" y1="184" x2="438" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="44" y1="24" x2="44" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="236" y1="54" x2="236" y2="184" stroke="#fbbf24" stroke-dasharray="4 4" opacity="0.7"/>
+        <path d="M 48,184 Q 236,-64 424,184" fill="none" stroke="#fbbf24" stroke-width="2.9" stroke-linecap="round"/>
+        <path d="M 48,184 Q 246,178 424,36" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="236" cy="60" r="5" fill="#fbbf24"/>
+        <text x="236" y="45" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">Recaudación máx. (t*)</text>
+        <text x="422" y="30" text-anchor="end" fill="#fb7185" font-size="10.5" font-weight="700">Peso muerto (PIE ∝ t²)</text>
+        <text x="136" y="110" fill="#fbbf24" font-size="10">Zona normal</text>
+        <text x="304" y="138" fill="var(--lab-muted)" font-size="10">Zona prohibitiva</text>
+        <text x="434" y="202" text-anchor="end" fill="var(--lab-muted)" font-size="10">Tamaño del impuesto (t)</text>
+      </svg>
+    `,
+  }),
+
+  'mankiw-goods-matrix': () => ({
+    kicker: 'Mankiw Cap. 11 — Sector público',
+    title: 'Los 4 tipos de bienes: Excluibilidad vs. Rivalidad',
+    caption: 'Clasificar correctamente un bien define si el mercado funciona solo o si existe polizón (bienes públicos) o sobreexplotación (recursos comunes).',
+    html: `
+      <div class="ed-matrix-grid">
+        <div class="ed-m-cell" style="--mc:#38bdf8">
+          <span class="ed-m-tag">Excluible · Rival</span>
+          <strong>Bienes Privados</strong>
+          <p>Tacos, ropa, gasolina. El precio asigna eficientemente.</p>
+        </div>
+        <div class="ed-m-cell" style="--mc:#a78bfa">
+          <span class="ed-m-tag">Excluible · No Rival</span>
+          <strong>Bienes Club</strong>
+          <p>Streaming, autopista sin tráfico. Monopolio natural.</p>
+        </div>
+        <div class="ed-m-cell" style="--mc:#fbbf24">
+          <span class="ed-m-tag">No Excluible · Rival</span>
+          <strong>Recursos Comunes</strong>
+          <p>Acuíferos, pesca, aire limpio. Tragedia de los Comunes.</p>
+        </div>
+        <div class="ed-m-cell" style="--mc:#34d399">
+          <span class="ed-m-tag">No Excluible · No Rival</span>
+          <strong>Bienes Públicos</strong>
+          <p>Alumbrado, defensa, ciencia básica. Problema del polizón.</p>
+        </div>
+      </div>
+    `,
+  }),
+
+  'mankiw-cost-curves': () => ({
+    kicker: 'Mankiw Cap. 13 — Costos de producción',
+    title: 'Familia de curvas de costos en U y escala eficiente',
+    caption: 'El Costo Marginal (CMg) siempre corta al Costo Total Promedio (CTP) y al Costo Variable Promedio (CVP) exactamente en sus puntos mínimos.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Curvas de costos CMg, CTP, CVP y CFP de Mankiw Cap. 13')}
+        <line x1="44" y1="184" x2="438" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="44" y1="22" x2="44" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <path d="M 60,44 C 120,136 220,164 424,174" fill="none" stroke="var(--lab-muted)" stroke-width="1.7" stroke-dasharray="4 4"/>
+        <path d="M 66,136 C 140,166 230,152 424,96" fill="none" stroke="#34d399" stroke-width="2.3"/>
+        <path d="M 66,46 C 154,142 260,126 424,62" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
+        <path d="M 66,158 C 146,162 214,132 324,26" fill="none" stroke="#fb7185" stroke-width="2.9" stroke-linecap="round"/>
+        <circle cx="242" cy="108" r="5.5" fill="#fbbf24" stroke="var(--lab-ink)" stroke-width="1.4"/>
+        <line x1="242" y1="108" x2="242" y2="184" stroke="#fbbf24" stroke-dasharray="4 4" opacity="0.75"/>
+        <text x="330" y="32" fill="#fb7185" font-size="11" font-weight="700">CMg</text>
+        <text x="424" y="54" text-anchor="end" fill="#38bdf8" font-size="11" font-weight="700">CTP</text>
+        <text x="424" y="90" text-anchor="end" fill="#34d399" font-size="11" font-weight="700">CVP</text>
+        <text x="424" y="168" text-anchor="end" fill="var(--lab-muted)" font-size="10">CFP</text>
+        <text x="242" y="201" text-anchor="middle" fill="#fbbf24" font-size="10.2" font-weight="700">Escala eficiente (mín. CTP)</text>
+      </svg>
+    `,
+  }),
+
+  'core-lorenz-gini': () => ({
+    kicker: 'CORE Econ §5.11 — CONEVAL y OCDE',
+    title: 'Curva de Lorenz y Coeficiente de Gini (México vs. OCDE)',
+    caption: 'Cuanto más se aleja la curva de Lorenz de la diagonal de 45° (igualdad perfecta), mayor es el área A y más alto el coeficiente de Gini (México ~0.43 vs. promedio OCDE ~0.31).',
+    html: `
+      ${svgHeader('0 0 460 220', 'Curva de Lorenz y Coeficiente de Gini comparando México y promedio OCDE')}
+        <defs>
+          <linearGradient id="giniGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f472b6" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.06"/>
+          </linearGradient>
+        </defs>
+        <line x1="56" y1="184" x2="396" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="56" y1="26" x2="56" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="56" y1="184" x2="396" y2="26" stroke="var(--lab-muted)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path d="M 56,184 Q 260,174 396,26 L 56,184 Z" fill="url(#giniGrad)"/>
+        <path d="M 56,184 Q 218,154 396,26" fill="none" stroke="#34d399" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M 56,184 Q 268,176 396,26" fill="none" stroke="#f472b6" stroke-width="2.9" stroke-linecap="round"/>
+        <text x="212" y="96" fill="var(--lab-muted)" font-size="10" font-weight="600">Igualdad perfecta (45°)</text>
+        <text x="196" y="122" fill="#34d399" font-size="10.2" font-weight="700">OCDE (G ≈ 0.31)</text>
+        <text x="326" y="166" fill="#f472b6" font-size="10.5" font-weight="700">México (G ≈ 0.43)</text>
+        <text x="226" y="203" text-anchor="middle" fill="var(--lab-muted)" font-size="10">% acumulado de hogares</text>
+        <text x="48" y="34" text-anchor="end" fill="var(--lab-muted)" font-size="9.5">100%</text>
+        <text x="48" y="186" text-anchor="end" fill="var(--lab-muted)" font-size="9.5">0%</text>
+      </svg>
+    `,
+  }),
+
+  'kahneman-value': () => ({
+    kicker: 'KAHNEMAN & TVERSKY · ECONOMÍA CONDUCTUAL',
+    title: 'Función de valor: aversión a la pérdida (≈2×)',
+    caption: 'La pendiente en el cuadrante de pérdidas es aproximadamente el doble de empinada que en ganancias: perder $500 duele el doble que ganar $500.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Función de valor asimétrica de Kahneman y Tversky')}
+        <line x1="40" y1="104" x2="430" y2="104" stroke="var(--lab-border-strong)" stroke-width="1.3"/>
+        <line x1="235" y1="20" x2="235" y2="196" stroke="var(--lab-border-strong)" stroke-width="1.3"/>
+        <path d="M 235,104 C 280,64 345,46 420,40" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 235,104 C 198,158 140,180 62,190" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="335" cy="52" r="4.5" fill="#34d399"/>
+        <circle cx="135" cy="176" r="4.5" fill="#f472b6"/>
+        <line x1="335" y1="52" x2="335" y2="104" stroke="#34d399" stroke-dasharray="3 4"/>
+        <line x1="135" y1="104" x2="135" y2="176" stroke="#f472b6" stroke-dasharray="3 4"/>
+        <text x="424" y="96" text-anchor="end" fill="#34d399" font-size="10.5" font-weight="700">Ganancias (+$)</text>
+        <text x="44" y="96" fill="#f472b6" font-size="10.5" font-weight="700">Pérdidas (−$)</text>
+        <text x="342" y="48" fill="#34d399" font-size="10">+$500 → +1u</text>
+        <text x="142" y="182" fill="#f472b6" font-size="10">−$500 → −2.2u</text>
+        <text x="242" y="30" fill="var(--lab-muted)" font-size="10">Valor percibido</text>
+      </svg>
+    `,
+  }),
+
+  'inegi-pib-comp': () => ({
+    kicker: 'INEGI — Cuentas Nacionales de México',
+    title: 'Estructura del PIB por el método del gasto',
+    caption: 'Proporciones típicas de la economía mexicana (INEGI SCNM): el consumo privado (C) explica cerca de dos tercios del PIB total.',
+    html: `
+      <div class="ed-bars-box">
+        <div class="ed-bar-item">
+          <div class="ed-bar-row"><span>Consumo privado (C)</span><strong class="lab-num" style="color:#22d3ee">~68%</strong></div>
+          <div class="ed-bar-trk"><div style="width:68%;background:#22d3ee"></div></div>
+        </div>
+        <div class="ed-bar-item">
+          <div class="ed-bar-row"><span>Inversión fija bruta (I)</span><strong class="lab-num" style="color:#34d399">~23%</strong></div>
+          <div class="ed-bar-trk"><div style="width:23%;background:#34d399"></div></div>
+        </div>
+        <div class="ed-bar-item">
+          <div class="ed-bar-row"><span>Gasto de gobierno (G)</span><strong class="lab-num" style="color:#fbbf24">~11%</strong></div>
+          <div class="ed-bar-trk"><div style="width:11%;background:#fbbf24"></div></div>
+        </div>
+        <div class="ed-bar-item">
+          <div class="ed-bar-row"><span>Exportaciones netas (X − M)</span><strong class="lab-num" style="color:#fb7185">~−2%</strong></div>
+          <div class="ed-bar-trk"><div style="width:5%;background:#fb7185"></div></div>
+        </div>
+      </div>
+    `,
+  }),
+
+  'inegi-enoe-informal': () => ({
+    kicker: 'INEGI — ENOE México (Mercado laboral)',
+    title: 'Desocupación abierta vs. Informalidad laboral',
+    caption: 'Error clásico de lectura de prensa: una tasa de desempleo de ~2.7% en México no equivale a pleno empleo formal cuando más de la mitad trabaja en informalidad.',
+    html: `
+      ${svgHeader('0 0 460 210', 'Comparación de desocupación abierta e informalidad laboral en México según INEGI ENOE')}
+        <line x1="36" y1="168" x2="426" y2="168" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <rect x="74" y="156" width="84" height="12" rx="5" fill="#22d3ee"/>
+        <text x="116" y="146" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="700">2.7%</text>
+        <text x="116" y="186" text-anchor="middle" fill="var(--lab-muted)" font-size="10.5">Desocupación</text>
+        <rect x="200" y="96" width="84" height="72" rx="8" fill="#34d399" opacity="0.82"/>
+        <text x="242" y="86" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">45.5%</text>
+        <text x="242" y="186" text-anchor="middle" fill="var(--lab-muted)" font-size="10.5">Empleo formal</text>
+        <rect x="326" y="38" width="84" height="130" rx="8" fill="#fb7185" opacity="0.88"/>
+        <text x="368" y="28" text-anchor="middle" fill="#fb7185" font-size="14" font-weight="700">54.5%</text>
+        <text x="368" y="186" text-anchor="middle" fill="var(--lab-muted)" font-size="10.5">Informalidad (TIL1)</text>
+      </svg>
+    `,
+  }),
+
+  'banxico-inflacion-tasa': () => ({
+    kicker: 'Banco de México e INEGI (2019–2025)',
+    title: 'Inflación general (INPC) vs. Tasa Objetivo Banxico',
+    caption: 'Ante el repunte inflacionario de 2022 (pico ~8.7%), Banxico elevó su tasa hasta 11.25% para anclar expectativas hacia la meta de 3% ± 1%.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Serie histórica de inflación INPC frente a tasa objetivo de Banxico 2019-2025')}
+        <line x1="42" y1="184" x2="438" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="42" y1="22" x2="42" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <rect x="42" y="132" width="396" height="24" fill="#34d399" opacity="0.12"/>
+        <text x="434" y="147" text-anchor="end" fill="#34d399" font-size="9.5" font-weight="600">Banda meta Banxico (3% ± 1%)</text>
+        <path d="M 52,90 L 114,132 L 176,120 L 238,56 L 300,36 L 362,48 L 424,68" fill="none" stroke="#fbbf24" stroke-width="2.9" stroke-linecap="round"/>
+        <path d="M 52,146 L 114,142 L 176,104 L 238,68 L 300,118 L 362,126 L 424,132" fill="none" stroke="#fb7185" stroke-width="2.7" stroke-linecap="round"/>
+        <circle cx="300" cy="36" r="4.5" fill="#fbbf24"/>
+        <circle cx="238" cy="68" r="4.5" fill="#fb7185"/>
+        <text x="300" y="27" text-anchor="middle" fill="#fbbf24" font-size="10.2" font-weight="700">Tasa Banxico 11.25%</text>
+        <text x="234" y="60" text-anchor="end" fill="#fb7185" font-size="10.2" font-weight="700">INPC 8.7%</text>
+        <text x="52" y="202" fill="var(--lab-muted)" font-size="10">2019</text>
+        <text x="114" y="202" fill="var(--lab-muted)" font-size="10">2020</text>
+        <text x="176" y="202" fill="var(--lab-muted)" font-size="10">2021</text>
+        <text x="238" y="202" fill="var(--lab-muted)" font-size="10">2022</text>
+        <text x="300" y="202" fill="var(--lab-muted)" font-size="10">2023</text>
+        <text x="362" y="202" fill="var(--lab-muted)" font-size="10">2024</text>
+        <text x="424" y="202" text-anchor="end" fill="var(--lab-muted)" font-size="10">2025</text>
+      </svg>
+    `,
+  }),
+
+  'banxico-superpeso': () => ({
+    kicker: 'Banxico — Tipo de cambio FIX (MXN / USD)',
+    title: 'Ciclo del peso: choque 2020, "Superpeso" y ajuste',
+    caption: 'El diferencial de tasas Banxico–Fed y las remesas/nearshoring apreciaron el peso en 2023–2024; recuerda que un peso más fuerte abarata importaciones y presiona exportaciones.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Trayectoria del tipo de cambio MXN por USD 2020-2025')}
+        <defs>
+          <linearGradient id="fxArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="42" y1="184" x2="438" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="42" y1="22" x2="42" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <path d="M 52,44 L 126,96 L 200,104 L 274,136 L 348,154 L 424,96 L 424,184 L 52,184 Z" fill="url(#fxArea)"/>
+        <path d="M 52,44 L 126,96 L 200,104 L 274,136 L 348,154 L 424,96" fill="none" stroke="#22d3ee" stroke-width="2.9" stroke-linecap="round"/>
+        <circle cx="52" cy="44" r="4.5" fill="#fb7185"/>
+        <circle cx="348" cy="154" r="5" fill="#34d399"/>
+        <text x="60" y="42" fill="#fb7185" font-size="10.2" font-weight="700">$24.5 (COVID)</text>
+        <text x="346" y="172" text-anchor="middle" fill="#34d399" font-size="10.2" font-weight="700">~$16.6 (Superpeso)</text>
+        <text x="424" y="86" text-anchor="end" fill="#22d3ee" font-size="10.2" font-weight="700">~$19–20</text>
+        <text x="52" y="202" fill="var(--lab-muted)" font-size="10">2020</text>
+        <text x="126" y="202" fill="var(--lab-muted)" font-size="10">2021</text>
+        <text x="200" y="202" fill="var(--lab-muted)" font-size="10">2022</text>
+        <text x="274" y="202" fill="var(--lab-muted)" font-size="10">2023</text>
+        <text x="348" y="202" fill="var(--lab-muted)" font-size="10">2024</text>
+        <text x="424" y="202" text-anchor="end" fill="var(--lab-muted)" font-size="10">2025</text>
+      </svg>
+    `,
+  }),
+};
+
+/**
+ * Renderiza una lamina editorial (foto, grafica de datos o duo asimetrico foto + grafica)
+ * fusionada de forma organica al tema del laboratorio.
+ */
+export function renderEditorialVisual(spec) {
+  if (!spec) return '';
+  const chartData = spec.chart && CHARTS[spec.chart] ? CHARTS[spec.chart]() : null;
+
+  const photoHtml = spec.image
+    ? `
+      <figure class="ed-plate ed-plate-photo">
+        <div class="ed-photo-frame">
+          <img src="${spec.image}" alt="${spec.imageAlt || spec.photoTitle || 'Ilustración editorial'}" loading="lazy" decoding="async">
+          <div class="ed-photo-scrim"></div>
+          ${spec.photoBadge ? `<span class="ed-photo-badge">${spec.photoBadge}</span>` : ''}
+        </div>
+        <figcaption class="ed-plate-cap">
+          <strong>${spec.photoTitle || ''}</strong>
+          <span>${spec.photoCaption || ''}</span>
+        </figcaption>
+      </figure>
+    `
+    : '';
+
+  const chartHtml = chartData
+    ? `
+      <figure class="ed-plate ed-plate-chart">
+        <div class="ed-plate-kicker">${chartData.kicker}</div>
+        <div class="ed-plate-title">${chartData.title}</div>
+        <div class="ed-plate-body">${chartData.html}</div>
+        <figcaption class="ed-plate-cap"><span>${chartData.caption}</span></figcaption>
+      </figure>
+    `
+    : '';
+
+  if (photoHtml && chartHtml) {
+    return `<div class="ed-visual-duo">${photoHtml}${chartHtml}</div>`;
+  }
+  return `<div class="ed-visual-single">${photoHtml || chartHtml}</div>`;
+}

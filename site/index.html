@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superlaboratorios de Economía · Microeconomía y Macroeconomía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./core/base.css">
+  <link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+  <header class="portal-hero">
+    <div class="portal-wrap">
+      <span class="portal-pill">
+        <span class="portal-pill-idx">CIDE O2026</span>
+        <span>Introducción a la Economía · Mankiw · CORE Econ 2.0 · INEGI · Banxico</span>
+      </span>
+      <h1>
+        <span class="h1-dim">Dos superlaboratorios interactivos —</span>
+        <span class="h1-focus">piensa, modela y domina la economía.</span>
+      </h1>
+      <p class="portal-lead">
+        Estudia Microeconomía y Macroeconomía Básica con simuladores animados a 60 FPS, Formularios Maestros en KaTeX con ejemplos resueltos, láminas de datos reales de México, casos <em>Mundo Real → Modelo</em>, tablas editables, flashcards y exámenes cronometrados de 20 preguntas.
+      </p>
+    </div>
+  </header>
+
+  <main class="portal-wrap portal-main">
+    <section class="portal-grid" id="catalog-grid">
+      <article class="lab-card" style="--card-c:#38bdf8">
+        <a class="card-cover" href="./labs/superlab-microeconomia/index.html" aria-label="Abrir Superlaboratorio de Microeconomía Básica">
+          <img src="./labs/superlab-microeconomia/assets/hero-micro.jpg" alt="Escultura 3D de equilibrio microeconómico" loading="eager">
+          <div class="card-cover-scrim"></div>
+          <span class="card-float-pill"><span class="chip-bar" style="background:#34d399"></span>5 Simuladores 60 FPS</span>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag" style="color:#38bdf8">Bloques A–F · Microeconomía</span>
+            <span class="card-badge">16 fórmulas KaTeX · Examen 20 preguntas</span>
+          </div>
+          <h2>Superlaboratorio de Microeconomía Básica</h2>
+          <p>
+            FPP y ventaja comparativa, oferta/demanda e impuestos, comercio y aranceles, externalidades de Pigou y monopolio, junto a 3 tablas CIDE editables, 5 casos reales de México/Harford, 18 flashcards activas y diagnóstico de puntos débiles.
+          </p>
+          <div class="card-foot">
+            <a class="card-cta" href="./labs/superlab-microeconomia/index.html">Abrir Microeconomía →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="lab-card" style="--card-c:#22d3ee">
+        <a class="card-cover" href="./labs/superlab-macroeconomia/index.html" aria-label="Abrir Superlaboratorio de Macroeconomía Básica">
+          <img src="./labs/superlab-macroeconomia/assets/hero-macro.jpg" alt="Escultura 3D de ciclos macroeconómicos" loading="eager">
+          <div class="card-cover-scrim"></div>
+          <span class="card-float-pill"><span class="chip-bar" style="background:#22d3ee"></span>4 Simuladores 60 FPS</span>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag" style="color:#22d3ee">Bloques G–J · Macroeconomía</span>
+            <span class="card-badge">11 fórmulas KaTeX · Examen 20 preguntas</span>
+          </div>
+          <h2>Superlaboratorio de Macroeconomía Básica</h2>
+          <p>
+            OA–DA y estanflación, Fondos Prestables y <em>crowding out</em>, Banxico y multiplicador monetario, y Economía Abierta con tipo de cambio real, junto a 2 tablas macro CIDE, 4 casos de México, 16 flashcards activas y mapa de debilidades.
+          </p>
+          <div class="card-foot">
+            <a class="card-cta" href="./labs/superlab-macroeconomia/index.html">Abrir Macroeconomía →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="portal-features">
+      <div class="feat-tile">
+        <strong>Animación 60 FPS en cada modelo</strong>
+        <p>Los 9 simuladores (5 de Micro y 4 de Macro) trazan cada curva paso a paso con narrativa y fórmulas vivas.</p>
+      </div>
+      <div class="feat-tile">
+        <strong>Formulario Maestro en KaTeX</strong>
+        <p>27 ecuaciones clave con traducción en lenguaje matemático, ejemplo numérico resuelto y guía de combinación.</p>
+      </div>
+      <div class="feat-tile">
+        <strong>Simulacro Real de 20 preguntas</strong>
+        <p>Examen cronometrado (30, 45 o 60 min) mezclando teoría y cálculo numérico, con diagnóstico por bloque.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Esqueleto estatico oculto para que Netlify Forms detecte automaticamente el formulario de feedback -->
+  <form name="lab-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="lab-feedback">
+    <input name="bot-field">
+    <input name="lab">
+    <input name="section">
+    <input name="kind">
+    <input name="clarity">
+    <textarea name="message"></textarea>
+  </form>
+</body>
+</html>

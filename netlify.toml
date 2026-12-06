@@ -1,0 +1,20 @@
+# Configuracion de despliegue estatico directo en Netlify (cero build / cero node_modules)
+[build]
+  publish = "site"
+
+# Cabeceras de rendimiento y seguridad para laboratorios interactivos
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/core/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/labs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=600"

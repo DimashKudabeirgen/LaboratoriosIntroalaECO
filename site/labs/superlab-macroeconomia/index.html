@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superlaboratorio de Macroeconomía Básica · CIDE Otoño 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../../core/base.css">
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-in">
+      <a class="brand-chip" href="../../index.html">
+        <span class="brand-emblem">M</span>
+        <span>Superlaboratorio · Macroeconomía</span>
+      </a>
+      <div class="nav-pill-group">
+        <a class="glass-pill-btn" href="../superlab-microeconomia/index.html">← Ir a Microeconomía</a>
+        <button type="button" class="glass-pill-btn" id="sound-toggle">🔊 Sonido</button>
+        <button type="button" class="glass-pill-btn" id="theme-toggle">Modo claro</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-band" id="inicio">
+    <div class="hero-in">
+      <div>
+        <span class="crumb-pill">
+          <span class="crumb-idx">CIDE O2026</span>
+          <span>Bloques G–J · Mankiw Caps. 23–34 + CORE 2.0 Macro + Banxico</span>
+        </span>
+        <h1 class="hero-title">
+          <span class="hero-title-dim">PIB, inflación, dinero y ciclos —</span>
+          <span class="hero-title-focus">lee la economía entera sin confundir nominal con real.</span>
+        </h1>
+        <p class="hero-lead">
+          El laboratorio macro completo rumbo al Examen Final acumulativo: 4 simuladores animados a 60 FPS (OA–DA, Fondos Prestables, Banxico y Tipo de Cambio), traductor <em>Mundo Real → Modelo</em> con casos de México, 2 tablas CIDE, 16 flashcards activas y mapa de puntos débiles.
+        </p>
+        <div class="block-strip" id="hero-blocks"></div>
+        <div class="hero-actions">
+          <a class="btn-solid-pill" href="#simuladores">Explorar 4 simuladores macro</a>
+          <a class="btn-frosted-pill" href="#estudio" data-jump-tab="mundoreal">Mundo Real → Modelo</a>
+          <a class="btn-frosted-pill" href="#estudio" data-jump-tab="flashcards">Flashcards (16)</a>
+        </div>
+      </div>
+      <div class="hero-toy" id="hero-toy"></div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section id="simuladores">
+      <div class="sec-head-block">
+        <span class="crumb-pill">
+          <span class="crumb-idx">01</span>
+          <span>Cabina Macroeconómica Multi-Modelo · 60 FPS</span>
+        </span>
+        <h2 class="sec-title"><span class="dim">Simula choques reales y </span>políticas de estabilización</h2>
+        <p class="sec-lead">Explora OA–DA, crowding out fiscal, operaciones de Banxico y tipo de cambio real con animaciones paso a paso a 60 FPS.</p>
+      </div>
+
+      <div class="ed-sub-label">Selecciona un modelo macro (4)</div>
+      <div class="model-switcher" id="model-switcher"></div>
+
+      <div class="lab-stage">
+        <div class="stage-canvas-card">
+          <div class="lab-fig" style="padding:12px 12px 0">
+            <svg id="macro-svg" role="img" aria-label="Simulador interactivo de macroeconomía"></svg>
+          </div>
+          <div id="macro-player"></div>
+        </div>
+        <aside>
+          <div class="panel-card" id="macro-controls"></div>
+        </aside>
+      </div>
+
+      <div id="macro-kpis"></div>
+    </section>
+
+    <section id="estudio">
+      <div class="sec-head-block">
+        <span class="crumb-pill">
+          <span class="crumb-idx">02</span>
+          <span>Entrenamiento Cognitivo y Evaluación Final CIDE</span>
+        </span>
+        <h2 class="sec-title"><span class="dim">Del dato al diagnóstico — </span>teoría, casos y examen final</h2>
+        <p class="sec-lead">Domina cuentas nacionales, dinero, inflación y ciclos combinando teoría formal, casos reales de México, tablas macro y simulacro acumulativo.</p>
+      </div>
+      <div class="subtabs-wrap">
+        <div class="subtabs" role="tablist" aria-label="Pestañas de macroeconomía">
+          <button type="button" role="tab" data-tab="teoria" class="is-active"><span>Teoría Pura</span><span class="tab-badge">G–J</span></button>
+          <button type="button" role="tab" data-tab="formulario"><span>Formulario</span><span class="tab-badge">11</span></button>
+          <button type="button" role="tab" data-tab="mundoreal"><span>Mundo Real</span><span class="tab-badge">4</span></button>
+          <button type="button" role="tab" data-tab="tablas"><span>Tablas</span><span class="tab-badge">2</span></button>
+          <button type="button" role="tab" data-tab="flashcards"><span>Flashcards</span><span class="tab-badge">16</span></button>
+          <button type="button" role="tab" data-tab="practica"><span>Examen</span></button>
+          <button type="button" role="tab" data-tab="diagnostico"><span>Debilidades</span></button>
+        </div>
+      </div>
+      <div id="tab-stage"></div>
+      <div id="feedback-mount"></div>
+    </section>
+  </main>
+
+  <nav class="floating-dock" aria-label="Navegación rápida">
+    <a href="#inicio" class="is-active" data-dock="inicio">Inicio</a>
+    <a href="#simuladores" data-dock="sim">Simuladores</a>
+    <a href="#estudio" data-dock="fm" data-jump-tab="formulario">Formulario</a>
+    <a href="#estudio" data-dock="mr" data-jump-tab="mundoreal">Mundo Real</a>
+    <a href="#estudio" data-dock="fc" data-jump-tab="flashcards">Flashcards</a>
+    <a href="#estudio" data-dock="ex" data-jump-tab="practica">Examen</a>
+  </nav>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

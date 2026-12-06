@@ -1,0 +1,47 @@
+{
+  "syllabus_pages": 16,
+  "tareas_examenes": [
+    {
+      "file": "2_Tarea_Sesiones_4-6.pdf",
+      "pages": 3,
+      "visual_pages": [
+        {
+          "page": 3,
+          "imgs": 0,
+          "drawings": 25,
+          "chars": 1638
+        }
+      ]
+    },
+    {
+      "file": "3_Tarea_Sesiones_7_9.pdf",
+      "pages": 4,
+      "visual_pages": []
+    },
+    {
+      "file": "4_Tarea_Sesiones_10_12_Mercados_y_bienestar.pdf",
+      "pages": 4,
+      "visual_pages": []
+    },
+    {
+      "file": "5_Tarea_Sesiones_13_14__El_sector_público.pdf",
+      "pages": 3,
+      "visual_pages": []
+    },
+    {
+      "file": "BloqueE_Tarea.pdf",
+      "pages": 5,
+      "visual_pages": []
+    },
+    {
+      "file": "Examen_Parcial2_O2026_A.pdf",
+      "pages": 15,
+      "visual_pages": []
+    },
+    {
+      "file": "Examen_Parcial2_O2026_B.pdf",
+      "pages": 15,
+      "visual_pages": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Fuentes pesadas e imagenes crudas (no subir libros PDF con derechos de autor ni escaneos pesados a GitHub)
+fuentes/**/*.pdf
+fuentes/**/*.png
+fuentes/**/*.jpg
+fuentes/**/*.jpeg
+fuentes/**/*.webp
+fuentes/**/visual-pages/
+fuentes/**/photos/
+
+# Exportaciones locales de un solo HTML (regenerables con tools/export_single_html.py)
+exports/
+
+# Entornos y caches locales
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
