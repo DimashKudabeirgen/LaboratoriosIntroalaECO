@@ -286,43 +286,43 @@ export const TEORIA_BLOQUES = [
     blockId: 'F',
     color: '#f472b6',
     sessions: 'Sesión 18',
-    tags: ['Sesión 18', 'Mankiw Caps. 19–20', 'CORE §5.11–5.12', 'Esquivel & Lustig'],
-    title: 'Desigualdad, pobreza multidimensional y movilidad en México',
+    tags: ['Sesión 18', 'Lectura Oficial 2026', 'Mankiw Caps. 19–20', 'CORE §5.11–5.12 · INEGI 2025/26'],
+    title: 'Desigualdad, pobreza multidimensional (INEGI), movilidad y redistribución',
     coreIdea:
-      'Un mismo PIB per cápita puede esconder distribuciones radicalmente distintas. Evaluar bienestar exige mirar la <strong>curva de Lorenz</strong>, el <strong>coeficiente de Gini</strong>, las carencias multidimensionales (CONEVAL) y la movilidad intergeneracional.',
+      'La <em>desigualdad</em> mide cómo se reparte el total (Lorenz y Gini); la <em>pobreza</em> mide quién queda por debajo de un umbral. Desde <strong>julio de 2025 desapareció el CONEVAL y el INEGI mide oficialmente la pobreza multidimensional</strong> en México.',
     points: [
-      '<strong>Curva de Lorenz y Gini:</strong> el Gini mide el área entre la diagonal de igualdad perfecta y la curva de Lorenz dividida entre el triángulo total: \\(G = 0\\) (igualdad total) a \\(G = 1\\) (máxima concentración).',
-      '<strong>Cuidado al medir desigualdad:</strong> el ingreso de un solo año exagera la desigualdad de largo plazo por el <em>ciclo de vida</em> y choques transitorios; pero las encuestas de hogares también suelen subreportar los ingresos del 1% más rico (Esquivel 2015).',
-      '<strong>Filosofía distributiva y política fiscal:</strong> utilitarismo (maximizar suma de utilidades) vs. <strong>Rawls maximin</strong> (maximizar el bienestar de quien está peor, aceptando desigualdades solo si benefician al menos aventajado) vs. liberalismo procedimental.',
+      '<strong>Curva de Lorenz, Gini y Factor CORE:</strong> \\(G_{\\text{Lorenz}} = \\frac{A}{A+B} = 2A\\), mientras \\(G_{\\text{CORE}} = G_{\\text{Lorenz}}\\cdot\\frac{n}{n-1}\\). En 2024 INEGI reporta <strong>0.391</strong> (hogares; vs. 0.450 contable sin transferencias) y Banco Mundial <strong>42.6</strong> (por persona). El Gini es invariante a escala (impuestos proporcionales no lo cambian) y calla sobre distancias absolutas (Lustig 2020).',
+      '<strong>Pobreza INEGI 2024–2026:</strong> pobreza bajó de 36.3% a <strong>29.6%</strong> (extrema 5.3%), pero subió <em>vulnerables por carencias</em> a <strong>32.2%</strong> y 48.2% carece de seguridad social. Líneas urbanas sep 2026: LPI $4,951.66 y LPEI $2,590.61 (deben coexistir 3+ carencias para pobreza extrema).',
+      '<strong>Movilidad, selección y 3 filosofías:</strong> corregir por selección positiva eleva la brecha salarial de género observada en México de 6.1% a <strong>26%</strong> (Arceo-Gómez &amp; Campos-Vázquez 2014). Para redistribuir contrasta <strong>Utilitarismo</strong> y <strong>Rawls maximin</strong> (sustantivos) frente al <strong>Libertarismo de Nozick</strong> (procedimental).',
     ],
-    formulaRole: 'Coeficiente de Gini geométrico e incidencia fiscal redistributiva',
-    formulaTex: '$$G = \\frac{A}{A + B} = 2A \\in [0, 1]$$',
+    formulaRole: 'Coeficiente de Gini (Lorenz vs. CORE) e incidencia fiscal redistributiva',
+    formulaTex: '$$G_{\\text{Lorenz}} = \\frac{A}{A + B} = 2A \\qquad G_{\\text{CORE}} = G_{\\text{Lorenz}} \\cdot \\frac{n}{n - 1}$$',
     formulas: [
       {
-        name: 'Coeficiente de Gini geométrico',
-        when: 'Para resumir la concentración del ingreso a partir de la curva de Lorenz',
-        tex: '$$G = \\frac{A}{A + B} = 2A \\qquad \\text{con } A + B = \\frac{1}{2}$$',
+        name: 'Coeficiente de Gini por trapecios y corrección CORE',
+        when: 'Para resumir la concentración del ingreso y evitar comparar fórmulas incompatibles',
+        tex: '$$G_{\\text{Lorenz}} = \\frac{A}{A + B} = 2A, \\qquad G_{\\text{CORE}} = G_{\\text{Lorenz}} \\cdot \\frac{n}{n - 1}$$',
         mathLang:
-          'Razón entre el área \\(A\\) (brecha entre la diagonal de 45° y la curva de Lorenz) y el área total del triángulo inferior (\\(A+B = 0.5\\)). A mayor curvatura, mayor desigualdad.',
+          'Razón entre el área \\(A\\) (brecha entre la diagonal de 45° y la curva de Lorenz) y el triángulo inferior (0.5). Si comparas un estudio de \\(n=10\\) grupos hecho con CORE (0.43) con INEGI, ajusta \\(0.43 \\times 9/10 = 0.387\\).',
         example:
-          'Si el área bajo la curva de Lorenz es \\(B = 0.285\\), entonces \\(A = 0.5 - 0.285 = 0.215\\) y el Gini es \\(G = 2(0.215) = 0.43\\) (nivel aproximado de México en la ENIGH).',
+          'Con 5 hogares (2, 3, 5, 6, 24): \\(B = 0.265 \\Rightarrow A = 0.235 \\Rightarrow G = 0.47\\). En México ENIGH 2024, \\(G = 0.391\\) por hogares.',
       },
       {
-        name: 'Efecto redistributivo neto de la política fiscal',
+        name: 'Efecto redistributivo y propiedades del Gini',
         when: 'Para evaluar si impuestos + transferencias reducen realmente la desigualdad',
         tex: '$$\\Delta G_{\\text{fiscal}} = G_{\\text{mercado}} - G_{\\text{disponible}}$$',
         mathLang:
-          'Diferencia entre el Gini antes de la acción del Estado (ingreso de mercado) y después de impuestos directos e indirectos más transferencias monetarias (Lustig 2020).',
+          'Un impuesto proporcional no altera el Gini; los impuestos progresivos o transferencias focalizadas sí lo reducen (Lustig 2020), aunque contabilidad no equivale a causalidad conductual.',
         example:
-          'En la OCDE promedio \\(G\\) baja de \\(0.47\\) a \\(0.31\\) (\\(\\Delta G = 0.16\\)); en México la reducción fiscal antes de transferencias en especie es mucho menor (\\(\\approx 0.03\\text{–}0.04\\) puntos).',
+          'En la OCDE promedio \\(G\\) baja de \\(0.47\\) a \\(0.31\\); en México ENIGH 2024 las transferencias mueven el cálculo contable de \\(0.450\\) a \\(0.391\\).',
       },
     ],
     combinationNote:
-      '<strong>Lectura rigurosa de datos (Esquivel + CONEVAL):</strong> combina siempre el Gini (desigualdad relativa en toda la distribución) con la razón de ingresos \\(D_{10}/D_1\\) y la pobreza multidimensional (ingreso + carencias sociales), porque el Gini puede bajar ligeramente incluso si el ingreso del 1% superior está subreportado en encuestas.',
+      '<strong>Lectura rigurosa de datos (Lectura 2026 + INEGI):</strong> recuerda que duplicar todos los ingresos reduce la pobreza absoluta, pero deja intactos el Gini y la pobreza relativa; además no resuelve por sí solo carencias sociales como seguridad social (48.2%).',
     pluralNote:
-      '<strong>Lustig (2020) &amp; CONEVAL:</strong> en México y América Latina, la política fiscal antes de transferencias redistribuye mucho menos que en la OCDE; evaluar un impuesto exige mirar la <em>incidencia fiscal neta</em> (impuestos pagados menos transferencias y servicios recibidos).',
-    coreLink: { label: 'CORE 2.0 Micro · §5.11 Desigualdad', url: 'https://books.core-econ.org/the-economy/microeconomics/es/0-3-contents.html' },
+      '<strong>INEGI vs. CONEVAL (reforma dic 2024 / jul 2025) &amp; Lustig (2020):</strong> aunque la serie 2018–2024 mantiene continuidad metodológica bajo el INEGI, el debate institucional contrapone economías de escala estadísticas contra la independencia técnica de un evaluador autónomo separado.',
+    coreLink: { label: 'CORE 2.0 Micro · §5.11–5.12 Desigualdad', url: 'https://books.core-econ.org/the-economy/microeconomics/es/0-3-contents.html' },
     simId: 'market',
-    visual: { chart: 'core-lorenz-gini' },
+    visual: { chart: 'inegi-pobreza-2024' },
   },
 ];

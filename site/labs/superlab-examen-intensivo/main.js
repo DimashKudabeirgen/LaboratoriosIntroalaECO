@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <ul class="theory-points">
             ${b.points.map((p) => `<li>${p}</li>`).join('')}
           </ul>
+          ${b.classNote ? `<div class="class-note-box" style="--blk-c:${b.color}"><span class="class-note-tag">Apuntes de clase</span><div class="class-note-body">${b.classNote}</div></div>` : ''}
           ${b.visual ? renderEditorialVisual(b.visual) : ''}
           ${renderBlockFormulaVault(b)}
           <div class="plural-box">${b.pluralNote}</div>

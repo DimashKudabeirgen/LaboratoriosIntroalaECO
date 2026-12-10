@@ -1,6 +1,6 @@
 /**
  * superlab-examen-intensivo/content/flashcards.js
- * 24 Flashcards de recuperacion activa (4 por bloque E1-E6) alineadas al examen.
+ * 32 Flashcards de recuperacion activa (E1-E6 + Lectura Desigualdad, Apuntes, Tarea 7 y Solucionarios Parcial 2).
  */
 
 export const FLASHCARDS_EXAM = [
@@ -153,5 +153,54 @@ export const FLASHCARDS_EXAM = [
     front: 'Un bono rinde \\(i = 10\\%\\) nominal cuando \\(\\pi = 12\\%\\). Calcula la tasa real exacta de Fisher, identifica quién gana y resume el hallazgo de S. Stantcheva (Vídeo U4).',
     back: '\\(r = \\frac{1.10}{1.12} - 1 = -1.79\\%\\) (negativa → <strong>gana el deudor</strong> y pierde el acreedor). Stantcheva explica que la gente odia la inflación porque atribuye sus alzas salariales a su mérito y ve la subida de precios como un recorte injusto.',
     trap: 'Con inflación alta (ej. 25%), la aproximación \\(i - \\pi\\) se desvía bastante de la fórmula exacta.',
+  },
+  // +8 Flashcards Oficiales (Lectura Desigualdad 2026, Apuntes de Clase, Tarea 7 y Parcial 2)
+  {
+    id: 'exfc-7a', blockId: 'E1', tag: 'E1 · Solucionario Parcial 2A',
+    front: 'Según el solucionario oficial del Parcial 2A, ¿en qué casilla exacta de CORE §10.7 cae el transporte público urbano, y cuál es un bien público puro NO estatal?',
+    back: 'El transporte público cae en <strong>bienes públicos congestionables</strong> (es excluible por tarifa y parcialmente rival en hora pico). Un bien público puro no estatal es el conocimiento (ej. saber que lavarse las manos evita infecciones).',
+    trap: 'El crédito completo exige nombrar exclusión y rivalidad, nunca responder solo "porque lo opera el gobierno".',
+  },
+  {
+    id: 'exfc-7b', blockId: 'E2', tag: 'E2 · Apuntes (Mankiw vs. CORE)',
+    front: 'En tus apuntes de clase: (a) ¿qué condiciones adicionales exige CORE Econ frente a Mankiw para un mercado competitivo? y (b) ¿cuándo coincide \\(IP = P\\) vs. \\(IMg = P\\)?',
+    back: '(a) Además de precio único y muchos agentes con libre entrada, CORE exige <strong>ausencia de externalidades</strong> y <strong>contratos completos</strong>. (b) \\(IP = P\\) vale <em>siempre</em>; \\(IMg = P\\) vale <em>solo</em> para empresas competitivas.',
+    trap: 'Si una firma tiene poder de mercado, \\(IP = P\\) sigue siendo cierto, pero \\(IMg < P\\) (ej. el caso de clase \\(IMg = -92\\)).',
+  },
+  {
+    id: 'exfc-7c', blockId: 'E4', tag: 'E4 · CONEVAL → INEGI (2025)',
+    front: 'Desde 2025, ¿qué institución mide oficialmente la pobreza multidimensional en México, y cuál es la diferencia entre el Gini 2024 del INEGI (0.391) y el del Banco Mundial (42.6)?',
+    back: 'Desde julio de 2025 el <strong>INEGI</strong> asumió la medición tras extinguirse el CONEVAL. El Gini 2024 de INEGI (0.391) ordena <strong>hogares</strong> por ingreso del hogar; el del Banco Mundial (42.6) usa <strong>ingreso por persona</strong> armonizado.',
+    trap: 'Ambos números son correctos para 2024; solo no son comparables directamente entre sí.',
+  },
+  {
+    id: 'exfc-7d', blockId: 'E4', tag: 'E4 · Factor CORE & 3 Propiedades',
+    front: '¿Cómo se relacionan \\(\\mathrm{Gini}_{\\text{CORE}}\\) y \\(\\mathrm{Gini}_{\\text{Lorenz}}\\), y qué pasa con el Gini si: (a) cobras 20% a todos o (b) sumas +$2,000 a todos?',
+    back: '\\(\\mathrm{Gini}_{\\text{CORE}} = \\mathrm{Gini}_{\\text{Lorenz}} \\cdot \\frac{n}{n-1}\\). (a) Un impuesto proporcional de 20% <strong>no cambia el Gini</strong> (invariante a escala); (b) sumar una cantidad fija a todos sí <strong>baja</strong> el Gini.',
+    trap: 'Con municipios pequeños (ej. 10 grupos, Gini CORE = 0.43), multiplica por \\(9/10 = 0.387\\) antes de comparar con INEGI.',
+  },
+  {
+    id: 'exfc-7e', blockId: 'E4', tag: 'E4 · Trampa Hogar E & Selección',
+    front: '(a) Un hogar urbano gana $2,400 por persona (< LPEI $2,590.61) con 1 carencia: ¿es pobreza extrema? (b) ¿Por qué corregir por selección sube la brecha de género en México de 6.1% a 26%?',
+    back: '(a) <strong>No:</strong> es pobreza <strong>moderada</strong> (la extrema exige además 3+ carencias). (b) Por <strong>selección positiva</strong> (Arceo-Gómez & Campos-Vázquez 2014): las mujeres empleadas tienen rasgos asociados a salarios mayores que el promedio femenino.',
+    trap: 'Estar debajo de la canasta alimentaria (LPEI) no basta por sí solo para ser pobre extremo en México.',
+  },
+  {
+    id: 'exfc-7f', blockId: 'E4', tag: 'E4 · 3 Filosofías (Mankiw Cap. 20)',
+    front: 'Clasifica en criterio de resultado (sustantivo) o de proceso (procedimental) las 3 filosofías redistributivas: Utilitarismo, Rawls y Libertarismo.',
+    back: '<strong>Utilitarismo</strong> (maximizar suma de bienestar por utilidad marginal decreciente) y <strong>Rawls</strong> (<em>maximin</em> detrás del velo de ignorancia) son criterios <strong>sustantivos</strong>; el <strong>Libertarismo de Nozick</strong> es <strong>procedimental</strong>.',
+    trap: 'Recuerda el argumento de la Pensión Universal: es sustantivamente menos eficiente por peso que una focalizada, pero libertariamente evita castigar el esfuerzo/ingreso.',
+  },
+  {
+    id: 'exfc-7g', blockId: 'E5', tag: 'E5 · Cociente vs. Resta (Tarea 7)',
+    front: 'Si en Pan y Café (Tarea 7) el PIB nominal creció +7.81% y el Deflactor subió +15.86%, ¿por qué es incorrecto decir que el crecimiento real fue 7.81 − 15.86 = −8.05%?',
+    back: 'Porque la identidad es multiplicativa, no aditiva. Dividiendo por cociente exacto: \\(\\frac{1.0781}{1.1586} - 1 = \\mathbf{-6.94\\%}\\) (exactamente igual a \\(2680/2880 - 1\\)).',
+    trap: 'Error frecuente diagnosticado en la Autoevaluación Sesión 19: restar cuando hay que dividir.',
+  },
+  {
+    id: 'exfc-7h', blockId: 'E6', tag: 'E6 · Compuesta (Tarea 7) y UMA',
+    front: '(a) Si la inflación mensual es 0.42% durante 12 meses, ¿por qué la anual es 5.16% y no 5.04%? (b) ¿Qué es la UMA (apuntes)?',
+    back: '(a) Por <strong>capitalización compuesta</strong>: \\((1.0042)^{12} - 1 = 5.16\\%\\), ya que cada mes sube sobre el índice elevado del mes anterior. (b) La <strong>UMA</strong> es la unidad de referencia actualizada cada año con la inflación acumulada del año previo.',
+    trap: 'También recuerda Paasche (Deflactor usa cantidades \\(q_{it}\\)) vs. Laspeyres (INPC fija cantidades \\(q_{i0}\\)).',
   },
 ];

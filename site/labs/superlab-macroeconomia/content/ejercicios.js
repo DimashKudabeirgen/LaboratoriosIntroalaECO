@@ -105,6 +105,24 @@ export const EVALUACION_MACRO = {
         solution:
           '<p>(a) \\(P = (500 \\times 4)/1000 = 2\\). (b) \\(10 - 3 = 7\\%\\). (c) \\(m = 5 \\Rightarrow \\Delta M = 250\\). (d) \\(k = 5 \\Rightarrow \\Delta DA = 5 \\times 20 = 100\\).</p>',
       },
+      {
+        blockId: 'G',
+        title: '[Tarea 7 Oficial · Sesión 19] Pan y Café: Cociente Exacto vs. Resta y Compuesta',
+        prompt:
+          'Año 1 (base): 120 panes a $4.00 y 40 kg de café a $60.00 (PIB = $2,880). Año 2: 130 panes a $4.50 y 36 kg de café a $70.00. Calcula: (a) PIB nominal Año 2, (b) PIB real Año 2 a precios del Año 1, (c) Deflactor Año 2, y (d) crecimiento real EXACTO (%) usando el cociente (¡no restando tasas!). Además, si la inflación mensual es 0.42% durante 12 meses, recuerda que la anual compuesta es 5.16%.',
+        inputs: [
+          { label: '(a) PIB nominal Año 2', unit: '$', expected: 3105 },
+          { label: '(b) PIB real Año 2', unit: '$', expected: 2680 },
+          { label: '(c) Deflactor Año 2', unit: 'índice', expected: 115.86, absTol: 0.2 },
+          { label: '(d) Crecimiento real exacto (%)', unit: '%', expected: -6.94, absTol: 0.15 },
+        ],
+        hints: [
+          'Nominal 2: \\(4.5(130) + 70(36) = 585 + 2520 = 3,105\\). Real 2: \\(4(130) + 60(36) = 520 + 2160 = 2,680\\).',
+          'Deflactor = \\(100 \\times (3105/2680) = 115.86\\). Crecimiento real = \\((2680/2880 - 1)\\times 100\\).',
+        ],
+        solution:
+          '<p>(a) 3,105 (+7.81%). (b) 2,680. (c) Deflactor = 115.86 (+15.86%). (d) Crecimiento real exacto = \\(\\frac{2680}{2880} - 1 = \\frac{1.0781}{1.1586} - 1 = \\mathbf{-6.94\\%}\\) (el alumno que resta \\(7.81 - 15.86 = -8.05\\%\\) comete el error de restar en tasas amplias).</p>',
+      },
     ],
   },
 

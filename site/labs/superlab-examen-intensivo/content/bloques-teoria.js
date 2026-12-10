@@ -1,21 +1,19 @@
 /**
  * superlab-examen-intensivo/content/bloques-teoria.js
- * Cobertura rigurosa de las 7 sesiones exactas evaluadas (Mar 13 oct -> Jue 5 nov, Syllabus CIDE O2026):
- *   E1: Bienes publicos y recursos comunes (Mar 13 oct | Mankiw Cap. 11 | CORE §10.6-10.7, §4.6 | Ostrom | Sandel)
- *   E2: Costos de produccion I-II y mercados competitivos (Jue 15 & Mar 20 oct | Mankiw Caps. 13-14 | CORE §7.3-7.4, §8.4 | Simon, Walras)
- *   E3: Monopolio, poder de mercado, monopsonio y competencia (Jue 22 oct | Mankiw Cap. 15 | CORE §7.6-7.8, §7.12 | Cournot, Robinson, COFECE)
- *   E4: Desigualdad y pobreza (Mar 27 oct | Mankiw Caps. 19-20 | CORE Micro §5.11-5.12, Macro §2.2 | Esquivel, Lustig)
- *   E5: Medicion del producto - PIB (Mar 3 nov | Mankiw Cap. 23 | CORE Macro §3.2-3.4 | Ampliacion 3.3, Ej. 3.4 FRED, St. Louis Fed)
- *   E6: Medicion del costo de vida - INPC y Fisher (Jue 5 nov | Mankiw Cap. 24 | CORE Macro §4.2-4.3 | Stantcheva Video U4, Ej. 4.1-4.3, Banxico Educa)
+ * Edicion Oficial CIDE v2 — 100% alineado a las 7 sesiones evaluadas + los 6 nuevos recursos:
+ *   - Lectura_Desigualdad_y_Pobreza.pdf (INEGI 2025/2026, 2 Ginis, trapecios, seleccion positiva, 3 filosofias)
+ *   - apuntes_eco.pdf (5 pags manuscritas: Mankiw vs CORE, IP vs IMg, Q=100 IMg=-92, monopsonio, UMA, Paasche vs Laspeyres)
+ *   - BloqueG_autoevaluacion_sesion19.pdf & BloqueG_tarea_sesion19.pdf (cociente vs resta, ponderadores, inflacion compuesta)
+ *   - Examen_Parcial2_VersionA/B_Soluciones.pdf (criterios indispensables de credito completo)
  */
 
 export const EXAM_BLOCKS = [
-  { id: 'E1', short: 'E1 · Públicos y Comunes', label: 'E1 · Bienes Públicos, Polizón y Recursos Comunes (Ostrom)', color: '#34d399' },
-  { id: 'E2', short: 'E2 · Costos y Competencia', label: 'E2 · Costos de Producción, Cierre y Competencia Perfecta', color: '#38bdf8' },
-  { id: 'E3', short: 'E3 · Monopolio y Poder', label: 'E3 · Monopolio, Lerner, Monopsonio e IHH (COFECE)', color: '#a78bfa' },
-  { id: 'E4', short: 'E4 · Desigualdad y Pobreza', label: 'E4 · Lorenz, Gini, CONEVAL y Políticas Redistributivas', color: '#f472b6' },
-  { id: 'E5', short: 'E5 · Medición del PIB', label: 'E5 · Anatomía del PIB, Valor Añadido, Nominal vs. Real y Deflactor', color: '#22d3ee' },
-  { id: 'E6', short: 'E6 · INPC y Fisher', label: 'E6 · Canasta INPC, Sesgos, Deflactor vs. INPC, Salario Real y Fisher', color: '#fbbf24' },
+  { id: 'E1', short: 'E1 · Públicos y Comunes', label: 'E1 · Bienes Públicos, Congestionables y Recursos Comunes (Ostrom)', color: '#34d399' },
+  { id: 'E2', short: 'E2 · Costos y Competencia', label: 'E2 · Costos de Producción, Mankiw vs. CORE y Competencia Perfecta', color: '#38bdf8' },
+  { id: 'E3', short: 'E3 · Monopolio y Monopsonio', label: 'E3 · Monopolio, Lerner, Monopsonio e IHH (COFECE)', color: '#a78bfa' },
+  { id: 'E4', short: 'E4 · Desigualdad y Pobreza', label: 'E4 · Lorenz/Gini, Pobreza INEGI 2025–26, Movilidad y 3 Filosofías', color: '#f472b6' },
+  { id: 'E5', short: 'E5 · Medición del PIB', label: 'E5 · 3 Enfoques del PIB, Nominal vs. Real, Deflactor (Paasche) y Cociente', color: '#22d3ee' },
+  { id: 'E6', short: 'E6 · INPC y Fisher', label: 'E6 · Canasta INPC (Laspeyres), Ponderadores, Compuesta y Fisher', color: '#fbbf24' },
 ];
 
 export const TEORIA_EXAM = [
@@ -23,50 +21,50 @@ export const TEORIA_EXAM = [
     blockId: 'E1',
     color: '#34d399',
     sessions: 'Mar 13 oct',
-    tags: ['Mar 13 oct', 'Mankiw Cap. 11', 'CORE Micro §10.6–10.7, §4.6', 'E. Ostrom · Vídeo U10 M. Sandel'],
-    title: 'Bienes públicos, problema del polizón y tragedia de los comunes',
+    tags: ['Mar 13 oct', 'Mankiw Cap. 11', 'CORE Micro §10.6–10.7, §4.6', 'Parcial 2A/2B · Ostrom · Sandel'],
+    title: 'Bienes públicos, congestionables y tragedia de los comunes',
     coreIdea:
-      'Un bien NO es público por el hecho de que lo provea el gobierno (trampa #1 del Parcial 2A): su naturaleza económica se define únicamente por dos rasgos físicos e institucionales —<strong>excluibilidad</strong> y <strong>rivalidad en el consumo</strong>— que determinan si aparece el problema del <em>polizón</em> o la <em>tragedia de los comunes</em>.',
+      '<strong>Criterio indispensable del Parcial 2:</strong> "público" <em>no</em> describe quién paga u opera el bien, sino dos propiedades económicas del bien mismo: <strong>no excluibilidad</strong> y <strong>no rivalidad</strong>. Según el nivel de congestión, un mismo bien físico cambia de casilla.',
     points: [
-      '<strong>Matriz 2×2 (Mankiw Cap. 11 &amp; CORE §10.7):</strong> <em>Privados</em> (excluibles, rivales); <em>Bienes club</em> (excluibles, no rivales, ej. autopista vacía o streaming); <em>Recursos comunes</em> (no excluibles, rivales, ej. acuífero de CDMX o pesquería abierta); <em>Bienes públicos</em> (no excluibles, no rivales, ej. alerta sísmica o alumbrado público).',
-      '<strong>Provisión eficiente de bienes públicos (suma vertical):</strong> como el consumo no es rival, el beneficio marginal social de una unidad adicional es la <em>suma vertical</em> de los beneficios individuales: \\(\\mathrm{BMg}_{\\text{social}}(Q) = \\sum_i \\mathrm{BMg}_i(Q) = \\mathrm{CMg}\\). El mercado privado subprovee por el incentivo del <strong>polizón (free-rider)</strong>.',
-      '<strong>Tragedia de los Comunes vs. Ostrom (§4.6):</strong> en un recurso común como un lago con captura \\(F(n) = An - n^2\\), los pescadores entran mirando el ingreso <em>medio</em> (\\(\\mathrm{IMe} = c\\)) en vez del <em>marginal social</em> (\\(\\mathrm{IMg} = c\\)), sobreexplotando el recurso. <strong>Elinor Ostrom</strong> demostró con 8 principios de diseño (límites claros, monitoreo, sanciones graduales, autogobierno) que las comunidades pueden evitar la tragedia sin privatizar ni estatizar.',
+      '<strong>Matriz CORE §10.7 (Solucionarios Parcial 2A/2B):</strong> el transporte público operado por el Estado es <em>excluible</em> (cobra pasaje) y <em>parcialmente rival</em> en hora pico → cae en <strong>bienes públicos congestionables</strong> (junto con parques, bibliotecas y autopistas de cuota), NO en bienes públicos puros. Al revés, saber que lavarse las manos evita infecciones es un bien público puro aunque no lo provea el Estado. Y una carretera sin casetas es bien público con poco tráfico (Periférico 11 a.m.) pero <em>recurso de acceso abierto</em> cuando se congestiona (8 a.m.).',
+      '<strong>Provisión eficiente de bienes públicos (suma vertical):</strong> como el consumo no es rival, el beneficio marginal social es la <em>suma vertical</em> de disposiciones marginales a pagar: \\(\\sum_i \\mathrm{BMg}_i(Q^*) = \\mathrm{CMg}\\). El mercado privado subprovee por el incentivo del <strong>polizón (free-rider)</strong>.',
+      '<strong>Recursos comunes y Ostrom (§4.6):</strong> en una pesquería \\(F(n) = An - n^2\\), las lanchas entran mirando el ingreso <em>medio</em> (\\(\\mathrm{IMe} = c\\)) y no el <em>marginal social</em> (\\(\\mathrm{IMg} = c\\)). Elinor Ostrom demostró 8 principios de diseño para que comunidades autogobernadas eviten la tragedia sin privatizar ni estatizar.',
     ],
     formulaRole: 'Regla de Samuelson (suma vertical), acceso libre vs. óptimo común y licencia',
     formulaTex: '$$\\sum_{i=1}^{N} \\mathrm{BMg}_i(Q^*) = \\mathrm{CMg} \\qquad \\mathrm{IMg}(n^*) = c \\qquad \\tau^* = \\mathrm{IMe}(n^*) - c$$',
     formulas: [
       {
-        name: 'Condición de eficiencia para bienes públicos (Suma vertical de Samuelson)',
-        when: 'Para hallar la cantidad socialmente óptima de cámaras, alumbrado o parques',
+        name: 'Condición de eficiencia para bienes públicos (Suma vertical)',
+        when: 'Para hallar la cantidad óptima de cámaras, alumbrado o defensa',
         tex: '$$\\sum_{i=1}^{N} \\mathrm{BMg}_i(Q^*) = \\mathrm{CMg}(Q^*)$$',
         mathLang:
-          'A diferencia de bienes privados (suma horizontal de cantidades al mismo precio), en un bien público todos disfrutan la misma cantidad \\(Q\\); por eso sumas las disposiciones marginales a pagar de cada ciudadano e igualas al costo marginal.',
+          'Todos los ciudadanos disfrutan simultáneamente la misma cantidad \\(Q\\); por eso sumas verticalmente sus valoraciones marginales e igualas al costo marginal.',
         example:
-          'Tarea 5 (3 vecinos con \\(\\mathrm{BMg} = 30-5n,\\; 25-5n,\\; 20-5n\\) y cámara a $35): suma \\(= 75 - 15n\\). Igualando \\(75 - 15n = 35\\) da \\(n = 2.67\\): verificando discreto, la 2ª cámara aporta \\(20+15+10=45 > 35\\) ✓ y la 3ª \\(15+10+5=30 < 35\\) ✗ → óptimo = 2 cámaras (por cuenta propia nadie instalaría alguna).',
+          'Tarea 5 (3 vecinos con \\(\\mathrm{BMg} = 30-5n,\\; 25-5n,\\; 20-5n\\), cámara = $35): la 2.ª cámara aporta \\(20+15+10 = \\$45 > \\$35\\) y la 3.ª \\(15+10+5 = \\$30 < \\$35\\) → óptimo = 2 cámaras.',
       },
       {
-        name: 'Acceso libre vs. Óptimo social en Recursos Comunes (Lago de pesca)',
-        when: 'Para calcular sobreexplotación en acceso abierto y la cantidad eficiente de usuarios',
+        name: 'Acceso libre vs. Óptimo social en Recursos Comunes (Lago)',
+        when: 'Para calcular sobreexplotación en acceso abierto y cantidad óptima',
         tex: '$$\\begin{gathered} \\text{Acceso libre: } \\mathrm{IMe}(n_{\\text{libre}}) = \\frac{F(n)}{n} = c \\\\[6pt] \\text{Óptimo social: } \\mathrm{IMg}(n^*) = F\'(n^*) = c \\end{gathered}$$',
         mathLang:
-          'Bajo acceso libre entra una lancha mientras la captura promedio cubra su costo privado \\(c\\), disipando la renta común. El óptimo detiene la entrada cuando el ingreso marginal neto social cae por debajo de \\(c\\).',
+          'Con acceso abierto entran usuarios mientras la captura promedio cubra el costo privado \\(c\\); el óptimo detiene la entrada cuando la captura marginal iguala \\(c\\).',
         example:
-          'Con \\(F(n) = 24n - n^2\\) y costo \\(c = 4\\): acceso libre \\(24 - n = 4 \\Rightarrow n_{\\text{libre}} = 20\\) (ganancia = 0). Óptimo \\(24 - 2n = 4 \\Rightarrow n^* = 10\\) (ganancia social máxima \\(= 24(10) - 100 - 40 = 100\\) mil).',
+          'Con \\(F(n) = 24n - n^2\\) y \\(c = 4\\): acceso libre \\(24 - n = 4 \\Rightarrow n = 20\\) (ganancia = 0); óptimo \\(24 - 2n = 4 \\Rightarrow n^* = 10\\) (ganancia = $100 mil).',
       },
       {
         name: 'Licencia o cuota pigouviana sobre el recurso común',
-        when: 'Para internalizar la congestión/externalidad sobre un bien de acceso abierto',
+        when: 'Para hacer coincidir el equilibrio de acceso libre con el óptimo n*',
         tex: '$$\\tau^* = \\mathrm{IMe}(n^*) - c$$',
         mathLang:
-          'La licencia eleva el costo privado efectivo hasta \\(c + \\tau^*\\) de modo que en el equilibrio de acceso libre solo sea rentable entrar hasta \\(n^*\\).',
+          'Fija la licencia igual a la externalidad de congestión en el óptimo, elevando el costo privado a \\(c + \\tau^*\\).',
         example:
-          'En el lago anterior, para que entren exactamente \\(n^* = 10\\) lanchas, con \\(n = 10\\) la captura media vale \\(24 - 10 = 14\\). La licencia óptima es \\(\\tau^* = 14 - 4 = 10\\) mil por lancha (recauda \\(10 \\times 10 = 100\\) mil = ganancia eficiente completa).',
+          'Con \\(n^* = 10\\), \\(\\mathrm{IMe}(10) = 14\\) → licencia óptima \\(\\tau^* = 14 - 4 = 10\\) mil por lancha (recauda $100 mil = ganancia social total).',
       },
     ],
     combinationNote:
-      '<strong>Trampa de examen (Parcial 2A + Vídeo M. Sandel):</strong> un transporte público operado por el Estado sigue siendo un bien <em>excluible</em> (tiene torniquete/tarifa) y <em>rival</em> en hora pico (congestión) → es un bien privado o impuro, NO un bien público puro. Además, Michael Sandel (Vídeo U10) advierte que mercantilizar ciertos bienes cívicos (filas médicas, permisos de emisión sin límite moral, votos) puede corromper normas sociales no monetarias.',
+      '<strong>Clave de examen (Solucionarios Parcial 2A/2B):</strong> en Verdadero/Falso sobre clasificación de bienes, la respuesta exige mencionar siempre las <em>dos dimensiones</em> (exclusión y rivalidad) y señalar que la rivalidad depende del nivel de congestión, no solo del objeto físico o de quién lo opera.',
     pluralNote:
-      '<strong>Elinor Ostrom (CORE §4.6):</strong> frente al dilema binario de "o lo privatizas o lo controla el Estado", la evidencia de comunidades pesqueras, bosques y sistemas de riego demuestra gobernanza policéntrica estable mediante reglas claras, monitoreo mutuo y sanciones graduales.',
+      '<strong>M. Sandel (Vídeo U10) &amp; E. Ostrom (§4.6):</strong> Sandel advierte que asignar bienes cívicos exclusivamente mediante precio puede corromper normas sociales no monetarias, mientras Ostrom documenta cómo la gobernanza comunitaria policéntrica resuelve dilemas comunes.',
     coreLink: { label: 'CORE 2.0 Micro · §10.6–10.7 y §4.6', url: 'https://books.core-econ.org/the-economy/microeconomics/es/0-3-contents.html' },
     simId: 'comunes',
     visual: { chart: 'mankiw-goods-matrix' },
@@ -75,50 +73,58 @@ export const TEORIA_EXAM = [
     blockId: 'E2',
     color: '#38bdf8',
     sessions: 'Jue 15 & Mar 20 oct',
-    tags: ['Jue 15 & Mar 20 oct', 'Mankiw Caps. 13–14', 'CORE Micro §7.3–7.4, §8.4', 'H. Simon · L. Walras'],
-    title: 'Costos de producción, beneficio económico y mercados competitivos',
+    tags: ['Jue 15 & Mar 20 oct', 'Mankiw Caps. 13–14', 'CORE Micro §7.3–7.4, §8.4', 'Apuntes pág. 1–2'],
+    title: 'Costos de producción, Mankiw vs. CORE y mercados competitivos',
     coreIdea:
-      'Los economistas incluyen <strong>costos explícitos + implícitos (costo de oportunidad)</strong> al medir el beneficio. Cuando el precio en competencia perfecta cae, en el corto plazo solo cierras si \\(P < \\min \\mathrm{CVMe}\\) (porque los costos fijos son hundidos); en el largo plazo con libre entrada el precio converge al mínimo de \\(\\mathrm{CMe}\\) con beneficio económico cero.',
+      'La función de producción de corto plazo \\(Q(L)\\) es cóncava (\\(PMg_L\\) decreciente con capital \\(K\\) fijo), lo que vuelve crecientes a los costos totales. La empresa maximiza donde el beneficio marginal es cero (\\(\\pi_{mg} = P - CMg = 0 \\implies P = CMg\\)) en el tramo creciente de \\(CMg\\).',
     points: [
-      '<strong>Producto marginal y costos:</strong> por rendimientos decrecientes, \\(PMg_L\\) cae y el costo marginal sube: \\(CMg = \\frac{w}{PMg_L}\\). Geometría clave: <em>CMg siempre corta a CMe y a CVMe en sus puntos mínimos</em> (¡pero que CMg suba no implica que CMe suba inmediatamente mientras \\(CMg < CMe\\)!).',
-      '<strong>Competencia perfecta (Ampliación 8.4):</strong> precio-aceptante (\\(P = IMg = IMe\\)), produce donde \\(P = CMg(q)\\) en el tramo creciente. Beneficio: \\(\\pi = IT - CT = (P - CMe)\\cdot q\\).',
-      '<strong>Cierre temporal CP vs. Salida LP (Mankiw Cap. 14):</strong> en el corto plazo la curva de oferta es el tramo de \\(CMg \\ge \\min CVMe\\). Aunque pierdas dinero (\\(CVMe < P < CMe\\)), te conviene seguir produciendo para abonar parte de los costos fijos ya hundidos. En el largo plazo todos los costos son variables → entra quien tenga \\(P > \\min CMe\\) y sale quien tenga \\(P < \\min CMe\\).',
+      '<strong>Notación de pizarrón (Apuntes pág. 1):</strong> \\(CTP = CT/Q\\), \\(CVP = CV/Q\\), \\(CFP = CF/Q\\) (siempre decreciente) y \\(CMg = \\Delta CV / \\Delta Q = \\Delta CT / \\Delta Q\\) (porque \\(\\Delta CF = 0\\)). Que \\(CMg\\) esté subiendo <em>no</em> hace subir de inmediato a \\(CTP\\) mientras \\(CMg < CTP\\).',
+      '<strong>Ingreso promedio vs. Ingreso marginal:</strong> \\(IP = \\frac{P\\cdot Q}{Q} = P\\) se cumple <em>siempre</em>, sea o no competitiva la firma. En cambio \\(IMg = \\frac{\\Delta IT}{\\Delta Q} = P\\) vale <em>solo</em> para empresas competitivas precio-aceptantes.',
+      '<strong>Corto vs. Largo Plazo (Apuntes pág. 2):</strong> en corto plazo \\(K\\) está fijo y solo cierras temporalmente si \\(P < \\min CVP\\). En largo plazo \\(Q = f(L, K)\\) permite variar el capital y elegir la planta óptima sobre la envolvente de \\(CTP_{LP}\\), con libre entrada llevando el precio a \\(\\min CTP_{LP}\\) (\\(\\pi_{\\text{econ}} = 0\\)).',
     ],
-    formulaRole: 'Beneficio económico, relación CMg–PMg, escala eficiente y reglas de cierre',
-    formulaTex: '$$\\pi_{\\text{econ}} = IT - (C_{\\text{exp}} + C_{\\text{imp}}) \\qquad CMg = \\frac{w}{PMg_L} \\qquad P = CMg \\ge \\min CVMe$$',
+    classNote:
+      '<strong>¿Qué caracteriza a un mercado competitivo? (Apuntes pág. 1 — Mankiw vs. CORE Econ):</strong><br>' +
+      '<table class="class-note-table"><thead><tr><th>Criterio</th><th>Mankiw</th><th>CORE Econ</th></tr></thead><tbody>' +
+      '<tr><td>1. Precio único</td><td>Tomadores de precios</td><td>✓ Igual</td></tr>' +
+      '<tr><td>2. Muchos compradores y vendedores</td><td>Libre entrada y salida al mercado</td><td>✓ Igual</td></tr>' +
+      '<tr><td>3. Externalidades / bienes</td><td>Bienes homogéneos (+/−)</td><td>Exige <strong>sin externalidades</strong></td></tr>' +
+      '<tr><td>4. Contratos</td><td>No lo enfatiza explícitamente</td><td>Exige <strong>contratos completos</strong></td></tr>' +
+      '</tbody></table>',
+    formulaRole: 'Beneficio económico, costos promedio/marginales y reglas de cierre',
+    formulaTex: '$$\\pi_{\\text{econ}} = IT - (C_{\\text{exp}} + C_{\\text{imp}}) \\qquad CMg = \\frac{\\Delta CV}{\\Delta Q} = \\frac{w}{PMg_L} \\qquad P = CMg \\ge \\min CVP$$',
     formulas: [
       {
         name: 'Beneficio económico vs. beneficio contable',
-        when: 'Para decidir si a un dueño le conviene seguir operando su negocio a largo plazo',
-        tex: '$$\\begin{gathered} \\pi_{\\text{cont}} = IT - \\text{Costos explícitos} \\\\[6pt] \\pi_{\\text{econ}} = \\pi_{\\text{cont}} - \\text{Costos implícitos} \\end{gathered}$$',
+        when: 'Para decidir si conviene permanecer en una industria en el largo plazo',
+        tex: '$$\\begin{gathered} \\pi_{\\text{cont}} = IT - C_{\\text{exp}} \\\\[6pt] \\pi_{\\text{econ}} = \\pi_{\\text{cont}} - C_{\\text{imp}} \\end{gathered}$$',
         mathLang:
-          'Los costos implícitos incluyen el salario al que renunció la dueña en otro trabajo y el rendimiento que su capital invertido habría ganado en otro uso seguro.',
+          'Resta el costo de oportunidad del tiempo del dueño y del capital invertido (costos implícitos).',
         example:
-          'Cocina económica (Tarea Bloque E): \\(IT = 1,500\\), \\(C_{\\text{exp}} = 1,150 \\Rightarrow \\pi_{\\text{cont}} = 350\\). Renunció a sueldo de 300 y 10% sobre 400 (\\(40\\)): \\(C_{\\text{imp}} = 340\\). \\(\\pi_{\\text{econ}} = 350 - 340 = +10 > 0\\) (sí le conviene; si fuera 0 gana lo justo de su mejor alternativa).',
+          'Cocina económica (Tarea Bloque E): \\(IT = 1,500\\), \\(C_{\\text{exp}} = 1,150\\), \\(C_{\\text{imp}} = 300 + 40 = 340 \\Rightarrow \\pi_{\\text{econ}} = +10 > 0\\) (conviene seguir).',
       },
       {
         name: 'Familia de curvas de costos y escala eficiente',
-        when: 'Para construir tablas de costos y hallar la cantidad mínima de costo medio',
-        tex: '$$\\begin{gathered} CT = CF + CV, \\qquad CMe = \\frac{CT}{q} = CFMe + CVMe \\\\[6pt] CMg = \\frac{\\Delta CT}{\\Delta q} = \\frac{w}{PMg_L}, \\qquad \\text{Escala eficiente: } CMg = \\min CMe \\end{gathered}$$',
+        when: 'Para relacionar CTP, CVP, CFP y CMg en corto y largo plazo',
+        tex: '$$\\begin{gathered} CTP = \\frac{CT}{Q} = CFP + CVP, \\qquad CMg = \\frac{\\Delta CV}{\\Delta Q} = \\frac{w}{PMg_L} \\\\[6pt] \\text{Escala eficiente: } CMg = \\min CTP \\end{gathered}$$',
         mathLang:
-          'Mientras \\(CMg < CMe\\), cada unidad nueva cuesta menos que el promedio acumulado y hace bajar a \\(CMe\\); cuando \\(CMg > CMe\\), lo hace subir.',
+          '\\(CMg\\) corta tanto a \\(CVP\\) como a \\(CTP\\) exactamente en sus mínimos.',
         example:
-          'Fábrica de ladrillos: \\(CF = 72, CV = q^3 - 10q^2 + 40q\\). Igualando \\(CMg = CMe\\) se halla escala eficiente en \\(q = 6\\) con \\(\\min CMe = 28\\); y \\(\\min CVMe = 15\\) en \\(q = 5\\). En largo plazo con libre entrada, \\(P_{LP} = 28\\).',
+          'Fábrica de ladrillos (\\(CF = 72, CV = q^3 - 10q^2 + 40q\\)): \\(\\min CVP = 15\\) en \\(q = 5\\) y escala eficiente \\(\\min CTP = 28\\) en \\(q = 6\\).',
       },
       {
-        name: 'Regla de producción y umbral de cierre (Corto vs. Largo Plazo)',
-        when: 'Para decidir cuántas unidades ofrecer o si cerrar temporalmente ante una caída de precios',
-        tex: '$$\\text{Producir en CP: } P = CMg(q) \\;\\text{ si }\\; P \\ge \\min CVMe \\qquad \\text{Salir en LP si } P < \\min CMe$$',
+        name: 'Regla competitiva (πmg = 0) y cierre temporal vs. salida',
+        when: 'Para encontrar cantidad óptima y umbral de operación',
+        tex: '$$\\pi_{mg} = P - CMg = 0 \\implies P = CMg \\quad (\\text{con pendiente positiva y } P \\ge \\min CVP)$$',
         mathLang:
-          'Si \\(P < \\min CVMe\\), cada unidad ni siquiera cubre los salarios/insumos variables por unidad, por lo que conviene cerrar y perder solo \\(CF\\).',
+          'Si \\(P < \\min CVP\\), cada unidad pierde más que su costo variable y conviene cerrar (perdiendo solo \\(CF\\)). En largo plazo sale si \\(P < \\min CTP\\).',
         example:
-          'En la fábrica de ladrillos (\\(\\min CVMe = 15\\), \\(\\min CMe = 28\\)): si \\(P = 20\\), conviene seguir produciendo (pierde menos que \\(-72\\)); si \\(P = 12 < 15\\), cierra temporalmente y produce \\(q = 0\\).',
+          'Con \\(\\min CVP = 15\\) y \\(\\min CTP = 28\\): a \\(P = 20\\) opera en corto plazo (pierde $47 mil < $72 mil de \\(CF\\)); a \\(P = 12\\) cierra.',
       },
     ],
     combinationNote:
-      '<strong>Trampa CIDE (Tarea 5 Prob. 1d):</strong> "Cada vez que el CMg sube, el CMe sube" es <strong>FALSO</strong>. Si con 2 cocineras el CMg ya está subiendo (ej. pasa de $5.00 a $6.67 por comida) pero sigue por debajo del CMe previo ($7.43), entonces al pasar a 3 cocineras el CMe todavía <em>baja</em> a $8.00 sólo cuando CMg rebasa al CMe.',
+      '<strong>Trampa de pizarrón y Tarea (Prob. 1d):</strong> en el ejemplo de la Cocina Económica, al pasar de 1 a 2 cocineras el \\(CMg\\) sube de $5.00 a $6.67, ¡pero el \\(CTP\\) <em>baja</em> de $8.00 a $7.43 porque $6.67 sigue debajo del promedio!',
     pluralNote:
-      '<strong>Herbert Simon (CORE §6.1) &amp; León Walras (§8.10):</strong> las empresas reales deciden con racionalidad limitada dentro de jerarquías organizacionales, mientras Walras formalizó cómo los precios relativos vacían simultáneamente mercados competitivos en equilibrio general.',
+      '<strong>H. Simon (§6.1) &amp; L. Walras (§8.10):</strong> CORE añade las condiciones de ausencia de externalidades y contratos completos porque en el trabajo y el crédito reales los contratos suelen ser incompletos.',
     coreLink: { label: 'CORE 2.0 Micro · §7.3–7.4 y §8.4', url: 'https://books.core-econ.org/the-economy/microeconomics/es/0-3-contents.html' },
     simId: 'empresa-mono',
     visual: { chart: 'mankiw-cost-curves' },
@@ -127,166 +133,177 @@ export const TEORIA_EXAM = [
     blockId: 'E3',
     color: '#a78bfa',
     sessions: 'Jue 22 oct',
-    tags: ['Jue 22 oct', 'Mankiw Cap. 15', 'CORE Micro §7.6–7.8, §7.12', 'Cournot · Robinson · COFECE (2018)'],
-    title: 'Monopolio, poder de mercado, monopsonio e índice IHH (COFECE)',
+    tags: ['Jue 22 oct', 'Mankiw Cap. 15', 'CORE Micro §7.6–7.8, §7.12', 'Apuntes pág. 3–4 · COFECE'],
+    title: 'Monopolio, poder de mercado, monopsonio laboral e IHH',
     coreIdea:
-      'A diferencia de la empresa competitiva, un monopolista enfrenta toda la demanda del mercado: para vender una unidad adicional debe bajar el precio de <em>todas</em> las unidades anteriores, por lo que \\(IMg < P\\). Maximiza donde \\(IMg = CMg\\), cobra \\(P_m > CMg\\) y genera una pérdida irrecuperable de eficiencia.',
+      'En monopolio el precio está limitado por la demanda \\(D: P = f(Q)\\) y \\(Q\\) se determina igualando \\(IMg = CMg\\). Como vender una unidad extra obliga a bajar el precio de <em>todas</em> las anteriores, \\(IMg\\) tiene el doble de pendiente que la demanda y puede volverse incluso muy negativo.',
     points: [
-      '<strong>Maximización del monopolio y Lerner:</strong> con demanda lineal inversa \\(P = a - bQ\\), el ingreso marginal tiene el mismo intercepto y <em>doble pendiente</em>: \\(IMg = a - 2bQ\\). En el óptimo \\(IMg = CMg\\), siempre opera en el tramo <em>elástico</em> de la demanda y cumple la regla de Lerner: \\(\\frac{P - CMg}{P} = \\frac{1}{|\\varepsilon_d|}\\).',
-      '<strong>Monopolio natural y regulación:</strong> ocurre cuando \\(CMe\\) es decreciente en todo el rango relevante (ej. red de agua con \\(CF\\) enorme). Obligar a cobrar \\(P = CMg\\) genera <em>pérdidas iguales al costo fijo</em> (exige subsidio), por lo que suele regularse a precio medio \\(P = CMe\\) con pérdida mínima.',
-      '<strong>Monopsonio laboral y Concentración IHH (COFECE 2018):</strong> un único comprador de trabajo enfrenta una oferta creciente \\(w(L)\\), con costo marginal del trabajo \\(CMg_L > w(L)\\), contratando <em>menos</em> trabajadores y a menor salario que en competencia —por eso un salario mínimo moderado puede elevar el empleo. La COFECE evalúa fusiones usando el Índice Herfindahl-Hirschman: \\(\\mathrm{IHH} = \\sum s_i^2\\).',
+      '<strong>Monopolio, PIE y Regla de Lerner:</strong> con \\(P = a - bQ\\), \\(IMg = a - 2bQ\\). En \\(Q_m\\) cumple \\(\\frac{P_m - CMg}{P_m} = \\frac{1}{|\\varepsilon_d|}\\), reduce el \\(EC\\) y genera una pérdida irrecuperable de eficiencia (\\(\\mathrm{PIE}\\)). Un monopolio natural (costos fijos altísimos → solo una firma es rentable) pierde dinero si se regula a \\(P = CMg\\).',
+      '<strong>Monopsonio laboral (Apuntes pág. 4):</strong> un comprador único de trabajo enfrenta una oferta laboral creciente \\(w(L)\\), por lo que su costo marginal \\(CMg_L\\) <em>crece el doble de rápido</em>. Iguala \\(CMg_L = VPMg_L\\) (demanda laboral), contratando menos empleo (\\(L_m < L^*\\)) y pagando salario menor (\\(w_m < w^*\\)).',
+      '<strong>Política de competencia (COFECE 2018 &amp; IHH):</strong> mide concentración con \\(\\mathrm{IHH} = \\sum s_i^2\\) (incremento de fusión horizontal: \\(\\Delta \\mathrm{IHH} = 2\\cdot s_1\\cdot s_2\\)), sanciona colusiones (como Gas LP) y vigila plataformas digitales (Ej. 7.6).',
     ],
-    formulaRole: 'Monopolio lineal, Margen de Lerner, Monopsonio y concentración IHH',
-    formulaTex: '$$IMg = a - 2bQ = CMg \\qquad \\frac{P - CMg}{P} = \\frac{1}{|\\varepsilon_d|} \\qquad \\mathrm{IHH} = \\sum_{i} s_i^2$$',
+    classNote:
+      '<strong>De tus apuntes de clase (págs. 3–4):</strong><br>' +
+      '• <strong>Por qué \\(IMg < P\\) (ejemplo numérico de clase):</strong> si vendes \\(Q_0 = 100\\) a \\(P_0 = 9\\) (\\(IT = 900\\)), y para vender \\(Q_1 = 101\\) debes bajar el precio a \\(P_1 = 8\\) para las 101 unidades (\\(IT = 808\\)), entonces <strong>\\(IMg = 808 - 900 = -92\\)</strong>.<br>' +
+      '• <strong>¿Qué hace el planificador central benevolente "contra" el monopolio?</strong> (1) <em>Regularlo</em> vía políticas de competencia: regular precios, colusiones y fusiones (especialmente horizontales); (2) <em>que el Estado se lo quede</em> en monopolios naturales; o (3) <em>no hacer nada</em>.',
+    formulaRole: 'Monopolio lineal, Margen de Lerner, Monopsonio e IHH',
+    formulaTex: '$$IMg = a - 2bQ = CMg \\qquad \\frac{P - CMg}{P} = \\frac{1}{|\\varepsilon_d|} \\qquad \\mathrm{IHH} = \\sum_i s_i^2$$',
     formulas: [
       {
-        name: 'Ingreso marginal, equilibrio del monopolio y Pérdida de Eficiencia (PIE)',
-        when: 'Para resolver cualquier problema numérico de monopolio con demanda lineal',
+        name: 'Equilibrio del monopolio lineal y Pérdida de Eficiencia (PIE)',
+        when: 'Para hallar Qm, Pm, beneficio y PIE frente a competencia perfecta',
         tex: '$$\\begin{gathered} P = a - bQ \\implies IMg = a - 2bQ \\\\[6pt] IMg(Q_m) = CMg, \\qquad \\mathrm{PIE} = \\frac{1}{2}(P_m - CMg)(Q_c - Q_m) \\end{gathered}$$',
         mathLang:
-          'Obtén \\(Q_m\\) igualando \\(IMg = CMg\\) y luego evalúa el precio sobre la curva de Demanda \\(P(Q_m)\\). Compara contra la cantidad competitiva donde \\(P(Q_c) = CMg\\).',
+          'Obtén \\(Q_m\\) con \\(IMg = CMg\\) y sube a la demanda \\(P(Q_m)\\) para fijar \\(P_m\\).',
         example:
-          'Autobuses (Tarea 5 Prob. 3): \\(P = 90 - 2Q, CMg = 10, CF = 200\\). \\(IMg = 90 - 4Q = 10 \\Rightarrow Q_m = 20\\) (2,000 viajes), \\(P_m = 50\\), beneficio \\(= (50-10)(20) - 200 = 600\\). En competencia: \\(Q_c = 40, P_c = 10\\). \\(\\mathrm{PIE} = \\tfrac{1}{2}(40)(20) = 400\\).',
+          'Autobuses (Tarea Bloque E): \\(P = 90 - 2Q, CMg = 10, CF = 200\\) → \\(90 - 4Q = 10 \\Rightarrow Q_m = 20, P_m = 50, \\pi = 600\\), con \\(\\mathrm{PIE} = 400\\).',
       },
       {
-        name: 'Regla del margen de Lerner e elasticidad',
-        when: 'Para vincular poder de fijación de precios con la elasticidad precio de demanda',
+        name: 'Regla del margen de Lerner y elasticidad',
+        when: 'Para vincular poder de mercado con la elasticidad de demanda',
         tex: '$$L = \\frac{P_m - CMg}{P_m} = \\frac{1}{|\\varepsilon_d|}$$',
         mathLang:
-          'Cuanto más inelástica es la demanda (menor \\(|\\varepsilon_d|\\)), mayor es la brecha porcentual que el monopolio cobra por encima de su costo marginal.',
+          'Nunca opera en el tramo inelástico porque ahí \\(IMg < 0\\).',
         example:
-          'En los autobuses (\\(P_m=50, CMg=10, Q_m=20, \\text{pendiente } -2\\)): margen \\(= (50-10)/50 = 0.80\\). Elasticidad: \\(|\\varepsilon_d| = \\frac{1}{2}\\cdot\\frac{50}{20} = 1.25\\), y \\(1 / 1.25 = 0.80\\) ✓ exacto.',
+          'Con \\(P_m = 50, CMg = 10\\): \\(L = 0.80 \\Rightarrow |\\varepsilon_d| = 1.25\\).',
       },
       {
-        name: 'Índice Herfindahl-Hirschman (IHH) y Monopsonio',
-        when: 'Para medir concentración antes/después de una fusión o poder monopsónico laboral',
-        tex: '$$\\begin{gathered} \\mathrm{IHH} = \\sum_{i=1}^n s_i^2, \\qquad \\Delta \\mathrm{IHH}_{\\text{fusión}} = 2 \\cdot s_1 \\cdot s_2 \\\\[6pt] \\text{Monopsonio: } CT_L = w(L)\\cdot L \\implies CMg_L = \\frac{d(CT_L)}{dL} = VPMg_L \\end{gathered}$$',
+        name: 'Índice IHH y Monopsonio laboral (CMgL = VPMgL)',
+        when: 'Para evaluar fusiones horizontales o poder de compra laboral',
+        tex: '$$\\begin{gathered} \\mathrm{IHH} = \\sum_{i=1}^n s_i^2, \\qquad \\Delta\\mathrm{IHH}_{\\text{fusión}} = 2 \\cdot s_1 \\cdot s_2 \\\\[6pt] w = \\alpha + \\beta L \\implies CMg_L = \\alpha + 2\\beta L = VPMg_L \\end{gathered}$$',
         mathLang:
-          '\\(s_i\\) es la participación porcentual (0 a 100); un monopolio puro tiene IHH = 10,000 y las guías marcan alerta sobre 1,800. En monopsonio, subir el salario a un nuevo trabajador también sube el salario a todos los previos, duplicando la pendiente.',
+          'En monopsonio la pendiente de \\(CMg_L\\) es el doble que la de \\(w(L)\\).',
         example:
-          'Si dos firmas con cuotas \\(s_1=20\\%\\) y \\(s_2=10\\%\\) se fusionan, el índice salta en \\(2(20)(10) = +400\\) pts. Y en monopsonio \\(w = 80 + 2L\\) tiene \\(CMg_L = 80 + 4L\\).',
+          'Empacadora (Tarea 5 Prob. 5): \\(w = 80 + 2L \\Rightarrow CMg_L = 80 + 4L = 320 - 2L \\Rightarrow L_m = 40, w_m = 160\\) (menor que \\(L^* = 60, w^* = 200\\)).',
       },
     ],
     combinationNote:
-      '<strong>Incidente sorpresa de examen (Tarea 5 Prob. 3e):</strong> si un impuesto de \\(\\$8\\) se aplica a un monopolista con demanda lineal \\(P = a - bQ\\) y \\(CMg\\) constante, ¡el precio sube exactamente la <em>mitad</em> (\\(\\$4\\))!, porque \\(IMg\\) tiene el doble de pendiente que la demanda y absorbe parte del ajuste vía menor margen.',
+      '<strong>Matiz crítico del Problema 5(d) Bloque E:</strong> que un salario mínimo moderado no reduzca el empleo es <em>consistente</em> con monopsonio, pero por sí solo no lo prueba completamente (podría ser no restrictivo o haber demanda muy inelástica).',
     pluralNote:
-      '<strong>Joan Robinson &amp; COFECE (2018):</strong> Robinson acuñó el término "monopsonio" y demostró con Cournot la competencia imperfecta. En México, la COFECE ha sancionado cárteles como el de distribución de gas LP (multa > $2,400 millones en 2022) y vigila plataformas digitales donde efectos de red crean alta concentración (CORE Ej. 7.6).',
+      '<strong>A. Cournot, J. Robinson (§7.8) &amp; COFECE (2018):</strong> en mercados digitales los efectos de red producen alta concentración tipo monopolio natural sin que exista propiedad estatal.',
     coreLink: { label: 'CORE 2.0 Micro · §7.6–7.8 y Ej. 7.6', url: 'https://books.core-econ.org/the-economy/microeconomics/es/0-3-contents.html' },
     simId: 'empresa-mono',
     visual: {
       image: './assets/fig-exam-publicos.jpg',
-      photoBadge: 'COFECE (2018) · Regulación',
-      photoTitle: 'Poder de mercado y competencia efectiva',
-      photoCaption: 'La política de competencia protege la entrada de rivales frente a cárteles y monopolios concentrados.',
+      photoBadge: 'Apuntes pág. 4 · COFECE',
+      photoTitle: 'Poder de mercado y monopsonio laboral',
+      photoCaption: 'Tanto en el mercado del producto (IMg < P) como en el laboral (CMgL > w), el poder de mercado reduce las cantidades.',
+      chart: 'monopsonio-laboral',
     },
   },
   {
     blockId: 'E4',
     color: '#f472b6',
     sessions: 'Mar 27 oct',
-    tags: ['Mar 27 oct', 'Mankiw Caps. 19–20', 'CORE Micro §5.11–5.12 · Macro §2.2', 'Esquivel (2015) · Lustig (2020)'],
-    title: 'Desigualdad, pobreza, distribución funcional y redistribución',
+    tags: ['Mar 27 oct', 'Lectura Oficial 2026', 'Mankiw Caps. 19–20', 'INEGI 2025/26 · CEEY · Arceo-Gómez'],
+    title: 'Desigualdad, pobreza multidimensional (INEGI), movilidad y redistribución',
     coreIdea:
-      'Los mercados eficientes en sentido de <strong>Pareto</strong> pueden generar distribuciones profundamente desiguales (Parcial 2A I.3). Para evaluarlas combinamos la <strong>Curva de Lorenz y el Coeficiente de Gini</strong>, la medición multidimensional de la pobreza, la distribución funcional entre capital y trabajo, y los límites e impactos fiscales de la redistribución.',
+      '<strong>Lectura obligatoria (sustitutiva de clase):</strong> la <em>desigualdad</em> mide cómo se reparte el total (Gini/Lorenz); la <em>pobreza</em> mide quién queda debajo de un umbral. Además, desde <strong>julio de 2025 desapareció el CONEVAL y el INEGI mide oficialmente la pobreza multidimensional</strong> en México.',
     points: [
-      '<strong>Curva de Lorenz y Coeficiente de Gini:</strong> ordena a los hogares del más pobre al más rico y grafica % acumulado de ingreso vs. % acumulado de población. \\(G = \\frac{A}{A + B} = 2A\\) va de \\(0\\) (igualdad total) a \\(1\\) (desigualdad absoluta). México ronda \\(G \\approx 0.43\\) frente a ~\\(0.31\\) promedio OCDE.',
-      '<strong>Pobreza por ingresos vs. multidimensional (CONEVAL) y desigualdad funcional (CORE Macro §2.2):</strong> además de medir ingreso frente a la línea de bienestar, México mide 6 carencias sociales (rezago educativo, salud, seguridad social, vivienda, servicios básicos, alimentación). En Macro §2.2 Ampliación, el ingreso total se divide entre participación salarial y participación de beneficios (propietarios vs. trabajadores).',
-      '<strong>Historia y política redistributiva (CORE §5.6, Esquivel 2015, Lustig 2020):</strong> la desigualdad persiste por instituciones heredadas (ej. la "larga sombra del trabajo forzoso" §5.6), brechas educativas y baja movilidad social (<em>El Gran Gatsby</em>). Los impuestos progresivos y transferencias reducen el Gini disponible, pero enfrentan disyuntivas con incentivos al esfuerzo y fiscalización.',
+      '<strong>Medición oficial INEGI 2025–2026:</strong> combina ingreso frente a <strong>LPI</strong> (urbana sep 2026: <strong>$4,951.66</strong>; rural: $3,553.70) y <strong>LPEI</strong> (urbana: <strong>$2,590.61</strong>; rural: $1,940.96) con <strong>6 carencias sociales</strong>. Entre 2022 y 2024 la pobreza bajó de 36.3% a <strong>29.6%</strong> (extrema 5.3%), pero subió <em>vulnerables por carencias</em> a <strong>32.2%</strong> y casi medio país (<strong>48.2%</strong>) carece de seguridad social. <em>Trampa clave:</em> ingreso &lt; LPEI con solo 1 carencia es pobreza <strong>moderada</strong> (extrema exige 3+ carencias).',
+      '<strong>Dos Ginis oficiales y fórmula discreta:</strong> usando trapecios, \\(G_{\\text{Lorenz}} = 2A = 1 - 2B\\). CORE (§5.12) divide entre pares distintos \\(n(n-1)/2\\), por lo que \\(\\mathrm{Gini}_{\\text{CORE}} = \\mathrm{Gini}_{\\text{Lorenz}} \\cdot \\frac{n}{n-1}\\). En México (2024), INEGI reporta <strong>0.391</strong> (por hogares; era 0.450 antes de transferencias —pero <em>contabilidad no es causalidad</em>) y el Banco Mundial reporta <strong>42.6</strong> (por persona). Ambos son ciertos, solo usan unidades distintas.',
+      '<strong>Movilidad, brecha de género y 3 filosofías:</strong> según CEEY ESRU-EMOVI 2023, 50 de 100 nacidos en el quintil más bajo no salen de él y solo 2 llegan al más alto. En discriminación laboral, corregir por selección positiva de participación femenina en México eleva la brecha salarial observada de 6.1% a <strong>26%</strong> (Arceo-Gómez &amp; Campos-Vázquez 2014). Para decidir qué redistribuir, Mankiw Cap. 20 contrasta <strong>Utilitarismo</strong>, <strong>Rawls (maximin / velo de ignorancia)</strong> y <strong>Libertarismo de Nozick</strong> (equidad procedimental).',
     ],
-    formulaRole: 'Coeficiente de Gini, brecha porcentual de deciles y redistribución fiscal',
-    formulaTex: '$$G = \\frac{A}{A + B} = 2A \\qquad \\Delta G_{\\text{fiscal}} = G_{\\text{mercado}} - G_{\\text{disponible}}$$',
+    formulaRole: 'Gini por trapecios de Lorenz, factor CORE n/(n−1) y las 3 propiedades',
+    formulaTex: '$$G_{\\text{Lorenz}} = \\frac{A}{A + B} = 2A \\qquad G_{\\text{CORE}} = G_{\\text{Lorenz}} \\cdot \\frac{n}{n - 1}$$',
     formulas: [
       {
-        name: 'Coeficiente de Gini sobre la Curva de Lorenz',
-        when: 'Para cuantificar en un solo número de 0 a 1 la desigualdad de una economía',
-        tex: '$$\\begin{gathered} G = \\frac{A}{A + B} \\\\[6pt] \\text{Como } A + B = \\tfrac{1}{2}, \\quad G = 2A \\in [0, 1] \\end{gathered}$$',
+        name: 'Coeficiente de Gini por trapecios discretos (Lectura §2.3)',
+        when: 'Para calcular el Gini exacto desde ingresos ordenados por hogares o deciles',
+        tex: '$$\\begin{gathered} B = \\frac{1}{n} \\sum_{k=1}^{n} \\frac{L_{k-1} + L_k}{2} \\\\[6pt] A = 0.5 - B \\implies G_{\\text{Lorenz}} = 2A = 1 - 2B \\end{gathered}$$',
         mathLang:
-          '\\(A\\) es el área entre la diagonal de igualdad perfecta (45°) y la curva de Lorenz; \\(B\\) es el área por debajo de la curva de Lorenz. Si todos ganan igual, \\(A = 0 \\Rightarrow G = 0\\).',
+          'Cada grupo aporta \\(1/n\\) de ancho horizontal y altura acumulada promedio \\((L_{k-1}+L_k)/2\\) sobre el ingreso total.',
         example:
-          'Si el área entre la diagonal de 45° y la curva de Lorenz vale \\(A = 0.215\\), entonces \\(G = 2 \\times 0.215 = 0.43\\) (nivel característico de desigualdad en México tras transferencias).',
+          '5 hogares (1, 2, 3, 4, 10; total = 20): acumuladas \\(L = 0.05, 0.15, 0.30, 0.50, 1.00\\). \\(B = \\frac{1}{5}(0.025+0.10+0.225+0.40+0.75) = 0.30 \\Rightarrow A = 0.20 \\Rightarrow G = 0.40\\).',
       },
       {
-        name: 'Distribución funcional del ingreso (CORE Macro §2.2 Ampliación)',
-        when: 'Para analizar cómo se reparte el PIB entre salarios de trabajadores y beneficios de propietarios',
-        tex: '$$Y = W_{\\text{masa}} + \\Pi \\implies \\text{Participación salarial} = \\frac{W_{\\text{masa}}}{Y} = 1 - \\frac{\\Pi}{Y}$$',
+        name: 'Relación exacta Gini CORE vs. Gini de Lorenz',
+        when: 'Para nunca comparar cifras calculadas con fórmulas distintas en encuestas o municipios pequeños',
+        tex: '$$G_{\\text{CORE}} = G_{\\text{Lorenz}} \\cdot \\frac{n}{n - 1}$$',
         mathLang:
-          'Cuando un avance tecnológico o poder monopólico eleva el margen empresarial (<em>markup</em>), aumenta la participación de beneficios y cae la proporción que reciben los trabajadores.',
+          'CORE usa la diferencia media entre pares (\\(n(n-1)/2\\)), mientras el área de Lorenz equivale a dividir entre \\(n^2\\). Si comparas un municipio de \\(n = 10\\) grupos con Gini CORE 0.43 frente al nacional (Lorenz), primero corrige: \\(0.43 \\times \\frac{9}{10} = 0.387\\).',
         example:
-          'Si el ingreso total es $1,000 y la masa salarial es $380 (típico en México, más baja que el ~60% de economías desarrolladas), los beneficios/rentas mixtas representan el 62% restante.',
+          'Con 3 personas (2, 4, 12): \\(G_{\\text{CORE}} = 5/9 \\approx 0.556\\) y \\(G_{\\text{Lorenz}} = 10/27 \\approx 0.370\\); el cociente es \\(3/2 = n/(n-1)\\) ✓.',
       },
       {
-        name: 'Efecto redistributivo neto de la política fiscal (Gini de mercado vs. disponible)',
-        when: 'Para evaluar si un sistema fiscal realmente corrige desigualdad (Lustig 2020)',
-        tex: '$$\\Delta G = G_{\\text{pre-fiscal}} - G_{\\text{post-fiscal}} > 0 \\;\\text{(sistema progresivo)}$$',
+        name: 'Las 3 propiedades del Gini y la paradoja de Lustig (2020)',
+        when: 'Para predecir sin hacer cuentas si el Gini sube, baja o queda igual tras impuestos/transferencias',
+        tex: '$$\\begin{gathered} G(\\lambda x) = G(x) \\;\\text{(impuesto proporcional no lo cambia)} \\\\[6pt] G(x + c) < G(x) \\;\\text{(sumar monto fijo } c > 0 \\text{ lo baja)} \\end{gathered}$$',
         mathLang:
-          'Mide cuántos puntos de Gini logran bajar impuestos progresivos (ISR) más transferencias focalizadas. Si hay muchos impuestos regresivos al consumo sin transferencias efectivas, el cambio es mínimo.',
+          'Un impuesto proporcional (ej. 20% parejo) NO cambia el Gini; un impuesto progresivo o suma igual para todos SÍ lo baja. Además, el Gini mide <em>proporciones</em> y calla sobre distancias absolutas (en Chile bajó el Gini mientras creció 50% la distancia absoluta → protestas 2019, Lustig 2020).',
         example:
-          'En Europa el sistema fiscal suele bajar el Gini de ~0.48 a ~0.30 (\\(\\Delta G \\approx 0.18\\)); en América Latina y México la reducción es mucho menor (~0.02 a 0.05) debido a menor recaudación progresiva y alta informalidad.',
+          'En los 5 hogares (1,2,3,4,10): si duplicas todo, sigue en 0.40; si cobras impuesto progresivo (0,0,10,20,30%), baja a \\(88/265 \\approx 0.33\\); si sumas +2 mil a todos, baja a \\(4/15 \\approx 0.27\\).',
       },
     ],
     combinationNote:
-      '<strong>Conexión Eficiencia–Equidad (Parcial 2A y Mankiw Caps. 19–20):</strong> la eficiencia de Pareto NO implica justicia distributiva. Un resultado Pareto-eficiente puede darle 99% del ingreso a una persona y 1% al resto. Por eso las sociedades aceptan perder algo de eficiencia (por ejemplo, recaudando ISR progresivo) para elevar la equidad y movilidad social.',
+      '<strong>Diferencia crítica en el examen (Lectura §3.1 y Ej. 4):</strong> si todos los ingresos de un país se duplican, la <em>desigualdad (Gini)</em> y la <em>pobreza relativa</em> NO cambian, mientras la <em>pobreza absoluta</em> sí cae. En cambio, las carencias no monetarias (seguridad social, salud) no desaparecen automáticamente con solo subir el ingreso.',
     pluralNote:
-      '<strong>Esquivel (2015), Lustig (2020) &amp; CORE §5.6:</strong> las diferencias extremas en riqueza reflejan tanto capital humano como poder político, competencia imperfecta y legados institucionales históricos (como sistemas coloniales de trabajo forzoso); las transferencias monetarias condicionadas y la educación pública de calidad muestran alto retorno redistributivo.',
-    coreLink: { label: 'CORE 2.0 · §5.11–5.12 y Macro §2.2', url: 'https://books.core-econ.org/the-economy/microeconomics/es/0-3-contents.html' },
+      '<strong>INEGI vs. CONEVAL (reforma dic 2024 / jul 2025) &amp; 3 tradiciones:</strong> debate actual: consistencia técnica en INEGI frente a la pérdida de un organismo evaluador autónomo separado. Sobre qué hacer, recuerda clasificar: <em>Utilitarismo</em> y <em>Rawls</em> son criterios de equidad sustantiva (resultado), mientras el <em>Libertarismo de Nozick</em> es procedimental (proceso justo).',
+    coreLink: { label: 'CORE 2.0 · Micro §5.11–5.12 y Macro §2.2', url: 'https://books.core-econ.org/the-economy/microeconomics/es/05-the-rules-of-the-game-12-measuring-economic-inequality.html' },
     simId: 'lorenz',
-    visual: { chart: 'core-lorenz-gini' },
+    visual: { chart: 'inegi-pobreza-2024' },
   },
   {
     blockId: 'E5',
     color: '#22d3ee',
     sessions: 'Mar 3 nov',
-    tags: ['Mar 3 nov', 'Mankiw Cap. 23', 'CORE Macro §3.2–3.4', 'Ampliación 3.3 · Ej. 3.4 FRED · St. Louis Fed (2020)'],
-    title: 'Medición del producto (PIB), Valor Añadido, Nominal vs. Real y Deflactor',
+    tags: ['Mar 3 nov', 'Mankiw Cap. 23', 'CORE Macro §3.2–3.4', 'Tarea 7 · Autoeval. 19 · Apuntes pág. 4–5'],
+    title: 'Medición del producto (PIB), Valor Añadido, Deflactor (Paasche) y Cociente',
     coreIdea:
-      'El <strong>PIB</strong> es el valor de mercado de todos los bienes y servicios finales producidos dentro de un país en un periodo. Se mide idénticamente por gasto, valor añadido o renta nacional; para ver si la economía realmente creció hay que usar <strong>PIB real</strong> a precios constantes del año base y aislar la inflación con el <strong>Deflactor</strong>.',
+      'El <strong>PIB</strong> es una variable de <strong>flujo</strong> territorial que puede calcularse exactamente por tres caminos (Gasto, Valor Añadido e Ingreso). Para medir crecimiento real desde el PIB nominal y el deflactor hay que <strong>dividir mediante cociente</strong>, nunca restar tasas cuando la variación es grande.',
     points: [
-      '<strong>Tres enfoques equivalentes (Ampliación 3.3 &amp; St. Louis Fed 2020):</strong> (1) Gasto \\(Y = C + I + G + (X - M)\\); (2) Valor añadido \\(\\sum(\\text{Ventas}_i - \\text{Insumos}_i)\\) (evita doble conteo); (3) Ingreso/Renta nacional (salarios + beneficios).',
-      '<strong>Reglas anti-trampa de clasificación:</strong> stocks (riqueza, deuda) vs. flujos (PIB anual); casas usadas NO cuentan (sí la comisión del agente); acciones/bonos NO son \\(I\\); pensiones/transferencias NO son \\(G\\); bienes producidos no vendidos entran a \\(I\\) como inventarios; importaciones en \\(C,I,G\\) se neutralizan restando \\(M\\).',
-      '<strong>PIB Nominal vs. Real, Deflactor, FRED (Ej. 3.4) y bienestar:</strong> \\(\\mathrm{PIB}_N = \\sum P_t Q_t\\) y \\(\\mathrm{PIB}_R = \\sum P_0 Q_t\\). El Deflactor \\(D_t = 100(\\mathrm{PIB}_N / \\mathrm{PIB}_R)\\) vale 100 en el año base. Al analizar series en FRED usa PIB real per cápita, sin olvidar que el PIB omite ocio, trabajo doméstico no remunerado, daño ecológico y desigualdad.',
+      '<strong>Tres enfoques equivalentes (Tarea 7 Prob. 1 &amp; Ampliación 3.3):</strong> Gasto \\(Y = C + I + G + (X - M)\\), Valor Añadido \\(\\sum(\\text{Valor bruto}_i - \\text{Insumos}_i)\\) e Ingreso (salarios, rentas, intereses, beneficios). Sumar las ventas brutas de los sectores comete doble conteo por el monto exacto de los insumos intermedios.',
+      '<strong>PIB Nominal vs. Real y Deflactor como Índice de Paasche (Apuntes pág. 5):</strong> \\(\\mathrm{PIB}_N = \\sum P_t Q_t\\) y \\(\\mathrm{PIB}_R = \\sum P_0 Q_t\\). El Deflactor usa cantidades <em>corrientes</em> \\(q_{it}\\) (canasta variable tipo Paasche), por lo que \\(D_t = 100 \\cdot \\frac{\\sum P_{it} q_{it}}{\\sum P_{i0} q_{it}}\\).',
+      '<strong>Error frecuente oficial (Autoevaluación 19 &amp; Tarea 7 Prob. 2e):</strong> nunca obtengas el crecimiento real restando porcentajes (ej. \\(7.8\\% - 15.9\\% = -8.1\\%\\) es <em>incorrecto</em>). Debes pasar del nominal al real dividiendo entre \\(D_t/100\\) y luego tomar cociente: \\((1 + g_{\\text{nom}})/(1 + \\pi^{\\text{Def}}) - 1 = (1.0781/1.1586) - 1 = -6.94\\%\\).',
     ],
-    formulaRole: 'Enfoque del gasto, Valor Añadido, PIB Real y Deflactor implícito',
-    formulaTex: '$$Y = C + I + G + (X - M) \\qquad \\mathrm{PIB}_{R,t} = \\sum P_0 Q_t \\qquad D_t = 100\\frac{\\mathrm{PIB}_{N,t}}{\\mathrm{PIB}_{R,t}}$$',
+    classNote:
+      '<strong>De tus apuntes de clase (págs. 4–5):</strong><br>' +
+      '• <strong>¿Flujo o acervo?</strong> Flujo. ¿Los salarios de mexicanos en el extranjero son parte del PIB? <strong>No</strong> (cuentan en el <strong>PNB</strong>).<br>' +
+      '• <strong>UMA (Unidad de Medida y Actualización):</strong> se actualiza cada año con la inflación acumulada del año anterior (se usa para becas, multas y obligaciones).<br>' +
+      '• <strong>Ejemplo de pizarrón (Pan, Año 1 base vs. Año 2):</strong> Año 1: \\(\\$3.00\\times 100 = 300\\). Año 2: \\(\\$3.30\\times 110\\) → \\(\\mathrm{PIB}_N = 363\\) (+21%), \\(\\mathrm{PIB}_R = 330\\) (+10%), Deflactor \\(= (363/330)\\times 100 = 110\\) (+10%).<br>' +
+      '• <strong>Alerta de verificación en pág. 5:</strong> en tu apunte el denominador de Paasche tiene escrito \\(\\sum P_{i0} q_{i0}\\), pero en el Deflactor (Paasche) el denominador correcto usa <strong>\\(q_{it}\\)</strong> (cantidades del año \\(t\\)), como en \\(3 \\times 110 = 330\\); fijar \\(q_{i0}\\) es el INPC de Laspeyres.',
+    formulaRole: '3 enfoques, Índice de Paasche (Deflactor) y cociente exacto real',
+    formulaTex: '$$D_t = 100 \\cdot \\frac{\\sum P_{it} q_{it}}{\\sum P_{i0} q_{it}} \\qquad \\mathrm{PIB}_{R,t} = \\frac{\\mathrm{PIB}_{N,t}}{D_t / 100} \\qquad 1 + g_{\\text{real}} = \\frac{1 + g_{\\text{nom}}}{1 + \\pi^{\\text{Def}}}$$',
     formulas: [
       {
-        name: 'Gasto agregado y Valor Añadido (Ampliación 3.3 CORE)',
-        when: 'Para sumar el PIB sin duplicar insumos intermedios ni olvidar inventarios',
-        tex: '$$\\begin{gathered} Y = C + I + G + (X - M) \\\\[6pt] \\mathrm{PIB}_{\\text{VA}} = \\sum_i (\\text{Ventas}_i - \\text{Insumos}_i) = \\mathrm{PIB}_{\\text{Renta}} \\end{gathered}$$',
+        name: 'Tres enfoques equivalentes del PIB (Tarea 7 Prob. 1)',
+        when: 'Para verificar cuentas por sectores y detectar el doble conteo de insumos',
+        tex: '$$\\begin{gathered} Y = C + I + G + (X - M) \\\\[6pt] \\mathrm{PIB}_{\\text{VA}} = \\sum_i (\\text{Ventas}_i - \\text{Insumos}_i), \\qquad \\text{Doble conteo} = \\sum \\text{Insumos} \\end{gathered}$$',
         mathLang:
-          'Cada etapa añade valor neto al bien intermedio adquirido de etapas anteriores; la suma total coincide exactamente con el precio del bien final y con la suma de salarios más beneficios.',
+          'Solo resta los insumos intermedios a las ventas brutas de cada sector para evitar contar dos veces bienes intermedios.',
         example:
-          'Trigo ($120) → Harina ($260) → Pan ($450): la suma bruta da $830, pero el PIB correcto es \\(120 + (260-120) + (450-260) = \\$450\\).',
+          'Tarea 7: Agricultura (500−200=300), Manufactura (800−450=350), Servicios (300−50=250) → PIB = 900. Ventas brutas = 1,600 (doble conteo = 700). Gasto: \\(600+180+150+(260-290)=900\\) ✓.',
       },
       {
-        name: 'PIB Nominal, PIB Real y tasa de crecimiento real',
-        when: 'Para aislar cuánta producción física creció respecto al año base o al año previo',
-        tex: '$$\\begin{gathered} \\mathrm{PIB}_{N,t} = \\sum P_{j,t} Q_{j,t}, \\qquad \\mathrm{PIB}_{R,t} = \\sum P_{j,0} Q_{j,t} \\\\[6pt] g_t = \\frac{\\mathrm{PIB}_{R,t} - \\mathrm{PIB}_{R,t-1}}{\\mathrm{PIB}_{R,t-1}} \\times 100 \\end{gathered}$$',
+        name: 'Deflactor del PIB (Índice de Paasche) e inflación interna',
+        when: 'Para construir el índice implícito de precios domésticos con cantidades corrientes q_it',
+        tex: '$$\\begin{gathered} D_t = 100 \\cdot \\frac{\\mathrm{PIB}_{N,t}}{\\mathrm{PIB}_{R,t}} = 100 \\cdot \\frac{\\sum P_{it} q_{it}}{\\sum P_{i0} q_{it}} \\\\[6pt] \\pi_t^{\\text{Def}} = \\frac{D_t - D_{t-1}}{D_{t-1}} \\times 100 \\end{gathered}$$',
         mathLang:
-          'El PIB nominal valúa con precios corrientes; el PIB real congela los precios del año base \\(P_{j,0}\\) para medir únicamente cambios en cantidades \\(Q_{j,t}\\).',
+          'Las cantidades cambian cada año según lo producido (canasta variable Paasche).',
         example:
-          'Base 2025: 100 manzanas ($2) y 40 lápices ($5) → $400. En 2026: 110 manzanas ($3) y 50 lápices ($6) → \\(\\mathrm{PIB}_N = 630\\), mientras \\(\\mathrm{PIB}_R = 2(110)+5(50)=470\\) (+17.5% real).',
+          'Pan y café (Tarea 7 Prob. 2): Año 1 \\(= 2,880\\); Año 2 nominal \\(= 3,105\\) (+7.81%), real \\(= 2,680\\) → \\(D_2 = 100(3105/2680) = 115.86\\) (inflación = 15.86%).',
       },
       {
-        name: 'Deflactor del PIB e inflación anual de producción interna',
-        when: 'Para calcular el nivel general de precios domésticos y su tasa anual de variación',
-        tex: '$$\\begin{gathered} D_t = 100 \\cdot \\frac{\\mathrm{PIB}_{N,t}}{\\mathrm{PIB}_{R,t}} \\\\[6pt] \\pi_t^{\\text{Def}} = \\frac{D_t - D_{t-1}}{D_{t-1}} \\times 100 \\end{gathered}$$',
+        name: 'Crecimiento real exacto por cociente (nunca por resta)',
+        when: 'Para pasar de crecimiento nominal y deflactor a crecimiento real exacto',
+        tex: '$$g_{\\text{real}} = \\frac{\\mathrm{PIB}_{R,t}}{\\mathrm{PIB}_{R,t-1}} - 1 = \\frac{1 + g_{\\text{nom}}}{1 + \\pi^{\\text{Def}}} - 1$$',
         mathLang:
-          'En el año base siempre \\(D_0 = 100\\). Para cualquier año \\(t\\) posterior al segundo, divide la diferencia entre \\(D_{t-1}\\), nunca entre 100.',
+          'Cuando el cambio de precios o producto es grande, el término cruzado \\(g_{\\text{real}} \\cdot \\pi\\) importa: usa siempre el cociente exacto.',
         example:
-          'Con \\(D_{2026} = 134.04\\) y \\(D_{2027} = 155.56\\), la inflación interna en 2027 es \\(\\frac{155.56-134.04}{134.04}\\times 100 = 16.05\\%\\).',
+          'En Pan y Café (Tarea 7): el alumno que resta \\(7.81\\% - 15.86\\% = -8.05\\%\\) se equivoca; el cociente exacto es \\(2680/2880 - 1 = -6.94\\%\\). Y en Autoevaluación 19 P2: \\(\\mathrm{PIB}_N\\) 2000→2240 (+12%) con \\(D_2=112\\) da \\(\\mathrm{PIB}_{R,2} = 2240/1.12 = 2000\\) → crecimiento real = 0%.',
       },
     ],
     combinationNote:
-      '<strong>Verificación rápida de examen (FRED &amp; Mankiw Cap. 23):</strong> si ves en FRED que el PIB nominal crece 11% y el PIB real crece 3%, el deflactor creció aproximadamente 8%. Y recuerda el caso de PIB vs. Bienestar: casarte con tu cocinero o pasar horas adicionales trabajando en oficina sube o baja el PIB registrado aunque los servicios físicos reales no cambien igual.',
+      '<strong>Regla de Tarea 7 Prob. 5 y FRED (Ej. 3.4):</strong> usa PIB real per cápita para comparaciones intertemporales (eliminando precios y población), recordando que omite ocio, trabajo doméstico, deterioro ambiental y distribución.',
     pluralNote:
-      '<strong>St. Louis Fed (2020) &amp; CORE Macro §3.3–3.4:</strong> el PIB no resta la depreciación ambiental ni capta el trabajo doméstico de cuidados o la economía informal; por eso sirve mejor para medir capacidad productiva que felicidad integral.',
-    coreLink: { label: 'CORE 2.0 Macro · §3.2–3.4 y FRED', url: 'https://books.core-econ.org/the-economy/macroeconomics/es/0-3-contents.html' },
+      '<strong>St. Louis Fed (2020) &amp; CORE §3.3–3.4:</strong> todo peso gastado en bienes finales remunera salarios, rentas, intereses o beneficios; por eso el enfoque del ingreso reproduce el mismo PIB que el gasto y el valor añadido.',
+    coreLink: { label: 'CORE 2.0 Macro · §3.2–3.4 y Ampliación 3.3', url: 'https://books.core-econ.org/the-economy/macroeconomics/es/0-3-contents.html' },
     simId: 'pib-deflactor',
     visual: {
       image: './assets/fig-exam-pib.jpg',
-      photoBadge: 'St. Louis Fed · CORE §3.3',
-      photoTitle: 'De la cadena productiva al PIB real',
-      photoCaption: 'Congelar los precios del año base revela si la expansión económica proviene de mayor producción física o solo de inflación.',
+      photoBadge: 'Tarea 7 · St. Louis Fed',
+      photoTitle: 'Paasche, Valor Añadido y Cociente Real',
+      photoCaption: 'Usar cantidades corrientes (Paasche) y dividir en vez de restar evita errores de magnitud.',
       chart: 'pib-nominal-vs-real',
     },
   },
@@ -294,57 +311,61 @@ export const TEORIA_EXAM = [
     blockId: 'E6',
     color: '#fbbf24',
     sessions: 'Jue 5 nov',
-    tags: ['Jue 5 nov', 'Mankiw Cap. 24', 'CORE Macro §4.2–4.3 (Ej. 4.1–4.3)', 'Vídeo U4: S. Stantcheva · Banxico Educa (2024b)'],
-    title: 'Costo de vida (INPC), sesgos, contraste con Deflactor, salario real y Fisher',
+    tags: ['Jue 5 nov', 'Mankiw Cap. 24', 'CORE §4.2–4.3 (Ej. 4.1–4.3)', 'Tarea 7 · Autoeval. 19 · Stantcheva · Banxico'],
+    title: 'INPC (Laspeyres), ponderadores, inflación compuesta y Fisher',
     coreIdea:
-      'El <strong>INPC</strong> fija las cantidades de la canasta representativa del consumidor, mientras el Deflactor fija la producción nacional del periodo. Por mantener canasta fija, el INPC tiene 3 sesgos que <strong>sobreestiman</strong> la inflación; y para comparar poder de compra o rendimientos entre años debes deflactar con el INPC y aplicar la <strong>ecuación de Fisher</strong>.',
+      'El <strong>INPC (Índice de Laspeyres)</strong> fija las cantidades \\(q_{i0}\\) de una canasta representativa para medir el costo de vida. Al estudiar datos mensuales del INEGI, la inflación anual es el producto <strong>compuesto</strong> \\(\\prod(1 + m_k) - 1\\), NO la suma simple de variaciones mensuales, y la contribución de cada bien depende de su <strong>ponderador</strong> en el gasto.',
     points: [
-      '<strong>Los 5 pasos del INPC y 3 sesgos (Mankiw Cap. 24):</strong> fijar canasta → hallar precios → costo canasta → elegir base e índice (\\(100\\cdot C_t/C_{\\text{base}}\\)) → tasa \\(\\pi_t\\). Sus tres sesgos —<em>sustitución</em>, <em>nuevos bienes</em> y <em>calidad no medida</em>— provocan que el INPC <strong>sobreestime</strong> el verdadero aumento del costo de vida.',
-      '<strong>INPC vs. Deflactor (CORE Ej. 4.1–4.3 &amp; Banxico Educa 2024b):</strong> un alza en gasolina/alimento <em>importado</em> sube el <strong>INPC</strong> pero NO el Deflactor; un alza en maquinaria/tractores <em>nacionales</em> sube el <strong>Deflactor</strong> pero NO el INPC. Además, Banxico separa la inflación en <em>subyacente</em> (tendencia persistente) y <em>no subyacente</em> (agropecuarios y energéticos volátiles).',
-      '<strong>El Sr. Índice va a Hollywood, salario real, Fisher y Stantcheva (Vídeo U4):</strong> para traer una cifra de \\(A\\) a pesos de \\(B\\) multiplica por \\(\\mathrm{INPC}_B / \\mathrm{INPC}_A\\). La tasa real exacta es \\(r = \\frac{1+i}{1+\\pi} - 1 \\approx i - \\pi\\): cuando \\(\\pi > i\\) inesperadamente, gana el deudor. <strong>S. Stantcheva</strong> explica que la gente odia la inflación porque siente sus alzas salariales como mérito propio y la inflación como un recorte injusto.',
+      '<strong>Laspeyres, sesgos y contraste con Deflactor:</strong> al fijar \\(q_{i0}\\), sobreestima el costo de vida por sesgo de sustitución, nuevos bienes y calidad. Además, bienes de consumo <em>importados</em> (ej. gasolina/trigo) mueven al INPC y no al Deflactor, mientras maquinaria <em>nacional</em> mueve al Deflactor y no al INPC.',
+      '<strong>Ponderadores e inflación compuesta (Tarea 7 Probs. 3 y 4):</strong> un bien que sube mucho de precio en % puede aportar <em>menos</em> a la inflación total que otro con mayor ponderador en el gasto base: \\(\\text{Contribución}_j = w_{j,0} \\cdot \\pi_j\\). Y con 12 meses al 0.42% mensual, la inflación anual compuesta es \\((1.0042)^{12} - 1 = 5.16\\%\\) (mayor que \\(12\\times 0.42 = 5.04\\%\\)).',
+      '<strong>Deflactación, Fisher y Stantcheva (Vídeo U4):</strong> para comparar entre épocas usa \\(\\text{Valor}_B = \\text{Valor}_A (\\mathrm{INPC}_B/\\mathrm{INPC}_A)\\). Tasa real exacta: \\(r = \\frac{1+i}{1+\\pi} - 1\\). En Autoevaluación 19 (Pregunta 5), si el ingreso sube +10% ($3,000 → $3,300) pero el INPC pasa de 100 a 103, el ingreso real sube de 30.00 a 32.04 (+6.8%, NO +7% exacto).',
     ],
-    formulaRole: 'INPC de canasta fija, conversión histórica, salario real y Fisher exacto',
-    formulaTex: '$$\\mathrm{INPC}_t = 100\\frac{C_t}{C_{\\text{base}}} \\qquad W_{\\text{real}} = \\frac{W_{\\text{nom}}}{\\mathrm{INPC}/100} \\qquad r = \\frac{1+i}{1+\\pi} - 1$$',
+    classNote:
+      '<strong>De tus apuntes de clase (pág. 5 — Índice de Laspeyres):</strong><br>' +
+      '• Fórmula de clase: \\(\\mathrm{INPC}_t = \\frac{\\sum q_{i0}\\cdot P_{it}}{\\sum q_{i0}\\cdot P_{i0}}\\times 100\\).<br>' +
+      '• <strong>Canasta del pizarrón (verificada):</strong> Tortillas 30 kg ($20 → $22: $600 → $660), Gasolina 20 L ($24 → $25: $480 → $500), Transporte <strong>40</strong> viajes (en el apunte dice 10 por lapsus; $10 → $11 da exactamente $400 → $440). Total canasta: <strong>$1,480 → $1,600</strong> (\\(\\mathrm{INPC}_1 = 108.11\\), inflación = 8.11%).',
+    formulaRole: 'Laspeyres con ponderadores, Inflación compuesta y Fisher exacto',
+    formulaTex: '$$\\mathrm{INPC}_t = 100\\frac{\\sum q_{i0} P_{it}}{\\sum q_{i0} P_{i0}} \\qquad \\pi_{\\text{anual}} = \\prod_{k=1}^{12}(1 + m_k) - 1 \\qquad r = \\frac{1+i}{1+\\pi} - 1$$',
     formulas: [
       {
-        name: 'Cálculo del INPC (canasta fija) e inflación al consumidor',
-        when: 'Para medir el costo de vida con una canasta constante de consumo',
-        tex: '$$\\begin{gathered} C_t = \\sum_j Q_{j,0} P_{j,t}, \\qquad \\mathrm{INPC}_t = 100 \\cdot \\frac{C_t}{C_{\\text{base}}} \\\\[6pt] \\pi_t^{\\text{INPC}} = \\frac{\\mathrm{INPC}_t - \\mathrm{INPC}_{t-1}}{\\mathrm{INPC}_{t-1}} \\times 100 \\end{gathered}$$',
+        name: 'INPC (Laspeyres) como suma ponderada de inflaciones individuales',
+        when: 'Para identificar qué bien pesa más, cuál sube más y cuál aporta más a la inflación (Tarea 7 P3c)',
+        tex: '$$\\begin{gathered} w_{j,0} = \\frac{q_{j,0} P_{j,0}}{C_0} \\\\[6pt] \\pi_{\\text{total}} = \\sum_j w_{j,0} \\cdot \\pi_j \\end{gathered}$$',
         mathLang:
-          'Fija las cantidades de consumo base \\(Q_{j,0}\\) y varía los precios corrientes \\(P_{j,t}\\). Al calcular inflación de un año \\(t\\), usa siempre \\(\\mathrm{INPC}_{t-1}\\) en el denominador.',
+          'Cada ponderador \\(w_{j,0}\\) es la proporción del gasto en el bien \\(j\\) durante el año base. La contribución del bien \\(j\\) es su peso por su propia variación porcentual.',
         example:
-          'Canasta de 4 tacos + 2 refrescos: en 2025 cuesta $100 (INPC = 100); en 2026 cuesta $110 (INPC = 110, \\(\\pi=10\\%\\)); en 2027 cuesta $121 → \\(\\pi_{2027} = \\frac{121-110}{110}\\times 100 = 10\\%\\).',
+          'Tarea 7 (Tortillas 39.3% del gasto y sube 9.52% → aporta 3.75 pp; Gasolina 27.0% y sube 12.5% → aporta 3.37 pp; Transporte 33.7% y sube 11.11% → aporta 3.75 pp): aunque la gasolina subió más en %, tortillas y transporte aportaron más a la inflación total (10.86%).',
       },
       {
-        name: 'Conversión histórica ("El Sr. Índice va a Hollywood") y Salario Real',
-        when: 'Para comparar dólares/pesos de distintas épocas o verificar si un aumento salarial ganó poder real',
-        tex: '$$\\begin{gathered} \\text{Valor}_{B} = \\text{Valor}_{A} \\cdot \\frac{\\mathrm{INPC}_B}{\\mathrm{INPC}_A} \\\\[6pt] W_{\\text{real}, t} = \\frac{W_{\\text{nom}, t}}{\\mathrm{INPC}_t / 100} \\end{gathered}$$',
+        name: 'Inflación anual compuesta vs. suma de variaciones mensuales',
+        when: 'Para trabajar con el Boletín INEGI del INPC mensual (Tarea 7 Prob. 4)',
+        tex: '$$\\pi_{\\text{anual}} = \\left[\\prod_{k=1}^{12} (1 + m_k)\\right] - 1 > \\sum_{k=1}^{12} m_k \\quad (\\text{si } m_k > 0)$$',
         mathLang:
-          'Lleva cantidades nominales pasadas al poder adquisitivo del año destino, o deflacta cualquier nómina para expresarla en pesos del año base.',
+          'Cada inflación mensual se aplica sobre un índice acumulado ya más alto que el del mes previo (efecto interés compuesto sobre precios).',
         example:
-          'Un boleto costaba $20 en 1980 (INPC = 10) y hoy cuesta $90 (INPC = 120): el boleto de 1980 equivalía a \\(20 \\times (120/10) = \\$240\\) de hoy (era más caro antes). Si ganas $10,450 con INPC = 110, tu salario real es $9,500.',
+          'Con datos INEGI sep 2026 (INPC = 146.075, mensual 0.42%): 12 meses constantes a +0.42% NO dan \\(12 \\times 0.42 = 5.04\\%\\), sino \\((1.0042)^{12} - 1 = 5.16\\%\\).',
       },
       {
-        name: 'Ecuación exacta y aproximada de Fisher (tasas real vs. nominal)',
-        when: 'Para evaluar el rendimiento real de inversiones, CETES o créditos ante la inflación',
-        tex: '$$r = \\frac{1 + i}{1 + \\pi} - 1 \\approx i - \\pi$$',
+        name: 'Deflactación (Sr. Índice), Salario Real y Ecuación Exacta de Fisher',
+        when: 'Para convertir cifras históricas, evaluar poder de compra y hallar tasas reales exactas',
+        tex: '$$\\begin{gathered} \\text{Valor}_B = \\text{Valor}_A \\cdot \\frac{\\mathrm{INPC}_B}{\\mathrm{INPC}_A}, \\qquad W_{\\text{real}} = \\frac{W_{\\text{nom}}}{\\mathrm{INPC}/100} \\\\[6pt] r = \\frac{1+i}{1+\\pi} - 1 \\approx i - \\pi \\end{gathered}$$',
         mathLang:
-          'Divide el rendimiento bruto nominal \\((1+i)\\) entre el crecimiento de precios \\((1+\\pi)\\). Si una inflación inesperada hace \\(r < 0\\), gana el deudor y pierde el acreedor.',
+          'Cuando \\(\\pi > i\\) inesperadamente, la tasa real ex post es negativa: gana el deudor y pierde el acreedor.',
         example:
-          'Con tasa nominal \\(i = 15.5\\%\\) e inflación \\(\\pi = 5\\%\\): la tasa real exacta es \\(\\frac{1.155}{1.05} - 1 = 10.0\\%\\) (la aproximación simple daría 10.5%, errando por 0.5 pp).',
+          'Autoevaluación 19 P5: si el ingreso sube de $3,000 (INPC=100) a $3,300 (INPC=103), el ingreso real en unidades del índice sube de 30 a 32.04 (+6.8%).',
       },
     ],
     combinationNote:
-      '<strong>Regla de oro para elegir entre Deflactor e INPC en examen:</strong> ¿el bien se produjo <em>en el país</em>? → Deflactor. ¿Lo <em>compran los hogares domésticos</em> para consumir? → INPC. Por eso una computadora importada vendida a familias mueve al INPC pero NO al Deflactor; y un robot industrial hecho en México vendido a fábricas mueve al Deflactor pero NO al INPC.',
+      '<strong>Regla de examen:</strong> en tablas INPC de 3 años recuerda dividir entre \\(\\mathrm{INPC}_{t-1}\\); en boletines mensuales compuestos multiplica factores \\((1 + m_k)\\); y para comparar choques externos vs. locales aplica el filtro: consumo importado → INPC; capital nacional → Deflactor.',
     pluralNote:
-      '<strong>Banxico Educa (2024b) &amp; S. Stantcheva (Vídeo U4 CORE):</strong> distinguir inflación subyacente vs. no subyacente ayuda al banco central a no sobrerreaccionar a choques temporales de alimentos o energía, mientras que los estudios de Stantcheva revelan por qué la ilusión nominal vuelve políticamente muy impopular la inflación.',
+      '<strong>Banxico Educa (2024b) &amp; S. Stantcheva (Vídeo U4):</strong> Banxico monitorea la inflación subyacente (excluye agropecuarios y energéticos volátiles) porque la población siente fuerte aversión a las alzas de precios básicos cotidianos.',
     coreLink: { label: 'CORE 2.0 Macro · §4.2–4.3 y Stantcheva', url: 'https://books.core-econ.org/the-economy/macroeconomics/es/0-3-contents.html' },
     simId: 'inpc-fisher',
     visual: {
       image: './assets/fig-exam-banxico.jpg',
-      photoBadge: 'Banxico Educa (2024b) · CORE U4',
-      photoTitle: 'Canasta INPC, subyacente y Fisher',
-      photoCaption: 'Medir el costo de vida con rigor evita confundir aumentos nominales con ganancia real de poder adquisitivo.',
+      photoBadge: 'Banxico Educa · Tarea 7',
+      photoTitle: 'Laspeyres, ponderadores y composición mensual',
+      photoCaption: 'El peso en el gasto del año base define cuánto mueve cada producto a la inflación agregada.',
       chart: 'inpc-vs-deflactor',
     },
   },

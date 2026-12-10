@@ -43,31 +43,31 @@ export const EVALUACION_MICRO = {
         blockId: 'D',
         statement: '[Parcial 2A · I.1] Un bien es público cuando lo provee el gobierno. Por eso el transporte público de una ciudad, al ser operado por el Estado, es un bien público.',
         answer: false,
-        rubric: '<strong>Falso.</strong> Un bien público se define por sus propiedades económicas (<strong>no excluible y no rival</strong>), no por quién lo provee. El transporte público es excluible (se cobra tarifa) y rival en horas pico (congestión).',
+        rubric: '<strong>Falso.</strong> [Criterio indispensable oficial]: "Público" no describe quién opera el bien, sino exclusión y rivalidad. El transporte público cobra pasaje (excluible) y se satura en hora pico (parcialmente rival) → cae en <strong>bienes públicos congestionables</strong> (CORE §10.7), igual que parques o bibliotecas.',
       },
       {
         blockId: 'C',
         statement: '[Parcial 2A · I.2] Si se aplica el mismo impuesto por unidad en dos mercados, la pérdida de eficiencia será mayor en aquel cuyas curvas de oferta y demanda sean más elásticas.',
         answer: true,
-        rubric: '<strong>Verdadero.</strong> A mayor elasticidad, mayor contracción en la cantidad intercambiada (\\(Q^* - Q_t\\)) ante la misma cuña \\(t\\), haciendo mayor el triángulo \\(\\PIE = \\frac{1}{2}t(Q^* - Q_t)\\).',
+        rubric: '<strong>Verdadero.</strong> [Criterio indispensable oficial]: La \\(\\PIE = \\frac{1}{2}t\\Delta Q\\) depende críticamente de la caída de la cantidad (\\(\\Delta Q\\)), no solo del monto de \\(t\\); a mayor elasticidad, mayor contracción en \\(Q\\) y mayor pérdida.',
       },
       {
         blockId: 'C',
         statement: '[Parcial 2A · I.3] Si una asignación de recursos es eficiente en el sentido de Pareto, entonces es justa.',
         answer: false,
-        rubric: '<strong>Falso.</strong> Eficiencia de Pareto (nadie mejora sin empeorar a otro) es compatible con desigualdad extrema. La justicia o equidad requiere criterios normativos adicionales.',
+        rubric: '<strong>Falso.</strong> [Criterio indispensable oficial]: Eficiencia y equidad son criterios distintos. Una asignación donde una sola persona se queda con todo sigue siendo Pareto-eficiente; elegir entre asignaciones eficientes exige criterios de justicia normativos.',
       },
       {
         blockId: 'D',
         statement: '[Parcial 2B · I.1] Una misma carretera urbana sin casetas de cobro puede analizarse como un bien público cuando circula poco tráfico y como un recurso de acceso abierto cuando está congestionada.',
         answer: true,
-        rubric: '<strong>Verdadero.</strong> Sin peaje es siempre no excluible; vacía es no rival (bien público), pero congestionada el uso de un auto retrasa a los demás (se vuelve rival → recurso común).',
+        rubric: '<strong>Verdadero.</strong> [Criterio indispensable oficial]: Sin casetas es no excluible en ambos casos y la rivalidad depende del nivel de uso: Periférico fluido (11 a.m.) es no rival → bien público; congestionado (8 a.m.) es rival → recurso de acceso abierto/común.',
       },
       {
         blockId: 'D',
         statement: '[Parcial 2A · I.5] Según el argumento de Coase, una externalidad se resuelve de manera eficiente únicamente si el gobierno asigna el derecho de propiedad a la parte perjudicada.',
         answer: false,
-        rubric: '<strong>Falso.</strong> Si los costos de transacción son bajos, las partes negocian el resultado eficiente sin importar a quién se asigne el derecho; la asignación solo define quién paga a quién (distribución).',
+        rubric: '<strong>Falso.</strong> [Criterio indispensable oficial]: Irrelevancia de la asignación para la eficiencia siempre que existan <strong>derechos bien definidos</strong> y <strong>costos de transacción bajos</strong>; la asignación inicial solo define quién paga a quién (distribución).',
       },
       {
         blockId: 'E',
@@ -142,6 +142,25 @@ export const EVALUACION_MICRO = {
         solution:
           '<p>\\(90 - 4Q = 10 \\Rightarrow Q_m = 20\\), \\(P_m = 90 - 40 = 50\\). Beneficio: \\((50 - 10)(20) - 200 = 600\\).</p>' +
           '<p>Competencia: \\(Q_c = 40, P_c = 10\\). \\(\\PIE = \\frac{1}{2}(50 - 10)(40 - 20) = 400\\). Margen de Lerner: \\((50-10)/50 = 0.8 = 1/1.25\\) ✓.</p>',
+      },
+      {
+        blockId: 'C',
+        title: '[Examen Parcial 2B · III.1] Cemento: Carga Asimétrica (2:1), Excedentes y PIE',
+        prompt:
+          'Mercado de bultos de cemento: \\(Q_d = 800 - 10P\\) y \\(Q_s = -400 + 20P\\) (\\(Q\\) en miles). El gobierno fija un impuesto de \\(t = 9\\) por bulto a los vendedores. Calcula: (a) equilibrio libre \\(P^*, Q^*\\), (b) precio comprador \\(P_c\\), (c) precio vendedor \\(P_v\\), (d) recaudación fiscal y (e) pérdida irrecuperable de eficiencia \\(\\PIE\\).',
+        inputs: [
+          { label: '\\(P^*\\) inicial', unit: '$', expected: 40 },
+          { label: '\\(P_c\\) comprador', unit: '$', expected: 46 },
+          { label: '\\(P_v\\) vendedor', unit: '$', expected: 37 },
+          { label: 'Recaudación fiscal', unit: 'miles $', expected: 3060 },
+          { label: 'Peso muerto (\\(\\PIE\\))', unit: 'miles $', expected: 270 },
+        ],
+        hints: [
+          'Inicial: \\(800 - 10P = -400 + 20P \\Rightarrow 30P = 1200 \\Rightarrow P^* = 40, Q^* = 400\\) (con \\(|\\varepsilon_d|=1\\) y \\(\\varepsilon_s=2\\), por eso compradores pagan 2/3 de \\(t\\)).',
+          'Con \\(t = 9\\): \\(800 - 10P_c = -400 + 20(P_c - 9) \\Rightarrow Q_t = 340\\).',
+        ],
+        solution:
+          '<p>(a) \\(P^* = 40, Q^* = 400\\) (\\(\\ET_0 = 8,000 + 4,000 = 12,000\\)). (b)–(c) \\(P_c = 46, P_v = 37, Q_t = 340\\): compradores absorben $6 y vendedores $3 (razón 2:1 exactamente inversa a \\(|\\varepsilon_d|=1\\) vs. \\(\\varepsilon_s=2\\)). (d) \\(\\Rec = 9\\times 340 = 3,060\\). (e) \\(\\PIE = \\frac{1}{2}(9)(400-340) = 270\\) ✓.</p>',
       },
     ],
   },

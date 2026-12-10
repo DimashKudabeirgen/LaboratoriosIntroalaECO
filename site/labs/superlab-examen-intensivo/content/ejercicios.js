@@ -111,6 +111,20 @@ export const EVALUACION_EXAM = {
         answer: 1,
         explanation: '\\(r = \\frac{1.20}{1.25} - 1 = 0.96 - 1 = -4.0\\%\\) (la aproximación −5% yerra en 1 punto porcentual con inflaciones altas).',
       },
+      {
+        blockId: 'E4',
+        prompt: '[Lectura Oficial Ej. 4] Un hogar urbano de 4 personas gana $9,600 al mes ($2,400 por persona) y tiene 1 carencia social. Con las líneas INEGI sept 2026 (LPEI = $2,590.61, LPI = $4,951.66), sus integrantes están en:',
+        options: ['Pobreza extrema (por estar debajo de la LPEI).', 'Pobreza moderada (estar debajo de la LPEI no basta para extrema si solo hay 1 carencia; hacen falta 3 o más).', 'Vulnerable por ingresos.'],
+        answer: 1,
+        explanation: 'Trampa literal del Ejercicio 4 de la Lectura (Hogar E): pobreza extrema exige ingreso < LPEI Y 3+ carencias sociales.',
+      },
+      {
+        blockId: 'E5',
+        prompt: '[Autoevaluación 19 P2] Una economía tiene PIB nominal de 2,000 en el año 1 y de 2,240 en el año 2. El deflactor del año 2 (año 1 = base) es 112. ¿Cuál es el crecimiento real?',
+        options: ['+12%', '0% (PIB real 2 = 2,240 / 1.12 = 2,000; toda la variación nominal fueron precios).', '−10%'],
+        answer: 1,
+        explanation: 'Error frecuente diagnosticado en la Autoevaluación 19: divide 2,240 / 1.12 = 2,000; crecimiento real = 2000/2000 − 1 = 0%.',
+      },
     ],
 
     vf: [
@@ -118,13 +132,13 @@ export const EVALUACION_EXAM = {
         blockId: 'E1',
         statement: 'Un bien es público cuando lo provee el gobierno; por eso el transporte público de la ciudad, al ser operado por el Estado, es un bien público. (Parcial 2A I.1)',
         answer: false,
-        rubric: '<strong>Falso.</strong> Un bien público se define por ser <em>no excluible</em> y <em>no rival</em>, no por quién lo provea. El transporte público es excluible (requiere boleto) y rival en hora pico (congestión).',
+        rubric: '<strong>Falso.</strong> [Criterio indispensable del solucionario oficial]: "Público" no describe quién lo provee u opera, sino dos propiedades económicas: no excluible y no rival. El transporte público cobra tarifa (excluible) y se satura en hora pico (parcialmente rival), por lo que cae en <strong>bienes públicos congestionables</strong> (CORE §10.7).',
       },
       {
         blockId: 'E1',
         statement: 'Una misma carretera urbana sin casetas de cobro puede analizarse como un bien público cuando circula poco tráfico y como un recurso común cuando está congestionada. (Parcial 2B I.1)',
         answer: true,
-        rubric: '<strong>Verdadero.</strong> Al no tener casetas es no excluible en ambos casos; sin tráfico es no rival (bien público impuro), pero al congestionarse el uso de un coche frena al resto y se vuelve rival (recurso común).',
+        rubric: '<strong>Verdadero.</strong> Sin casetas es siempre no excluible. A las 11 a.m. sin tráfico es no rival (bien público); a las 8 a.m. en hora pico cada auto extra reduce la velocidad de los demás (se vuelve rival → recurso de acceso abierto).',
       },
       {
         blockId: 'E2',
@@ -134,15 +148,15 @@ export const EVALUACION_EXAM = {
       },
       {
         blockId: 'E3',
-        statement: 'Si subir moderadamente el salario mínimo no redujo el empleo en una localidad, eso demuestra necesariamente que los empleadores tenían poder de monopsonio (o fricciones fuera del modelo competitivo puro).',
-        answer: true,
-        rubric: '<strong>Verdadero (con matiz empírico).</strong> En competencia perfecta pura (\\(w = VPMg_L\\)), cualquier salario mínimo por encima del equilibrio destruye empleo; bajo monopsonio, el piso salarial aplana el \\(CMg_L\\) permitiendo expandir \\(L\\).',
+        statement: 'Si subir el salario mínimo no redujo el empleo, eso prueba por sí solo que los empleadores tenían poder de mercado (monopsonio). (Tarea Bloque E Prob. 5d)',
+        answer: false,
+        rubric: '<strong>Falso.</strong> Es consistente con el modelo de monopsonio, pero no lo demuestra por sí solo: también ocurre si el salario mínimo no es restrictivo (debajo del equilibrio), si la demanda laboral es muy inelástica o si hubo ajuste vía horas/precios.',
       },
       {
         blockId: 'E4',
         statement: 'Si una asignación de recursos es eficiente en el sentido de Pareto, entonces es justa y socialmente deseable. (Parcial 2A I.3)',
         answer: false,
-        rubric: '<strong>Falso.</strong> La eficiencia de Pareto no juzga la distribución del pastel: concentrar todo el ingreso en un solo individuo sigue siendo Pareto-eficiente porque no puedes darle a otro sin quitarle al primero.',
+        rubric: '<strong>Falso.</strong> [Solucionario oficial]: Eficiencia y equidad son criterios distintos. Una asignación donde una sola persona se queda con todo es Pareto-eficiente; elegir entre asignaciones eficientes exige un criterio normativo de justicia (sobre resultado o procedimiento).',
       },
       {
         blockId: 'E5',
@@ -238,6 +252,42 @@ export const EVALUACION_EXAM = {
         ],
         solution:
           '<p>(a) \\(\\mathrm{PIB}_R = 2(120)+6(60) = 600\\). (b) \\(D_{2026} = 100(780/600) = 130\\). (c) \\(W_{\\text{real}} = 13,000 / 1.25 = \\$10,400\\). (d) \\(r = \\frac{1.30}{1.25} - 1 = 1.04 - 1 = 4.0\\%\\) (la aproximación simple daría 5%).</p>',
+      },
+      {
+        blockId: 'E4',
+        title: 'Nivel 2 · Prob. 5 (Lectura Oficial Ej. 1–3): Lorenz Discreto, Impuesto Progresivo y Dos Fórmulas',
+        prompt:
+          '(a) Cinco hogares ganan 2, 3, 5, 6 y 24 miles de pesos (Total = 40): calcula el área \\(B\\) bajo la curva de Lorenz y el Coeficiente de Gini resultante. (b) Un gobierno cobra impuesto progresivo (0%, 0%, 10%, 20%, 30%) a los hogares (1, 2, 3, 4, 10): el nuevo Gini es \\(88/265\\) —¿cuánto vale redondeado a dos decimales? (c) Un periodista compara el Gini de un municipio de 10 grupos calculado con la fórmula de CORE (0.43) con el nacional de Lorenz: convierte el 0.43 al equivalente de Lorenz usando \\(G_{\\text{CORE}} \\cdot \\frac{n-1}{n}\\).',
+        inputs: [
+          { label: '(a1) Área B bajo Lorenz', unit: 'área', expected: 0.265, absTol: 0.005 },
+          { label: '(a2) Gini = 1 − 2B', unit: 'índice', expected: 0.47, absTol: 0.01 },
+          { label: '(b) Gini tras impuesto progresivo', unit: 'índice', expected: 0.33, absTol: 0.01 },
+          { label: '(c) Gini municipal corregido a Lorenz', unit: 'índice', expected: 0.387, absTol: 0.005 },
+        ],
+        hints: [
+          'Acumulados porcentuales de (2, 3, 5, 6, 24): 0.05, 0.125, 0.25, 0.40, 1.00. Trapecios de ancho 0.20.',
+          '\\(88/265 \\approx 0.332\\). Para convertir de CORE a Lorenz en \\(n=10\\) grupos: \\(0.43 \\times (9/10) = 0.387\\).',
+        ],
+        solution:
+          '<p>(a) \\(B = \\frac{1}{5}(0.025+0.0875+0.1875+0.325+0.70)=0.265 \\implies A=0.235 \\implies G = 0.47\\). (b) Impuesto progresivo baja el Gini de 0.40 a \\(88/265 \\approx 0.33\\) (mientras 20% parejo lo dejaría igual en 0.40). (c) \\(0.43 \\times 9/10 = 0.387\\) (prácticamente idéntico al 0.391 nacional).</p>',
+      },
+      {
+        blockId: 'E5',
+        title: 'Nivel 2 · Prob. 6 (Tarea 7 Oficial Probs. 1, 2 y 4): 3 Sectores, Pan/Café y Compuesta',
+        prompt:
+          '(A) Tres sectores: Agricultura (ventas 500, insumos 200), Manufactura (800, 450), Servicios (300, 50) → calcula el PIB por valor añadido y el doble conteo de las ventas brutas. (B) Pan y Café: Año 1 (base) = 120 panes ($4) y 40 kg café ($60) = $2,880; Año 2 = 130 panes ($4.50) y 36 kg café ($70) → calcula el crecimiento real exacto (%) por cociente (nunca por resta). (C) Si la inflación mensual es 0.42% durante 12 meses, calcula la inflación anual compuesta (%).',
+        inputs: [
+          { label: '(A1) PIB por Valor Añadido', unit: 'M$', expected: 900 },
+          { label: '(A2) Doble conteo (ventas − PIB)', unit: 'M$', expected: 700 },
+          { label: '(B) Crecimiento real exacto Pan/Café (%)', unit: '%', expected: -6.94, absTol: 0.15 },
+          { label: '(C) Inflación anual compuesta (0.42%/mes)', unit: '%', expected: 5.16, absTol: 0.08 },
+        ],
+        hints: [
+          'Valor añadido = 300 + 350 + 250 = 900; ventas brutas = 1,600. En Pan/Café: PIB Real 2 = \\(4(130) + 60(36) = 2,680\\).',
+          'Crecimiento real = \\((2680/2880 - 1)\\times 100 = -6.94\\%\\). Inflación compuesta = \\((1.0042^{12} - 1)\\times 100\\).',
+        ],
+        solution:
+          '<p>(A) PIB = 900; doble conteo = 1,600 − 900 = 700 (suma de insumos). (B) Nominal 2 = 3,105 (+7.81%), Real 2 = 2,680, Deflactor = 115.86 (+15.86%); crecimiento real exacto = \\(2680/2880 - 1 = -6.94\\%\\) (la resta errónea daba −8.05%). (C) \\((1.0042)^{12}-1 = 5.16\\%\\) (mayor que \\(12 \\times 0.42 = 5.04\\%\\)).</p>',
       },
     ],
   },
@@ -580,6 +630,75 @@ export const EVALUACION_EXAM = {
         answer: 0,
         explanation: 'Aplica siempre la doble regla: consumo (con importados) → INPC; producción doméstica (con bienes de capital) → Deflactor.',
       },
+      // +6 Reactivos Oficiales (uno por bloque E1-E6 de los 6 nuevos PDFs)
+      {
+        blockId: 'E1',
+        kind: 'E1 · Solucionario Parcial 2A/2B (I.1)',
+        prompt: 'De acuerdo con los solucionarios oficiales del Parcial 2, ¿qué distingue al transporte público de una carretera sin casetas a las 11 a.m. frente a las 8 a.m.?',
+        options: [
+          'El transporte público es excluible (tarifa) y parcialmente rival en hora pico (bien público congestionable), mientras la carretera sin casetas pasa de bien público (11 a.m.) a recurso de acceso abierto (8 a.m.) según su nivel de uso.',
+          'Ambos son bienes públicos puros en cualquier horario porque pertenecen al Estado.',
+          'La exclusión depende de la hora del día y no del cobro de tarifa.',
+        ],
+        answer: 0,
+        explanation: 'Síntesis literal de los reactivos I.1 de las Versiones A y B del Parcial 2.',
+      },
+      {
+        blockId: 'E2',
+        kind: 'E2 · Apuntes de clase (Mankiw vs. CORE & Ingresos)',
+        prompt: 'Según tus apuntes de clase sobre mercados competitivos, ¿qué afirmación es correcta respecto a CORE Econ y al ingreso promedio (IP) vs. marginal (IMg)?',
+        options: [
+          'CORE añade ausencia de externalidades y contratos completos; además \\(IP = P\\) se cumple siempre, pero \\(IMg = P\\) solo en competencia perfecta.',
+          'Tanto \\(IP = P\\) como \\(IMg = P\\) se cumplen también en monopolio.',
+          'Mankiw exige contratos completos pero no precio único.',
+        ],
+        answer: 0,
+        explanation: 'Apunte directo de pág. 1: \\(IP = P\\) siempre; \\(IMg = P\\) únicamente cuando la firma no incide en el precio.',
+      },
+      {
+        blockId: 'E3',
+        type: 'num',
+        prompt: '[Apuntes de clase pág. 3] Un monopolista vende \\(Q_0 = 100\\) unidades a \\(P_0 = \\$9\\) (\\(IT = 900\\)). Para vender \\(Q_1 = 101\\) unidades debe bajar el precio a \\(P_1 = \\$8\\) para todas las 101 unidades (\\(IT = 808\\)). ¿Cuál es el Ingreso Marginal (\\(IMg\\)) exacto de esa unidad adicional?',
+        inputLabel: 'IMg (puede ser negativo)',
+        unit: '$',
+        expected: -92,
+        placeholder: '-92',
+        explanation: '\\(IMg = IT_1 - IT_0 = 808 - 900 = -92\\) (gana +$8 por la unidad extra pero pierde $100 al bajar $1 a las 100 previas).',
+      },
+      {
+        blockId: 'E4',
+        kind: 'E4 · Lectura Desigualdad 2026 (INEGI + Selección)',
+        prompt: 'Según la Lectura obligatoria de Desigualdad y Pobreza (2026), ¿qué par de afirmaciones oficiales son verdaderas respecto a México?',
+        options: [
+          'Desde julio de 2025 el INEGI asumió la medición de la pobreza (que bajó a 29.6% en 2024 pero con 32.2% vulnerables por carencias); y corregir por selección positiva sube la brecha salarial de género de 6.1% a 26%.',
+          'CONEVAL sigue midiendo solo pobreza monetaria y el Gini de INEGI (0.391) contradice al del Banco Mundial (42.6).',
+          'Un impuesto proporcional del 20% a todos reduce a la mitad el Coeficiente de Gini.',
+        ],
+        answer: 0,
+        explanation: 'Integra transición CONEVAL→INEGI, cifras 2024 (Comunicado 118/25) y Arceo-Gómez & Campos-Vázquez (2014).',
+      },
+      {
+        blockId: 'E5',
+        type: 'num',
+        prompt: '[Tarea 7 Prob. 2e / Autoeval. 19] En Pan y Café el PIB real del Año 1 fue $2,880 y el del Año 2 fue $2,680 (el nominal creció +7.81% y el deflactor +15.86%). Calcula el crecimiento real EXACTO (%) usando el cociente (redondea a 2 decimales).',
+        inputLabel: 'Crecimiento real exacto (%)',
+        unit: '%',
+        expected: -6.94,
+        absTol: 0.15,
+        placeholder: '-6.94',
+        explanation: '\\(\\frac{2680}{2880} - 1 = \\frac{1.0781}{1.1586} - 1 = -6.94\\%\\) (nunca restes 7.81 − 15.86).',
+      },
+      {
+        blockId: 'E6',
+        type: 'num',
+        prompt: '[Tarea 7 Prob. 4a / INEGI sep 2026] En septiembre de 2026 la inflación mensual fue de 0.42%. Si la inflación mensual se mantuviera exactamente en 0.42% durante 12 meses seguidos, ¿cuál sería la inflación anual COMPUESTA (%)? (2 decimales).',
+        inputLabel: 'Inflación anual compuesta (%)',
+        unit: '%',
+        expected: 5.16,
+        absTol: 0.08,
+        placeholder: '5.16',
+        explanation: '\\((1 + 0.0042)^{12} - 1 = 0.051578 \\implies 5.16\\%\\) (superior a la suma simple \\(12 \\times 0.42 = 5.04\\%\\)).',
+      },
     ],
 
     integration: {
@@ -603,20 +722,19 @@ export const EVALUACION_EXAM = {
 
     essay: {
       blockId: 'E6',
-      title: 'Juicio Crítico CIDE: Regulación de mercados vs. Poder adquisitivo y Bienestar',
+      title: 'Juicio Crítico CIDE (Tarea 7 P5 + Lectura Ej. 7): ¿Debe el PIB per cápita ser la meta principal y cómo juzgan las 3 filosofías una pensión universal?',
       prompt:
-        'Un gobierno enfrenta reclamos por precios altos en bienes básicos: un asesor propone fijar precios máximos universales y publicar solo el crecimiento del PIB nominal; otro propone política de competencia (COFECE) junto con transferencias indexadas al INPC. Evalúa ambas propuestas.',
+        'Combina los dos ensayos oficiales de tus lecturas: (A) "¿Debe el PIB per cápita ser la meta principal de la política económica de México?" y (B) evalúa la Pensión Universal para Adultos Mayores desde las tres tradiciones de Mankiw Cap. 20 (Utilitarismo, Rawls y Libertarismo).',
       criteria: [
-        '(i) Identificar ganadores y perdedores de fijar precios máximos vs. promover entrada/sancionar colusión (gas LP/monopolios).',
-        '(ii) Presentar el mejor argumento a favor de cada estrategia (steelmanning).',
-        '(iii) Distinguir claramente entre eficiencia de Pareto, equidad (Lorenz/Gini) y medición real (PIB real, Deflactor vs. INPC, \\(W_{\\text{real}}\\), Stantcheva).',
-        '(iv) Indicar qué datos concretos (COFECE, IHH, INPC subyacente/no subyacente, salario real, ENIGH) zanjarían la política.',
+        '(i) Identificar ganadores y perdedores de priorizar el PIB per cápita (omisiones: ocio, cuidados, deterioro ambiental, distribución/Gini y carencias INEGI).',
+        '(ii) Presentar el mejor argumento a favor y en contra para cada una de las 3 tradiciones filosóficas respecto a la pensión universal (equidad sustantiva vs. procedimental).',
+        '(iii) Distinguir entre contabilidad y causalidad (transferencias INEGI 0.450 → 0.391) e ilusión nominal vs. poder adquisitivo real (INPC, Fisher, Stantcheva).',
+        '(iv) Especificar qué evidencia concreta verificable (INEGI ENIGH/pobreza 2024, ESRU-EMOVI, INPC subyacente) cambiaría tu postura sin inventar cifras.',
       ],
       modelGuide:
         '<ul>' +
-        '<li><strong>Precios máximos vs. Competencia:</strong> un tope rígido por debajo del costo competitivo crea desabasto y mercado negro; sancionar cárteles (COFECE) y bajar barreras reduce el margen de Lerner de forma sostenible.</li>' +
-        '<li><strong>Medición e indexación:</strong> usar PIB nominal oculta la inflación; indexar transferencias y analizar el INPC (cuidando sesgos de canasta fija) protege el salario real de los deciles bajos analizados por Lustig y Esquivel.</li>' +
-        '<li><strong>Evidencia decisiva:</strong> evolución del índice IHH, márgenes sobre costo marginal, inventarios regionales y encuestas de gasto ENIGH/CONEVAL.</li>' +
+        '<li><strong>PIB per cápita como meta:</strong> a favor, se correlaciona fuertemente con salud y educación; en contra, ignora desigualdad (Lustig 2020: puede caer el Gini mientras crecen las distancias absolutas), pobreza multidimensional (48.2% sin seguridad social) y ambiente.</li>' +
+        '<li><strong>3 filosofías sobre Pensión Universal (Lectura Ej. 7):</strong> Utilitarismo (a favor: utilidad marginal mayor en ancianos sin pensión; en contra: también paga a ricos con costo de eficiencia fiscal); Rawls (a favor si mejora al peor situado; en contra: focalizar mejoraría más al peor situado con el mismo presupuesto); Libertarismo (en contra por impuestos coactivos; mejor argumento a favor: al ser universal no castiga el ahorro ni depende de cuánto gana cada quien).</li>' +
         '</ul>',
     },
   },

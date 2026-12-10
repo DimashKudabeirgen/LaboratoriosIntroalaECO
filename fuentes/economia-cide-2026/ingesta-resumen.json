@@ -43,5 +43,37 @@
       "pages": 15,
       "visual_pages": []
     }
+  ],
+  "recursos_nuevos_dic2026": [
+    {
+      "file": "Lectura_Desigualdad_y_Pobreza.pdf",
+      "pages": 13,
+      "extracted": "lecturas-y-nuevos/Lectura_Desigualdad_y_Pobreza.md"
+    },
+    {
+      "file": "apuntes_eco.pdf",
+      "pages": 5,
+      "extracted": "lecturas-y-nuevos/apuntes_eco.md"
+    },
+    {
+      "file": "BloqueG_autoevaluacion_sesion19.pdf",
+      "pages": 2,
+      "extracted": "lecturas-y-nuevos/BloqueG_autoevaluacion_sesion19.md"
+    },
+    {
+      "file": "BloqueG_tarea_sesion19.pdf",
+      "pages": 3,
+      "extracted": "lecturas-y-nuevos/BloqueG_tarea_sesion19.md"
+    },
+    {
+      "file": "Examen_Parcial2_VersionA_Soluciones.pdf",
+      "pages": 9,
+      "extracted": "lecturas-y-nuevos/Examen_Parcial2_VersionA_Soluciones.md"
+    },
+    {
+      "file": "Examen_Parcial2_VersionB_Soluciones.pdf",
+      "pages": 9,
+      "extracted": "lecturas-y-nuevos/Examen_Parcial2_VersionB_Soluciones.md"
+    }
   ]
 }

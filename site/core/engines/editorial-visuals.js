@@ -150,9 +150,9 @@ const CHARTS = {
   }),
 
   'core-lorenz-gini': () => ({
-    kicker: 'CORE Econ §5.11 — CONEVAL y OCDE',
-    title: 'Curva de Lorenz y Coeficiente de Gini (México vs. OCDE)',
-    caption: 'Cuanto más se aleja la curva de Lorenz de la diagonal de 45° (igualdad perfecta), mayor es el área A y más alto el coeficiente de Gini (México ~0.43 vs. promedio OCDE ~0.31).',
+    kicker: 'CORE Econ §5.11–5.12 — INEGI ENIGH 2024 & Banco Mundial',
+    title: 'Curva de Lorenz y Coeficiente de Gini (México 2024 vs. OCDE)',
+    caption: 'ENIGH 2024: INEGI reporta G = 0.391 (por hogares, bajó desde 0.449 en 2016) y Banco Mundial 42.6 (por persona); sin transferencias habría sido 0.450. Promedio OCDE ≈ 0.31.',
     html: `
       ${svgHeader('0 0 460 220', 'Curva de Lorenz y Coeficiente de Gini comparando México y promedio OCDE')}
         <defs>
@@ -169,7 +169,7 @@ const CHARTS = {
         <path d="M 56,184 Q 268,176 396,26" fill="none" stroke="#f472b6" stroke-width="2.9" stroke-linecap="round"/>
         <text x="212" y="96" fill="var(--lab-muted)" font-size="10" font-weight="600">Igualdad perfecta (45°)</text>
         <text x="196" y="122" fill="#34d399" font-size="10.2" font-weight="700">OCDE (G ≈ 0.31)</text>
-        <text x="326" y="166" fill="#f472b6" font-size="10.5" font-weight="700">México (G ≈ 0.43)</text>
+        <text x="330" y="166" fill="#f472b6" font-size="10.2" font-weight="700">México (0.391–0.426)</text>
         <text x="226" y="203" text-anchor="middle" fill="var(--lab-muted)" font-size="10">% acumulado de hogares</text>
         <text x="48" y="34" text-anchor="end" fill="var(--lab-muted)" font-size="9.5">100%</text>
         <text x="48" y="186" text-anchor="end" fill="var(--lab-muted)" font-size="9.5">0%</text>
@@ -329,7 +329,7 @@ const CHARTS = {
         <circle cx="424" cy="104" r="4.5" fill="#34d399"/>
         <text x="414" y="28" text-anchor="end" fill="#22d3ee" font-size="10.5" font-weight="700">PIB Nominal (P corrientes)</text>
         <text x="414" y="96" text-anchor="end" fill="#34d399" font-size="10.5" font-weight="700">PIB Real (P año base)</text>
-        <text x="350" y="72" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="600">Efecto precios (Deflactor)</text>
+        <text x="416" y="82" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="600">Efecto precios (Deflactor)</text>
         <text x="60" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2022</text>
         <text x="152" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2023</text>
         <text x="244" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2024</text>
@@ -399,6 +399,80 @@ const CHARTS = {
       </svg>
     `,
   }),
+
+  'inegi-pobreza-2024': () => ({
+    kicker: 'INEGI Comunicado 118/25 (ago 2025) & Boletín 624/26 (oct 2026)',
+    title: 'Pobreza Multidimensional en México (2018–2024) y Carencias',
+    caption: 'Tras asumir INEGI la medición (jul 2025), la pobreza cayó a 29.6%, pero creció la vulnerabilidad por carencias (32.2%); la carencia mayor es seguridad social (48.2%). Líneas urbanas sep 2026: LPI $4,951.66, LPEI $2,590.61.',
+    html: `
+      ${svgHeader('0 0 460 220', 'Evolución oficial de pobreza multidimensional en México 2018-2024 según INEGI')}
+        <line x1="42" y1="176" x2="432" y2="176" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <text x="115" y="22" text-anchor="middle" fill="#f472b6" font-size="10.5" font-weight="700">Pobreza (% pob.)</text>
+        <rect x="64" y="64" width="28" height="112" rx="6" fill="#f472b6" opacity="0.55"/>
+        <text x="78" y="57" text-anchor="middle" fill="var(--lab-muted)" font-size="10" font-weight="600">41.9%</text>
+        <text x="78" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9.5">2018</text>
+        <rect x="102" y="79" width="28" height="97" rx="6" fill="#f472b6" opacity="0.75"/>
+        <text x="116" y="72" text-anchor="middle" fill="var(--lab-muted)" font-size="10" font-weight="600">36.3%</text>
+        <text x="116" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9.5">2022</text>
+        <rect x="140" y="97" width="28" height="79" rx="6" fill="#f472b6" opacity="0.95"/>
+        <text x="154" y="90" text-anchor="middle" fill="#f472b6" font-size="10.5" font-weight="700">29.6%</text>
+        <text x="154" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9.5">2024</text>
+
+        <line x1="194" y1="26" x2="194" y2="196" stroke="var(--lab-border)" stroke-dasharray="4 4"/>
+
+        <text x="266" y="22" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">Vuln. por carencias</text>
+        <rect x="216" y="106" width="28" height="70" rx="6" fill="#fbbf24" opacity="0.55"/>
+        <text x="230" y="99" text-anchor="middle" fill="var(--lab-muted)" font-size="10" font-weight="600">26.4%</text>
+        <text x="230" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9.5">2018</text>
+        <rect x="254" y="98" width="28" height="78" rx="6" fill="#fbbf24" opacity="0.75"/>
+        <text x="268" y="91" text-anchor="middle" fill="var(--lab-muted)" font-size="10" font-weight="600">29.4%</text>
+        <text x="268" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9.5">2022</text>
+        <rect x="292" y="90" width="28" height="86" rx="6" fill="#fbbf24" opacity="0.95"/>
+        <text x="306" y="83" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">32.2%</text>
+        <text x="306" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9.5">2024</text>
+
+        <line x1="342" y1="26" x2="342" y2="196" stroke="var(--lab-border)" stroke-dasharray="4 4"/>
+
+        <text x="394" y="22" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">2024 Claves</text>
+        <rect x="358" y="48" width="28" height="128" rx="6" fill="#a78bfa" opacity="0.88"/>
+        <text x="372" y="41" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">48.2%</text>
+        <text x="372" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9">Seg. Soc.</text>
+        <rect x="398" y="162" width="28" height="14" rx="5" fill="#fb7185" opacity="0.9"/>
+        <text x="412" y="155" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="700">5.3%</text>
+        <text x="412" y="193" text-anchor="middle" fill="var(--lab-muted)" font-size="9">Extrema</text>
+      </svg>
+    `,
+  }),
+
+  'monopsonio-laboral': () => ({
+    kicker: 'Apuntes de clase (pág. 4) — Bloque E · Joan Robinson',
+    title: 'Monopsonio laboral: CMgL (doble pendiente) vs. Competencia',
+    caption: 'Al ser único comprador de trabajo, subir salario a un nuevo trabajador encarece toda la nómina: CMgL sube el doble de rápido que la oferta laboral, reduciendo empleo (Lm < L*) y salario (wm < w*).',
+    html: `
+      ${svgHeader('0 0 460 220', 'Diagrama de monopsonio laboral mostrando CMgL, Oferta laboral y VPMgL')}
+        <line x1="54" y1="184" x2="424" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.3"/>
+        <line x1="54" y1="22" x2="54" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.3"/>
+        <path d="M 54,44 L 336,156" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 54,158 L 360,54" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 54,158 L 220,26" fill="none" stroke="#a78bfa" stroke-width="2.9" stroke-linecap="round"/>
+        <line x1="156" y1="85" x2="156" y2="184" stroke="#a78bfa" stroke-dasharray="4 4"/>
+        <line x1="54" y1="123" x2="156" y2="123" stroke="#a78bfa" stroke-dasharray="4 4"/>
+        <line x1="238" y1="118" x2="238" y2="184" stroke="#fbbf24" stroke-dasharray="4 4"/>
+        <line x1="54" y1="118" x2="238" y2="118" stroke="#fbbf24" stroke-dasharray="4 4"/>
+        <circle cx="156" cy="85" r="4.5" fill="#a78bfa"/>
+        <circle cx="156" cy="123" r="5" fill="#fb7185"/>
+        <circle cx="238" cy="118" r="4.5" fill="#fbbf24"/>
+        <text x="226" y="34" fill="#a78bfa" font-size="10.2" font-weight="700">CMgL (doble pend.)</text>
+        <text x="364" y="54" fill="#34d399" font-size="10.2" font-weight="700">Oferta w(L)</text>
+        <text x="342" y="160" text-anchor="start" fill="#38bdf8" font-size="10.2" font-weight="700">VPMgL (Demanda)</text>
+        <text x="48" y="126" text-anchor="end" fill="#fb7185" font-size="9.8" font-weight="700">wm</text>
+        <text x="48" y="114" text-anchor="end" fill="#fbbf24" font-size="9.8" font-weight="700">w*</text>
+        <text x="156" y="200" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="700">Lm</text>
+        <text x="238" y="200" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">L*</text>
+        <text x="422" y="202" text-anchor="end" fill="var(--lab-muted)" font-size="10">Trabajo (L)</text>
+      </svg>
+    `,
+  }),
 };
 
 /**
@@ -413,7 +487,7 @@ export function renderEditorialVisual(spec) {
     ? `
       <figure class="ed-plate ed-plate-photo">
         <div class="ed-photo-frame">
-          <img src="${spec.image}" alt="${spec.imageAlt || spec.photoTitle || 'Ilustración editorial'}" loading="lazy" decoding="async">
+          <img src="${spec.image}" alt="${spec.imageAlt || spec.photoTitle || 'Ilustración editorial'}" loading="eager" decoding="async">
           <div class="ed-photo-scrim"></div>
           ${spec.photoBadge ? `<span class="ed-photo-badge">${spec.photoBadge}</span>` : ''}
         </div>

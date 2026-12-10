@@ -21,8 +21,8 @@ export const TEORIA_MACRO = [
       '<strong>Regla de oro del Syllabus:</strong> distingue siempre <em>nominal vs. real</em> (a precios constantes del año base) y <em>stocks vs. flujos</em> (PIB e ingreso son flujos por periodo; capital, riqueza y deuda son stocks en un instante).',
     points: [
       '<strong>Tres formas equivalentes de medir el PIB:</strong> (1) Gasto \\(Y = C + I + G + (X - M)\\), (2) Valor añadido \\(\\sum(\\text{Ventas} - \\text{Insumos intermedios})\\) y (3) Ingreso. <em>Cuidado:</em> transferencias (pensiones) NO son \\(G\\); acciones o casas usadas NO son \\(I\\).',
-      '<strong>Deflactor vs. INPC:</strong> el deflactor cubre <em>todo lo producido internamente</em> (canasta variable); el INPC cubre una <em>canasta fija de consumo</em> que incluye bienes importados (ej. gasolina). El INPC tiende a sobreestimar la inflación por sesgo de sustitución, nuevos bienes y calidad.',
-      '<strong>Salario real y ecuación de Fisher:</strong> \\(W_{\\text{real}} = W_{\\text{nom}} / (\\mathrm{INPC}/100)\\). Tasa real exacta: \\(r = \\frac{1 + i}{1 + \\pi} - 1 \\approx i - \\pi\\).',
+      '<strong>Deflactor (Paasche) vs. INPC (Laspeyres):</strong> el deflactor usa cantidades corrientes \\(q_{it}\\) de <em>todo lo producido internamente</em>; el INPC fija cantidades base \\(q_{i0}\\) de consumo (incluye importados) y se descompone por ponderadores de gasto. En boletines mensuales, la inflación anual es <em>compuesta</em> (\\(\\prod(1+m_k)-1\\)), nunca suma simple.',
+      '<strong>Cociente exacto, Salario real, UMA y Fisher:</strong> para pasar de crecimiento nominal y deflactor a crecimiento real divide siempre por cociente (\\(\\frac{1+g_{\\text{nom}}}{1+\\pi}-1\\)), nunca restes tasas grandes. \\(W_{\\text{real}} = W_{\\text{nom}} / (\\mathrm{INPC}/100)\\); \\(r = \\frac{1 + i}{1 + \\pi} - 1 \\approx i - \\pi\\).',
     ],
     formulaRole: 'Identidad del PIB, Deflactor del PIB, inflación y Ecuación de Fisher',
     formulaTex: '$$Y = C + I + G + (X - M) \\qquad D_t = 100\\frac{\\mathrm{PIB}_N}{\\mathrm{PIB}_R} \\qquad 1 + r = \\frac{1 + i}{1 + \\pi}$$',
@@ -56,7 +56,7 @@ export const TEORIA_MACRO = [
       },
     ],
     combinationNote:
-      '<strong>Cadena de examen (Tablas de Cuentas Nacionales):</strong> (1) Calcula \\(\\mathrm{PIB}_{\\text{nom}}\\) con precios de cada año y \\(\\mathrm{PIB}_{\\text{real}}\\) fijando precios del año base; (2) obtén el Deflactor \\(D_t\\) y la inflación \\(\\pi_t\\); (3) introduce \\(\\pi_t\\) en Fisher para hallar la tasa real \\(r\\) o deflacta un salario nominal.',
+      '<strong>Cadena de examen (Tarea 7 + Autoevaluación 19):</strong> (1) Calcula \\(\\mathrm{PIB}_{\\text{nom}}\\) y \\(\\mathrm{PIB}_{\\text{real}}\\) (Paasche) y pasa de nominal a real <strong>dividiendo por el deflactor/100</strong> (nunca restando porcentajes grandes); (2) calcula el INPC (Laspeyres), su inflación compuesta mensual si aplica y la contribución por ponderador; (3) introduce \\(\\pi_t\\) en Fisher para hallar \\(r\\) o deflacta ingresos (y recuerda la UMA anual).',
     pluralNote:
       '<strong>CORE Macro §3.3 &amp; Stantcheva (Vídeo U4):</strong> el PIB mide producción de mercado, no trabajo doméstico no remunerado, deterioro ambiental ni distribución. Además, los hogares experimentan aversión a la inflación cuando sus salarios nominales se ajustan más lento que los precios.',
     coreLink: { label: 'CORE 2.0 Macro · Unidades 3 y 4', url: 'https://books.core-econ.org/the-economy/macroeconomics/es/0-3-contents.html' },

@@ -231,4 +231,118 @@ export const TABLAS_EXAM = [
       ],
     },
   },
+  {
+    id: 'lorenz-trapecios-e4',
+    blockId: 'E4',
+    color: '#f472b6',
+    title: 'E4 · Curva de Lorenz por Trapecios y Gini (Lectura Oficial Ej. 1)',
+    schema: {
+      intro:
+        'Cinco hogares con ingresos mensuales de <strong>2, 3, 5, 6 y 24</strong> miles de pesos (Total = <strong>40</strong>). Calcula la participación de cada hogar (%), el acumulado de Lorenz (\\(L_k\\)), y el área de cada trapecio (\\(\\frac{1}{5}\\cdot\\frac{L_{k-1}+L_k}{2}\\)) para verificar que \\(B = 0.265 \\implies A = 0.235 \\implies \\mathrm{Gini} = 0.47\\).',
+      columns: [
+        { label: 'Hogar (k)', definition: 'Ordenado del 20% más pobre al 20% más rico.', formula: 'Ancho = 0.20', units: 'Quintil', interpretation: 'Cada hogar representa 20% de la población.' },
+        { label: 'Ingreso ($k)', definition: 'Ingreso corriente mensual.', formula: '\\(y_k\\)', units: 'miles $', interpretation: 'Total acumulado = 40.' },
+        { label: 'Participación (%)', definition: 'Fracción del ingreso total.', formula: '\\((y_k / 40)\\times 100\\)', units: '%', interpretation: 'Mide cuánto del total recibe cada grupo.' },
+        { label: 'Acumulado Lₖ (%)', definition: 'Altura de la Curva de Lorenz.', formula: '\\(L_k = \\sum_{j\\le k} s_j\\)', units: '% acum.', interpretation: 'Se grafica en 20, 40, 60, 80 y 100%.' },
+        { label: 'Área trapecio Bₖ', definition: 'Área del trapecio bajo la curva de Lorenz.', formula: '\\(0.2\\cdot\\frac{L_{k-1}+L_k}{2}\\)', units: 'área (0–0.5)', interpretation: 'La suma de Bₖ da B; luego Gini = 1 − 2B.' },
+      ],
+      rows: [
+        {
+          cells: [
+            { type: 'label', display: '1 (0–20%)' },
+            { type: 'exogenous', display: '2' },
+            { type: 'calc', display: '5.0', expected: 5, inputs: ['0-1'], recipe: '\\((2/40)\\times 100 = 5\\%\\)', hint: 'Divide 2 entre 40 y multiplica por 100.' },
+            { type: 'calc', display: '5.0', expected: 5, inputs: ['0-2'], recipe: '\\(0 + 5 = 5\\%\\)', hint: 'Primer grupo: igual a su participación.' },
+            { type: 'calc', display: '0.005', expected: 0.005, absTol: 0.002, inputs: ['0-3'], recipe: '\\(0.2\\times\\frac{0 + 0.05}{2} = 0.005\\)', hint: 'Base 0.2 × promedio de alturas (0 y 0.05).' },
+          ],
+        },
+        {
+          cells: [
+            { type: 'label', display: '2 (20–40%)' },
+            { type: 'exogenous', display: '3' },
+            { type: 'calc', display: '7.5', expected: 7.5, inputs: ['1-1'], recipe: '\\((3/40)\\times 100 = 7.5\\%\\)', hint: '3 / 40 = 7.5%.' },
+            { type: 'calc', display: '12.5', expected: 12.5, inputs: ['0-3', '1-2'], recipe: '\\(5 + 7.5 = 12.5\\%\\)', hint: 'Suma 5% + 7.5%.' },
+            { type: 'calc', display: '0.0175', expected: 0.0175, absTol: 0.002, inputs: ['0-3', '1-3'], recipe: '\\(0.2\\times\\frac{0.05 + 0.125}{2} = 0.0175\\)', hint: 'Base 0.2 × promedio (0.05 y 0.125).' },
+          ],
+        },
+        {
+          cells: [
+            { type: 'label', display: '3 (40–60%)' },
+            { type: 'exogenous', display: '5' },
+            { type: 'calc', display: '12.5', expected: 12.5, inputs: ['2-1'], recipe: '\\((5/40)\\times 100 = 12.5\\%\\)', hint: '5 / 40 = 12.5%.' },
+            { type: 'calc', display: '25.0', expected: 25, inputs: ['1-3', '2-2'], recipe: '\\(12.5 + 12.5 = 25\\%\\)', hint: '12.5 + 12.5 = 25%.' },
+            { type: 'calc', display: '0.0375', expected: 0.0375, absTol: 0.002, inputs: ['1-3', '2-3'], recipe: '\\(0.2\\times\\frac{0.125 + 0.25}{2} = 0.0375\\)', hint: 'Base 0.2 × promedio (0.125 y 0.25).' },
+          ],
+        },
+        {
+          cells: [
+            { type: 'label', display: '4 (60–80%)' },
+            { type: 'exogenous', display: '6' },
+            { type: 'calc', display: '15.0', expected: 15, inputs: ['3-1'], recipe: '\\((6/40)\\times 100 = 15\\%\\)', hint: '6 / 40 = 15%.' },
+            { type: 'calc', display: '40.0', expected: 40, inputs: ['2-3', '3-2'], recipe: '\\(25 + 15 = 40\\%\\)', hint: '25 + 15 = 40%.' },
+            { type: 'calc', display: '0.065', expected: 0.065, absTol: 0.002, inputs: ['2-3', '3-3'], recipe: '\\(0.2\\times\\frac{0.25 + 0.40}{2} = 0.065\\)', hint: 'Base 0.2 × promedio (0.25 y 0.40).' },
+          ],
+        },
+        {
+          cells: [
+            { type: 'label', display: '5 (80–100%)' },
+            { type: 'exogenous', display: '24' },
+            { type: 'calc', display: '60.0', expected: 60, inputs: ['4-1'], recipe: '\\((24/40)\\times 100 = 60\\%\\)', hint: '24 / 40 = 60%.' },
+            { type: 'calc', display: '100.0', expected: 100, inputs: ['3-3', '4-2'], recipe: '\\(40 + 60 = 100\\%\\)', hint: 'Siempre cierra en 100%.' },
+            { type: 'calc', display: '0.140', expected: 0.14, absTol: 0.002, inputs: ['3-3', '4-3'], recipe: '\\(0.2\\times\\frac{0.40 + 1.00}{2} = 0.140\\). Suma B = 0.265 → Gini = 1 − 2(0.265) = 0.47 ✓', hint: 'Base 0.2 × promedio (0.40 y 1.00).' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'ponderadores-inpc-t7',
+    blockId: 'E6',
+    color: '#fbbf24',
+    title: 'E6 · Canasta Oficial, Ponderadores y Aporte a Inflación (Tarea 7 Prob. 3)',
+    schema: {
+      intro:
+        'Canasta de <strong>Tarea 7 Bloque G</strong>: 25 kg de tortillas, 15 L de gasolina y 50 viajes en transporte público. Calcula el costo de cada rubro en año 0 y año 1, su <strong>ponderador en el gasto base (%)</strong>, su variación porcentual y su <strong>contribución en puntos porcentuales</strong> a la inflación total (10.86%).',
+      columns: [
+        { label: 'Bien (Canasta q₀)', definition: 'Cantidad fija representativa.', formula: '\\(q_{j,0}\\)', units: 'Unidades', interpretation: 'Se mantiene constante entre periodos.' },
+        { label: 'Precios (P₀ → P₁)', definition: 'Precio observado año 0 y año 1.', formula: '\\(P_0 \\to P_1\\)', units: '$', interpretation: 'Dato exógeno.' },
+        { label: 'Costo Año 0 ($)', definition: 'Gasto base en ese bien.', formula: '\\(q_0 \\cdot P_0\\)', units: '$', interpretation: 'Suma total C₀ = $1,335.' },
+        { label: 'Costo Año 1 ($)', definition: 'Gasto a precios del año 1.', formula: '\\(q_0 \\cdot P_1\\)', units: '$', interpretation: 'Suma total C₁ = $1,480.' },
+        { label: 'Ponderador w₀ (%)', definition: 'Peso del bien en el gasto base.', formula: '\\((q_0 P_0 / 1335)\\times 100\\)', units: '%', interpretation: 'Tortillas pesan más (39.3%).' },
+        { label: 'Aporte a inflación (pp)', definition: 'Contribución en puntos porcentuales.', formula: '\\(w_0 \\cdot \\pi_j = \\frac{\\Delta \\text{Costo}_j}{1335}\\times 100\\)', units: 'pp', interpretation: 'Suma de aportes = inflación total (10.86%).' },
+      ],
+      rows: [
+        {
+          cells: [
+            { type: 'label', display: 'Tortillas (25 kg)' },
+            { type: 'exogenous', display: '$21 → $23' },
+            { type: 'calc', display: '525', expected: 525, inputs: ['0-1'], recipe: '\\(25 \\times 21 = 525\\)', hint: '25 × 21.' },
+            { type: 'calc', display: '575', expected: 575, inputs: ['0-1'], recipe: '\\(25 \\times 23 = 575\\)', hint: '25 × 23.' },
+            { type: 'calc', display: '39.3', expected: 39.33, absTol: 0.25, inputs: ['0-2'], recipe: '\\((525 / 1335)\\times 100 = 39.33\\%\\) (el que más pesa)', hint: 'Divide 525 entre 1,335 y ×100.' },
+            { type: 'calc', display: '3.75', expected: 3.75, absTol: 0.15, inputs: ['0-2', '0-3'], recipe: '\\((575 - 525)/1335 \\times 100 = 3.75\\) pp', hint: 'Aumento $50 / gasto base $1,335 × 100.' },
+          ],
+        },
+        {
+          cells: [
+            { type: 'label', display: 'Gasolina (15 L)' },
+            { type: 'exogenous', display: '$24 → $27' },
+            { type: 'calc', display: '360', expected: 360, inputs: ['1-1'], recipe: '\\(15 \\times 24 = 360\\)', hint: '15 × 24.' },
+            { type: 'calc', display: '405', expected: 405, inputs: ['1-1'], recipe: '\\(15 \\times 27 = 405\\)', hint: '15 × 27.' },
+            { type: 'calc', display: '27.0', expected: 26.97, absTol: 0.25, inputs: ['1-2'], recipe: '\\((360 / 1335)\\times 100 = 26.97\\%\\)', hint: 'Divide 360 entre 1,335 y ×100.' },
+            { type: 'calc', display: '3.37', expected: 3.37, absTol: 0.15, inputs: ['1-2', '1-3'], recipe: '\\((405 - 360)/1335 \\times 100 = 3.37\\) pp (sube más %: +12.5%, ¡pero aporta menos!)', hint: 'Aumento $45 / $1,335 × 100.' },
+          ],
+        },
+        {
+          cells: [
+            { type: 'label', display: 'Transporte (50 v.)' },
+            { type: 'exogenous', display: '$9 → $10' },
+            { type: 'calc', display: '450', expected: 450, inputs: ['2-1'], recipe: '\\(50 \\times 9 = 450\\)', hint: '50 × 9.' },
+            { type: 'calc', display: '500', expected: 500, inputs: ['2-1'], recipe: '\\(50 \\times 10 = 500\\)', hint: '50 × 10.' },
+            { type: 'calc', display: '33.7', expected: 33.71, absTol: 0.25, inputs: ['2-2'], recipe: '\\((450 / 1335)\\times 100 = 33.71\\%\\)', hint: 'Divide 450 entre 1,335 y ×100.' },
+            { type: 'calc', display: '3.75', expected: 3.75, absTol: 0.15, inputs: ['2-2', '2-3'], recipe: '\\((500 - 450)/1335 \\times 100 = 3.75\\) pp. Total = 3.75 + 3.37 + 3.75 = 10.86% ✓', hint: 'Aumento $50 / $1,335 × 100.' },
+          ],
+        },
+      ],
+    },
+  },
 ];
