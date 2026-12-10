@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superlaboratorio Intensivo de Examen · Micro + Macro (Bloques D–F) · CIDE O2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../../core/base.css">
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-in">
+      <a class="brand-chip" href="../../index.html">
+        <span class="brand-emblem">E</span>
+        <span>Examen Intensivo · 7 Sesiones</span>
+      </a>
+      <div class="nav-pill-group">
+        <a class="glass-pill-btn" href="../superlab-microeconomia/index.html">Micro completa</a>
+        <a class="glass-pill-btn" href="../superlab-macroeconomia/index.html">Macro completa</a>
+        <button type="button" class="glass-pill-btn" id="sound-toggle">🔊 Sonido</button>
+        <button type="button" class="glass-pill-btn" id="theme-toggle">Modo claro</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-band" id="inicio">
+    <div class="hero-in">
+      <div>
+        <span class="crumb-pill">
+          <span class="crumb-idx">CIDE O2026</span>
+          <span>Bienes Públicos · Empresa y Monopolio · Desigualdad · PIB · INPC</span>
+        </span>
+        <h1 class="hero-title">
+          <span class="hero-title-dim">Tu examen completo en un solo lugar —</span>
+          <span class="hero-title-focus">teoría pura, fórmulas y ejercicios intensivos.</span>
+        </h1>
+        <p class="hero-lead">
+          Diseñado exactamente sobre las 7 sesiones de tu evaluación (Mankiw Caps. 11, 13–15, 19–20, 23–24 + CORE 2.0 + Ostrom, Sandel, COFECE, FRED y Stantcheva): 5 simuladores a 60 FPS, 18 fórmulas KaTeX resueltas, 6 casos reales, 4 tablas CIDE, 24 flashcards y simulacro cronometrado de 30 reactivos.
+        </p>
+        <div class="block-strip" id="hero-blocks"></div>
+        <div class="hero-actions">
+          <a class="btn-solid-pill" href="#simuladores">Abrir 5 simuladores 60 FPS</a>
+          <a class="btn-frosted-pill" href="#estudio" data-jump-tab="practica">Simulacro 30 preguntas</a>
+          <a class="btn-frosted-pill" href="#estudio" data-jump-tab="formulario">Formulario (18)</a>
+        </div>
+      </div>
+      <div class="hero-toy" id="hero-toy"></div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section id="simuladores">
+      <div class="sec-head-block">
+        <span class="crumb-pill">
+          <span class="crumb-idx">01</span>
+          <span>Cabina Interactiva de Modelos de Examen · 60 FPS</span>
+        </span>
+        <h2 class="sec-title"><span class="dim">Domina los 5 gráficos que </span>siempre preguntan en el examen</h2>
+        <p class="sec-lead">Recursos comunes y licencia de Ostrom, Monopolio vs. Competencia (PIE y Lerner), Curva de Lorenz/Gini, PIB Nominal vs. Real y Deflactor, e INPC vs. Deflactor con ecuación exacta de Fisher.</p>
+      </div>
+
+      <div class="ed-sub-label">Selecciona un modelo del examen (5)</div>
+      <div class="model-switcher" id="model-switcher"></div>
+
+      <div class="lab-stage">
+        <div class="stage-canvas-card">
+          <div class="lab-fig" style="padding:12px 12px 0">
+            <svg id="exam-svg" role="img" aria-label="Simulador interactivo del Superlaboratorio de Examen"></svg>
+          </div>
+          <div id="exam-player"></div>
+        </div>
+        <aside>
+          <div class="panel-card" id="exam-controls"></div>
+        </aside>
+      </div>
+
+      <div id="exam-kpis"></div>
+    </section>
+
+    <section id="estudio">
+      <div class="sec-head-block">
+        <span class="crumb-pill">
+          <span class="crumb-idx">02</span>
+          <span>Entrenamiento Intensivo CIDE · 7 Sesiones Evaluadas</span>
+        </span>
+        <h2 class="sec-title"><span class="dim">Práctica masiva — </span>teoría, tablas, casos y simulacro de 30 reactivos</h2>
+        <p class="sec-lead">Incluye reactivos reales de las Tareas del Bloque D/E y Parcial 2 junto con el bloque completo de PIB e INPC para detectar y corregir puntos débiles antes del examen.</p>
+      </div>
+      <div class="subtabs-wrap">
+        <div class="subtabs" role="tablist" aria-label="Pestañas del Superlaboratorio de Examen">
+          <button type="button" role="tab" data-tab="teoria" class="is-active"><span>Teoría Pura</span><span class="tab-badge">E1–E6</span></button>
+          <button type="button" role="tab" data-tab="formulario"><span>Formulario</span><span class="tab-badge">18</span></button>
+          <button type="button" role="tab" data-tab="mundoreal"><span>Mundo Real</span><span class="tab-badge">6</span></button>
+          <button type="button" role="tab" data-tab="tablas"><span>Tablas</span><span class="tab-badge">4</span></button>
+          <button type="button" role="tab" data-tab="flashcards"><span>Flashcards</span><span class="tab-badge">24</span></button>
+          <button type="button" role="tab" data-tab="practica"><span>Examen</span><span class="tab-badge">30+</span></button>
+          <button type="button" role="tab" data-tab="diagnostico"><span>Debilidades</span></button>
+        </div>
+      </div>
+      <div id="tab-stage"></div>
+      <div id="feedback-mount"></div>
+    </section>
+  </main>
+
+  <nav class="floating-dock" aria-label="Navegación rápida">
+    <a href="#inicio" class="is-active" data-dock="inicio">Inicio</a>
+    <a href="#simuladores" data-dock="sim">Simuladores</a>
+    <a href="#estudio" data-dock="fm" data-jump-tab="formulario">Formulario</a>
+    <a href="#estudio" data-dock="tb" data-jump-tab="tablas">Tablas</a>
+    <a href="#estudio" data-dock="fc" data-jump-tab="flashcards">Flashcards</a>
+    <a href="#estudio" data-dock="ex" data-jump-tab="practica">Examen</a>
+  </nav>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

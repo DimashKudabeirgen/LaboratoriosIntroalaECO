@@ -303,6 +303,102 @@ const CHARTS = {
       </svg>
     `,
   }),
+
+  'pib-nominal-vs-real': () => ({
+    kicker: 'FRED / St. Louis Fed (2020) — Mankiw Cap. 23',
+    title: 'PIB Nominal vs. PIB Real (a precios base 2022)',
+    caption: 'La brecha vertical entre el PIB Nominal y el PIB Real representa el efecto puro de los precios acumulados (Deflactor del PIB > 100 tras el año base).',
+    html: `
+      ${svgHeader('0 0 460 220', 'Comparación de PIB Nominal frente a PIB Real con precios constantes')}
+        <defs>
+          <linearGradient id="pibGap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.06"/>
+          </linearGradient>
+        </defs>
+        <line x1="46" y1="184" x2="434" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="46" y1="24" x2="46" y2="184" stroke="var(--lab-border-strong)" stroke-width="1.2"/>
+        <line x1="60" y1="28" x2="60" y2="184" stroke="var(--lab-muted)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <text x="68" y="38" fill="var(--lab-muted)" font-size="10" font-weight="600">Año base (Nominal = Real)</text>
+        <path d="M 60,152 L 152,126 L 244,96 L 336,64 L 424,34 L 424,104 L 336,118 L 244,132 L 152,143 L 60,152 Z" fill="url(#pibGap)"/>
+        <path d="M 60,152 L 152,126 L 244,96 L 336,64 L 424,34" fill="none" stroke="#22d3ee" stroke-width="2.9" stroke-linecap="round"/>
+        <path d="M 60,152 L 152,143 L 244,132 L 336,118 L 424,104" fill="none" stroke="#34d399" stroke-width="2.9" stroke-linecap="round"/>
+        <line x1="424" y1="34" x2="424" y2="104" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3 3"/>
+        <circle cx="60" cy="152" r="4.5" fill="#fbbf24"/>
+        <circle cx="424" cy="34" r="4.5" fill="#22d3ee"/>
+        <circle cx="424" cy="104" r="4.5" fill="#34d399"/>
+        <text x="414" y="28" text-anchor="end" fill="#22d3ee" font-size="10.5" font-weight="700">PIB Nominal (P corrientes)</text>
+        <text x="414" y="96" text-anchor="end" fill="#34d399" font-size="10.5" font-weight="700">PIB Real (P año base)</text>
+        <text x="350" y="72" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="600">Efecto precios (Deflactor)</text>
+        <text x="60" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2022</text>
+        <text x="152" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2023</text>
+        <text x="244" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2024</text>
+        <text x="336" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2025</text>
+        <text x="424" y="202" text-anchor="middle" fill="var(--lab-muted)" font-size="10">2026</text>
+      </svg>
+    `,
+  }),
+
+  'inpc-vs-deflactor': () => ({
+    kicker: 'CORE Macro §4.2–4.3 — Mankiw Cap. 24 — Banxico Educa',
+    title: 'Deflactor del PIB vs. INPC: las 4 diferencias clave',
+    caption: 'Aunque ambos miden la inflación general, difieren en qué bienes cubren y en cómo ponderan los precios a lo largo del tiempo.',
+    html: `
+      <div class="ed-matrix-grid">
+        <div class="ed-m-cell" style="--mc:#34d399">
+          <span class="ed-m-tag">Producción interna</span>
+          <strong>Deflactor: todo lo producido aquí</strong>
+          <p>Incluye maquinaria o bienes de capital fabricados en el país; excluye importaciones.</p>
+        </div>
+        <div class="ed-m-cell" style="--mc:#fbbf24">
+          <span class="ed-m-tag">Consumo doméstico</span>
+          <strong>INPC: canasta del consumidor</strong>
+          <p>Incluye gasolina, electrónica o trigo importado que compran las familias; excluye bienes de capital.</p>
+        </div>
+        <div class="ed-m-cell" style="--mc:#22d3ee">
+          <span class="ed-m-tag">Ponderación dinámica</span>
+          <strong>Deflactor: canasta variable</strong>
+          <p>Las cantidades cambian cada año según lo producido (índice Paasche), reflejando sustituciones reales.</p>
+        </div>
+        <div class="ed-m-cell" style="--mc:#fb7185">
+          <span class="ed-m-tag">Ponderación fija · 3 sesgos</span>
+          <strong>INPC: canasta fija</strong>
+          <p>Tiende a sobreestimar el costo de vida por sesgo de sustitución, nuevos bienes y mejoras de calidad.</p>
+        </div>
+      </div>
+    `,
+  }),
+
+  'fisher-salario-real': () => ({
+    kicker: 'Mankiw Cap. 24 — Vídeo U4 CORE: S. Stantcheva',
+    title: 'Tasa nominal vs. tasa real e ilusión salarial (Fisher)',
+    caption: 'Si tu salario nominal sube 5% pero el INPC sube 8%, tu poder adquisitivo real cae; del mismo modo, una tasa nominal alta con alta inflación arroja una tasa real negativa.',
+    html: `
+      ${svgHeader('0 0 460 215', 'Comparación de tasa nominal, inflación, tasa real de Fisher y salario real')}
+        <line x1="36" y1="138" x2="426" y2="138" stroke="var(--lab-border-strong)" stroke-width="1.3"/>
+        <text x="122" y="24" text-anchor="middle" fill="var(--lab-muted)" font-size="10.5" font-weight="600">Caso A: Inflación moderada (i=10%, π=4%)</text>
+        <rect x="48" y="48" width="42" height="90" rx="7" fill="#22d3ee" opacity="0.88"/>
+        <text x="69" y="42" text-anchor="middle" fill="#22d3ee" font-size="10.5" font-weight="700">i 10%</text>
+        <rect x="102" y="102" width="42" height="36" rx="7" fill="#fbbf24" opacity="0.88"/>
+        <text x="123" y="96" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">π 4%</text>
+        <rect x="156" y="86" width="42" height="52" rx="7" fill="#34d399" opacity="0.9"/>
+        <text x="177" y="80" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700">r +5.8%</text>
+
+        <line x1="230" y1="30" x2="230" y2="195" stroke="var(--lab-border)" stroke-dasharray="4 4"/>
+
+        <text x="336" y="24" text-anchor="middle" fill="var(--lab-muted)" font-size="10.5" font-weight="600">Caso B: Inflación sorpresiva (i=6%, π=9%)</text>
+        <rect x="260" y="84" width="42" height="54" rx="7" fill="#22d3ee" opacity="0.88"/>
+        <text x="281" y="78" text-anchor="middle" fill="#22d3ee" font-size="10.5" font-weight="700">i 6%</text>
+        <rect x="314" y="57" width="42" height="81" rx="7" fill="#fbbf24" opacity="0.88"/>
+        <text x="335" y="51" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">π 9%</text>
+        <rect x="368" y="138" width="42" height="27" rx="7" fill="#fb7185" opacity="0.92"/>
+        <text x="389" y="180" text-anchor="middle" fill="#fb7185" font-size="10.5" font-weight="700">r −2.8%</text>
+
+        <text x="123" y="198" text-anchor="middle" fill="#34d399" font-size="10" font-weight="600">Ahorrador gana poder de compra</text>
+        <text x="335" y="198" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="600">Gana deudor · Pierde acreedor</text>
+      </svg>
+    `,
+  }),
 };
 
 /**
