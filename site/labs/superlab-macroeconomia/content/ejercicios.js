@@ -1,67 +1,392 @@
 /**
  * superlab-macroeconomia/content/ejercicios.js
- * Simulacro de Examen Final Macro en 3 niveles (estandar CIDE).
+ * Simulacro Masivo de Examen Final Macro en 3 niveles (estandar CIDE) con Teoria Integrada:
+ *   - Nivel 1: 20 Diagnosticos (5/bloque G-J) + 12 V/F Razonados (3/bloque G-J)
+ *   - Nivel 2: 5 Problemas Guiados (G, H, I, J)
+ *   - Nivel 3: Simulacro Cronometrado de 32 Reactivos Mixtos (8/bloque G-J, 60 min) + Integracion + Ensayo
  */
 
 export const EVALUACION_MACRO = {
-  examMinutes: 90,
+  examMinutes: 60,
 
   level1: {
     quiz: [
+      // Bloque G (5)
       {
         blockId: 'G',
+        source: 'Mankiw Cap. 23 · Enfoque del Gasto',
+        theory: 'El PIB suma consumo privado, inversión física bruta, compras gubernamentales y exportaciones netas; se restan importaciones para no contabilizar producción extranjera consumida localmente.',
+        formula: '$$Y = C + I + G + (X - M)$$',
         prompt: 'Si \\(C = 600\\), \\(I = 200\\), \\(G = 250\\), exportaciones \\(X = 100\\) e importaciones \\(M = 150\\), ¿cuánto vale el PIB?',
         options: ['1,000', '1,100', '1,300'],
         answer: 0,
         explanation: '\\(Y = 600 + 200 + 250 + (100 - 150) = 1000\\). Las importaciones se restan porque ya estaban incluidas dentro de \\(C, I\\) o \\(G\\).',
       },
       {
+        blockId: 'G',
+        source: 'Apuntes pág. 4 · Flujo vs. Acervo & PNB',
+        theory: 'El PIB mide producción dentro de territorio nacional por periodo (flujo); las remuneraciones de ciudadanos nacionales trabajando en el exterior pertenecen al Producto Nacional Bruto (PNB).',
+        formula: '$$\\mathrm{PNB} = \\mathrm{PIB} + \\mathrm{RNFE}$$',
+        prompt: '¿Cómo se clasifican el PIB y el salario de un ingeniero mexicano que reside y trabaja permanentemente en Madrid?',
+        options: [
+          'El PIB es un acervo y ese salario entra al PIB de México.',
+          'El PIB es una variable de flujo territorial y ese salario se excluye del PIB mexicano (entra al PNB de México y al PIB de España).',
+          'Ambos entran únicamente en las exportaciones netas de México.',
+        ],
+        answer: 1,
+        explanation: 'Apuntes pág. 4: el PIB adopta criterio geográfico (flujo dentro del país), mientras el PNB sigue la nacionalidad de factores.',
+      },
+      {
+        blockId: 'G',
+        source: 'Autoevaluación 19 P2 · Tarea 7 P2e (Paasche)',
+        theory: 'El Deflactor del PIB divide valor nominal entre valor real usando cantidades corrientes (Paasche); pasar de nominal a real requiere dividir, nunca restar tasas amplias.',
+        formula: '$$D_t = 100\\frac{\\mathrm{PIB}_N}{\\mathrm{PIB}_R}, \\qquad 1 + g_{\\text{real}} = \\frac{1 + g_{\\text{nom}}}{1 + \\pi^{\\text{Def}}}$$',
+        prompt: 'En 2026 el PIB nominal subió +12% respecto al año base 2025 (de 2,000 a 2,240) y el Deflactor subió de 100 a 112. ¿Cuál fue el crecimiento REAL exacto?',
+        options: ['+12%', '0% (todo el aumento nominal provino de precios, pues \\(2,240 / 1.12 = 2,000\\)).', '+24%'],
+        answer: 1,
+        explanation: 'Autoevaluación 19: dividir entre \\(D_t/100\\) muestra que el PIB real no cambió en absoluto.',
+      },
+      {
+        blockId: 'G',
+        source: 'Mankiw Cap. 24 · CORE §4.3 · INPC vs. Deflactor',
+        theory: 'El INPC (Laspeyres) fija la canasta de consumo e incluye importados; el Deflactor (Paasche) incluye toda la producción interna del país excluyendo importaciones.',
+        formula: '$$\\text{Consumo importado} \\to \\mathrm{INPC}; \\qquad \\text{Capital nacional} \\to \\text{Deflactor}$$',
+        prompt: 'Sube 25% el precio de la gasolina importada que compran las familias mexicanas mientras caen 10% las turbinas industriales fabricadas en Nuevo León:',
+        options: [
+          'La gasolina importada sube el INPC sin entrar al Deflactor; las turbinas nacionales afectan al Deflactor sin entrar al INPC.',
+          'Ambas variaciones mueven únicamente el Deflactor del PIB.',
+          'Ambas variaciones se compensan exactamente dentro de la canasta Laspeyres.',
+        ],
+        answer: 0,
+        explanation: 'Regla de frontera entre canasta urbana de consumo (INPC) y producción doméstica final (Deflactor).',
+      },
+      {
+        blockId: 'G',
+        source: 'Tarea 7 P3 & P4 · Ponderadores y Fisher',
+        theory: 'La inflación anual de tasas mensuales es multiplicativa (compuesta), no suma simple; y la tasa real ex post de Fisher divide factores brutos nominal e inflacionario.',
+        formula: '$$\\pi_{\\text{anual}} = \\prod_{k=1}^{12}(1+m_k) - 1, \\qquad r = \\frac{1+i}{1+\\pi}-1$$',
+        prompt: 'Si la inflación mensual es 0.42% durante 12 meses seguidos, ¿cuál es la inflación anual acumulada correcta?',
+        options: ['5.04% (\\(12 \\times 0.42\\)).', '5.16% (\\((1.0042)^{12} - 1\\) por capitalización compuesta).', '0.42% porque los meses no se acumulan.'],
+        answer: 1,
+        explanation: 'Tarea 7 Prob. 4a: cada variación mensual se monta sobre un nivel de precios ya mayor.',
+      },
+
+      // Bloque H (5)
+      {
         blockId: 'H',
+        source: 'Mankiw Cap. 28 · ENOE INEGI',
+        theory: 'La tasa de desocupación divide desocupados únicamente entre la Fuerza Laboral (PEA = Ocupados + Desocupados); la tasa de participación divide la PEA entre la población en edad de trabajar.',
+        formula: '$$u = \\frac{U}{E + U} \\times 100, \\qquad \\mathrm{TPL} = \\frac{E + U}{\\text{Pob. 15+}} \\times 100$$',
         prompt: 'Un país tiene 46 millones de ocupados, 4 millones de desocupados y 80 millones en población adulta. Su tasa de desempleo y su tasa de participación son:',
         options: ['5% y 57.5%', '8% y 62.5%', '8.7% y 50%'],
         answer: 1,
         explanation: '\\(\\text{PEA} = 46 + 4 = 50\\) M. Desempleo \\(= 4/50 = 8\\%\\); participación \\(= 50/80 = 62.5\\%\\).',
       },
       {
+        blockId: 'H',
+        source: 'Mankiw Cap. 25 · CORE §9 (Productividad)',
+        theory: 'Por rendimientos decrecientes del capital físico (K/L), elevar la tasa de ahorro sube el nivel de estado estacionario de Y/L y acelera el crecimiento transitoriamente, pero no eleva la tasa perpetua.',
+        formula: '$$\\frac{Y}{L} = A\\,f\\!\\left(\\frac{K}{L}, \\frac{H}{L}, \\frac{N}{L}\\right)$$',
+        prompt: 'Según la función de producción agregada y los rendimientos decrecientes del capital, ¿qué logra en el largo plazo aumentar de forma permanente la tasa de ahorro sin cambiar la tecnología \\(A\\)?',
+        options: [
+          'Acelera para siempre la tasa de crecimiento anual del PIB per cápita.',
+          'Eleva permanentemente el nivel de PIB per cápita alcanzado, aunque el crecimiento se acelera solo de manera temporal durante la transición.',
+          'Reduce la productividad marginal del trabajo.',
+        ],
+        answer: 1,
+        explanation: 'El crecimiento perpetuo del ingreso por trabajador depende en última instancia del progreso tecnológico \\(A\\).',
+      },
+      {
+        blockId: 'H',
+        source: 'Mankiw Cap. 26 · Fondos Prestables (Crowding Out)',
+        theory: 'Un déficit fiscal (G > T) convierte en negativo el ahorro público (T − G < 0), desplazando la curva de oferta de fondos prestables hacia la izquierda y elevando la tasa real.',
+        formula: '$$S = (Y - T - C) + (T - G) = I$$',
+        prompt: 'En economía cerrada, si el gobierno incurre en un mayor déficit fiscal manteniendo intactos los incentivos al ahorro privado, ¿qué ocurre en el mercado de fondos prestables?',
+        options: [
+          'Sube la oferta de fondos, baja \\(r\\) y crece la inversión privada.',
+          'Contrae la oferta de ahorro nacional, sube la tasa de interés real \\(r\\) y cae la inversión privada (crowding out).',
+          'Desplaza la demanda de fondos prestables a la derecha.',
+        ],
+        answer: 1,
+        explanation: 'El endeudamiento público absorbe ahorro nacional encareciendo el financiamiento para inversión física.',
+      },
+      {
+        blockId: 'H',
+        source: 'Mankiw Cap. 28 · Desempleo Friccional vs. Estructural',
+        theory: 'El desempleo friccional refleja tiempo normal de búsqueda de empleo; el estructural ocurre cuando el salario queda rígido por encima del equilibrio (salario mínimo, sindicatos o salarios de eficiencia).',
+        formula: '$$w > w_{\\text{eq}} \\implies L_s > L_d \\;(\\text{desempleo estructural})$$',
+        prompt: '¿Por qué las empresas privadas a veces pagan voluntariamente "salarios de eficiencia" por encima del nivel que vacía el mercado?',
+        options: [
+          'Para aumentar la rotación de personal.',
+          'Para elevar el esfuerzo/productividad, atraer mejores postulantes, reducir rotación y cuidar la salud/nutrición en mercados con contratos incompletos.',
+          'Porque desconocen las leyes de oferta y demanda.',
+        ],
+        answer: 1,
+        explanation: 'Mankiw Cap. 28 y CORE §2.3 (Kalecki): cuando el esfuerzo no es perfectamente monitoreable, pagar prima reduce renuncias y eleva productividad.',
+      },
+      {
+        blockId: 'H',
+        source: 'La Porta & Shleifer 2014 · Esquivel & Ros · México',
+        theory: 'Sin seguro de desempleo amplio, millones de trabajadores sin empleo formal recurren a autoempleo o microempresas informales de baja productividad, manteniendo ~55% de informalidad con baja tasa abierta (~3%).',
+        formula: '$$u_{\\text{abierta México}} \\approx 3\\% \\quad \\text{con} \\quad \\text{Informalidad ENOE} \\approx 55\\%$$',
+        prompt: '¿Cómo se explica que México registre tasas oficiales de desempleo abierto muy bajas (~3%) frente a economías europeas a pesar de su menor ingreso per cápita?',
+        options: [
+          'Porque en México todos los empleos tienen seguridad social.',
+          'Porque al carecer de seguro de desempleo amplio, trabajadores sin plaza formal optan por ocuparse en el sector informal (~55%) en lugar de quedar desocupados sin ingreso.',
+          'Porque la PEA excluye a todos los trabajadores asalariados.',
+        ],
+        answer: 1,
+        explanation: 'Evidencia de INEGI ENOE y La Porta & Shleifer (2014) integrada en el Syllabus.',
+      },
+
+      // Bloque I (5)
+      {
         blockId: 'I',
+        source: 'Mankiw Cap. 29 · Banxico Educa (OMA)',
+        theory: 'Cuando Banxico vende bonos retira efectivo y reservas del sistema bancario, reduciendo la oferta monetaria y presionando al alza las tasas interbancarias.',
+        formula: '$$\\text{Venta de bonos (OMA)} \\implies \\Delta B < 0 \\implies OM\\leftarrow, \\; i\\uparrow$$',
         prompt: 'Si Banxico <strong>vende</strong> bonos en operaciones de mercado abierto, ¿qué pasa con la oferta monetaria y la tasa de interés?',
         options: ['Aumenta la oferta monetaria y baja la tasa de interés.', 'Disminuye la oferta monetaria y sube la tasa de interés.', 'No afecta la tasa de interés en el corto plazo.'],
         answer: 1,
         explanation: 'Al vender bonos, Banxico absorbe dinero de los bancos → contrae la oferta monetaria → sube \\(i\\) → enfría la DA.',
       },
       {
+        blockId: 'I',
+        source: 'Mankiw Cap. 29 · Reservas Fraccionarias',
+        theory: 'Con coeficiente de reserva R y sin efectivo retenido ni reservas excedentes, cada peso de base monetaria expande la oferta total de depósitos hasta 1/R.',
+        formula: '$$m = \\frac{1}{R}, \\qquad \\Delta M_{\\max} = \\frac{1}{R} \\cdot \\Delta B$$',
+        prompt: 'Si los bancos comerciales mantienen exactamente \\(R = 10\\%\\) de reservas sobre depósitos y Banxico compra $40 millones de bonos en mercado abierto, ¿cuál es la expansión máxima posible de la oferta monetaria?',
+        options: ['$40 millones.', '$400 millones (multiplicador \\(1/0.10 = 10\\)).', '$4 millones.'],
+        answer: 1,
+        explanation: 'Los bancos prestan 90% en rondas sucesivas multiplicando la inyección inicial por 10.',
+      },
+      {
+        blockId: 'I',
+        source: 'Mankiw Cap. 30 · Neutralidad y Dicotomía Clásica',
+        theory: 'En el largo plazo el dinero es neutral: duplicar la oferta monetaria duplica precios y salarios nominales dejando invariantes variables reales (PIB real, empleo, salario real y tasa real).',
+        formula: '$$M\\cdot V = P\\cdot Y \\implies \\Delta\\% M \\xrightarrow{LP} \\Delta\\% P \\;(\\text{sin cambiar } Y)$$',
+        prompt: 'Según la teoría cuantitativa del dinero y la dicotomía clásica en el largo plazo, ¿qué ocurre si la oferta monetaria crece permanentemente 5 puntos porcentuales más rápido con \\(V\\) e \\(Y\\) estables?',
+        options: [
+          'El PIB real acelera en 5 puntos porcentuales para siempre.',
+          'La inflación y la tasa nominal suben en 5 puntos porcentuales (Efecto Fisher), mientras la producción real y la tasa real de equilibrio no cambian.',
+          'La velocidad del dinero se vuelve cero.',
+        ],
+        answer: 1,
+        explanation: 'Neutralidad monetaria + Efecto Fisher en Mankiw Cap. 30.',
+      },
+      {
+        blockId: 'I',
+        source: 'Mankiw Cap. 29 · Banxico y Autonomía',
+        theory: 'La autonomía constitucional protege la estabilidad del peso (meta 3% ± 1 pp) al prohibir que el gobierno obligue al banco central a financiar déficits fiscales imprimiendo billetes.',
+        formula: '$$\\text{Mandato Banxico: } \\pi_{\\text{meta}} = 3\\% \\pm 1\\text{ pp}$$',
+        prompt: '¿Por qué es clave la autonomía constitucional del Banco de México respecto al gobierno federal según Banxico Educa y el Syllabus?',
+        options: [
+          'Permite al banco central fijar salarios mínimos en cada empresa.',
+          'Evita financiar déficits fiscales con emisión monetaria (impuesto inflacionario) y consolida la credibilidad en la meta de 3% ± 1 pp.',
+          'Obliga a mantener el tipo de cambio completamente fijo para siempre.',
+        ],
+        answer: 1,
+        explanation: 'Cuando el público cree que Banxico defenderá su meta, los costos desinflacionarios y las primas inflacionarias caen.',
+      },
+      {
+        blockId: 'I',
+        source: 'Mankiw Cap. 30 · Costos de la Inflación & I. Weber',
+        theory: 'Aun cuando sea anticipada, la inflación genera costos de suela de zapatos, costos de menú, distorsiones impositivas sobre ganancias de capital nominales y ruido en precios relativos.',
+        formula: '$$\\text{Costos inflacionarios: suela de zapatos, menú, distorsión tributaria y redistribución}$$',
+        prompt: '¿Qué describe el "costo de suela de zapatos" asociado a episodios de inflación elevada?',
+        options: [
+          'El encarecimiento exclusivo del calzado importado.',
+          'Los recursos y tiempo gastados al acudir más seguido al banco o mover saldos para evitar mantener efectivo que pierde valor rápidamente.',
+          'La obligación legal de cambiar listas de precios en restaurantes.',
+        ],
+        answer: 1,
+        explanation: 'Cambiar etiquetas es "costo de menú"; reducir tenencias de efectivo haciendo viajes frecuentes es "costo de suela de zapatos".',
+      },
+
+      // Bloque J (5)
+      {
         blockId: 'J',
+        source: 'Mankiw Cap. 33 · Curva de Demanda Agregada',
+        theory: 'Cuando baja el nivel general de precios P, aumenta la riqueza real, bajan tasas de interés estimulando inversión y se deprecia el tipo de cambio estimulando exportaciones netas.',
+        formula: '$$P\\downarrow \\implies (\\text{Riqueza real}\\uparrow,\\; i\\downarrow \\Rightarrow I\\uparrow,\\; \\varepsilon\\downarrow \\Rightarrow XN\\uparrow) \\implies Y\\uparrow$$',
         prompt: 'La curva de Demanda Agregada (DA) tiene pendiente negativa debido a:',
         options: ['La sustitución microeconómica de bienes caros por bienes baratos.', 'El efecto riqueza, el efecto tasa de interés y el efecto tipo de cambio.', 'La ley de rendimientos marginales decrecientes.'],
         answer: 1,
         explanation: 'Cuando cambia el nivel general de todos los precios \\(P\\), operan esos tres canales macroeconómicos.',
       },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 31 · Economía Abierta y Tipo de Cambio Real',
+        theory: 'El tipo de cambio real mide el precio relativo de canastas nacionales frente a extranjeras en una misma moneda; la identidad S = I + XN liga el balance ahorro-inversión con la balanza comercial.',
+        formula: '$$\\varepsilon = \\frac{e \\cdot P}{P^*}, \\qquad \\mathrm{XN} = S - I = \\mathrm{SNC}$$',
+        prompt: 'Si en un año determinado un país registra ahorro nacional \\(S = 400\\) e inversión doméstica \\(I = 460\\), ¿cómo cierra necesariamente su balanza comercial?',
+        options: [
+          'Superávit comercial (\\(\\mathrm{XN} = +60\\)) y salida neta de capitales.',
+          'Déficit comercial (\\(\\mathrm{XN} = -60\\)) financiado por una entrada neta de capital extranjero de 60.',
+          'Equilibrio comercial exacto (\\(\\mathrm{XN} = 0\\)).',
+        ],
+        answer: 1,
+        explanation: '\\(\\mathrm{XN} = S - I = 400 - 460 = -60\\): la inversión por encima del ahorro interno se cubre con ahorro del exterior.',
+      },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 33 · Oferta Agregada CP vs. LP',
+        theory: 'En largo plazo la economía produce su PIB potencial determinado por tecnología y factores (OALP vertical). En corto plazo OACP sube porque precios/salarios tardan en ajustarse.',
+        formula: '$$Y = Y_{\\text{nat}} + \\alpha(P - P^e)$$',
+        prompt: '¿Por qué la curva de Oferta Agregada de Corto Plazo (OACP) tiene pendiente positiva según Mankiw Cap. 33?',
+        options: [
+          'Porque al aumentar el nivel de precios respecto a lo esperado, los salarios rígidos, precios rígidos o percepciones erróneas vuelven más rentable expandir temporalmente la producción.',
+          'Porque en el corto plazo la tecnología cambia cada semana.',
+          'Porque el banco central fija verticalmente las exportaciones.',
+        ],
+        answer: 0,
+        explanation: 'Las tres explicaciones clásicas (salarios pegajosos, precios pegajosos y percepciones erróneas) comparten la desviación \\((P - P^e)\\).',
+      },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 34 · Multiplicador Fiscal vs. Crowding Out',
+        theory: 'El gasto público expande ingresos mediante el multiplicador keynesiano, pero el mayor nivel de renta eleva la demanda de dinero y la tasa de interés, moderando la inversión privada.',
+        formula: '$$\\Delta Y_{\\text{bruto}} = \\frac{1}{1-\\mathrm{PMgC}}\\Delta G \\quad \\text{vs.} \\quad \\text{Crowding out } (\\uparrow Y \\Rightarrow \\uparrow i \\Rightarrow \\downarrow I)$$',
+        prompt: 'Cuando el gobierno expande el gasto público en un escenario donde las tasas suben como reacción del mercado monetario, ¿qué fuerza compensa parcialmente al multiplicador keynesiano?',
+        options: [
+          'La deflación inmediata de salarios.',
+          'El efecto desplazamiento (crowding out): mayor renta sube la demanda de dinero y la tasa \\(i\\), frenando parte de la inversión privada.',
+          'La caída automática de las importaciones.',
+        ],
+        answer: 1,
+        explanation: 'Mankiw Cap. 34: el multiplicador fiscal y el crowding out actúan en direcciones contrarias sobre la Demanda Agregada.',
+      },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 35 · Curva de Phillips CP vs. LP',
+        theory: 'A corto plazo una expansión inesperada de demanda reduce desempleo elevando inflación; a largo plazo las expectativas alcanzan la inflación y el desempleo regresa a su tasa natural.',
+        formula: '$$u = u_n - a(\\pi - \\pi^e)$$',
+        prompt: 'Según la Curva de Phillips aumentada con expectativas, ¿qué sucede en el largo plazo si el banco central intenta sostener el desempleo debajo de su tasa natural manteniendo una inflación del 8% en vez del 3%?',
+        options: [
+          'El desempleo cae permanentemente a la mitad.',
+          'Las expectativas inflacionarias se ajustan a 8% (\\(\\pi^e \\to 8\\%\\)) y el desempleo vuelve a \\(u_n\\), dejando únicamente inflación más alta.',
+          'La OALP se vuelve horizontal.',
+        ],
+        answer: 1,
+        explanation: 'Friedman & Phelps: no existe disyuntiva permanente entre inflación y desempleo en el largo plazo.',
+      },
     ],
 
     vf: [
+      // G (3)
       {
         blockId: 'G',
+        source: 'Mankiw Cap. 23 · Cuentas Nacionales',
+        theory: 'La compra de activos financieros intercambia títulos de propiedad sin crear producción corriente; solo la inversión física nueva en maquinaria, construcciones o inventarios suma al PIB.',
+        formula: '$$I_{\\text{PIB}} = \\text{Capital físico nuevo + Construcción residencial + Inventarios}$$',
         statement: 'Comprar acciones recién emitidas en la Bolsa Mexicana de Valores aumenta el componente de inversión (\\(I\\)) del PIB de ese año.',
         answer: false,
         rubric: '<strong>Falso.</strong> Comprar acciones es una transacción financiera (ahorro), no inversión en cuentas nacionales. Solo aumenta \\(I\\) cuando la empresa utiliza ese dinero para adquirir maquinaria, equipo, inventarios o construcción nueva.',
       },
       {
+        blockId: 'G',
+        source: 'Apuntes pág. 5 · Tarea 7 P2e',
+        theory: 'Dividir entre el factor del deflactor captura el término cruzado exacto que se omite al restar tasas nominales e inflacionarias grandes.',
+        formula: '$$g_{\\text{real}} = \\frac{1+g_{\\text{nom}}}{1+\\pi} - 1 \\ne g_{\\text{nom}} - \\pi$$',
+        statement: 'Si el PIB nominal creció 7.81% y el Deflactor del PIB creció 15.86%, la tasa de crecimiento del PIB real es exactamente −8.05% (resta directa). (Tarea 7 P2e)',
+        answer: false,
+        rubric: '<strong>Falso.</strong> Como demuestra el problema Pan y Café de Tarea 7, restar tasas grandes da un sesgo de magnitud (−8.05%): el cálculo exacto mediante cociente es \\(1.0781/1.1586 - 1 = -6.94\\%\\).',
+      },
+      {
+        blockId: 'G',
+        source: 'Mankiw Cap. 24 · Sesgo de Sustitución del INPC',
+        theory: 'Mantener ponderadores de cantidad fijos (Laspeyres) impide captar el cambio hacia bienes relativamente más baratos, sobreestimando la pérdida real de bienestar.',
+        formula: '$$\\mathrm{INPC}^{\\text{Laspeyres}} \\ge \\text{Índice verdadero del costo de vida}$$',
+        statement: 'Debido al sesgo de sustitución, nuevos bienes y mejoras de calidad no medidas, el INPC de canasta fija tiende a sobreestimar el verdadero incremento del costo de vida.',
+        answer: true,
+        rubric: '<strong>Verdadero.</strong> Las tres fuentes clásicas estudiadas en Mankiw Cap. 24 sesgan al alza el cambio reportado por el índice Laspeyres.',
+      },
+
+      // H (3)
+      {
         blockId: 'H',
+        source: 'Mankiw Cap. 28 · ENOE Trabajadores Desalentados',
+        theory: 'Cuando un desempleado deja de buscar trabajo sale simultáneamente del numerador (U) y del denominador (E + U) de la tasa de desempleo.',
+        formula: '$$u = \\frac{U}{E + U} \\quad (U\\downarrow \\;\\text{y}\\; \\mathrm{PEA}\\downarrow \\;\\text{en igual monto} \\implies u\\downarrow)$$',
         statement: 'Si aumenta el número de trabajadores desalentados, la tasa oficial de desempleo sube.',
         answer: false,
         rubric: '<strong>Falso.</strong> Al dejar de buscar empleo salen de la fuerza laboral (PEA): el numerador cae proporcionalmente más rápido que el denominador, así que la tasa oficial <strong>baja</strong>.',
       },
       {
+        blockId: 'H',
+        source: 'Mankiw Cap. 26 · Fondos Prestables',
+        theory: 'Incentivos fiscales al ahorro desplazan la oferta hacia la derecha reduciendo la tasa real y elevando la inversión; incentivos fiscales a la inversión desplazan la demanda subiendo tanto r como I.',
+        formula: '$$\\text{Estímulo ahorro: } S\\to \\implies r\\downarrow, I\\uparrow; \\qquad \\text{Estímulo inversión: } I\\to \\implies r\\uparrow, I\\uparrow$$',
+        statement: 'Si el gobierno aprueba un incentivo fiscal exclusivo para que las empresas inviertan más en maquinaria nueva (desplazamiento de la demanda de inversión), la tasa de interés real bajará y la inversión caerá.',
+        answer: false,
+        rubric: '<strong>Falso.</strong> Mayor demanda de fondos prestables desplaza la curva de inversión a la derecha: tanto la tasa real \\(r\\) como la cantidad invertida \\(I\\) <strong>aumentan</strong> en el nuevo equilibrio.',
+      },
+      {
+        blockId: 'H',
+        source: 'Mankiw Cap. 25 · CORE §9.2 · Rendimientos Decrecientes',
+        theory: 'La acumulación de capital físico exhibe rendimiento marginal decreciente, haciendo que economías con baja relación K/L alcancen tasas iniciales más rápidas cuando mejoran ahorro/instituciones.',
+        formula: '$$\\frac{\\partial^2 f}{\\partial (K/L)^2} < 0 \\implies \\text{Efecto convergencia}$$',
+        statement: 'Gracias a los rendimientos decrecientes del capital, un país pobre con buenas instituciones y estabilidad puede crecer inicialmente más rápido por cada punto adicional de inversión que un país ya rico en capital.',
+        answer: true,
+        rubric: '<strong>Verdadero.</strong> Es el mecanismo central del <strong>efecto de convergencia</strong> (Mankiw Cap. 25): cada máquina nueva aporta mucho más en un país escaso en capital.',
+      },
+
+      // I (3)
+      {
         blockId: 'I',
+        source: 'Mankiw Cap. 30 · Redistribución Inflacionaria',
+        theory: 'Cuando la inflación observada rebasa a la esperada, las deudas pactadas a tasa fija se liquidan con pesos de menor poder de compra.',
+        formula: '$$\\pi_{\\text{efectiva}} > \\pi^e \\implies r_{\\text{ex post}} < r^e$$',
         statement: 'Una inflación mayor a la esperada beneficia a los acreedores porque reciben pagos con mayor valor real.',
         answer: false,
         rubric: '<strong>Falso.</strong> Reduce la tasa real ex post (\\(i - \\pi\\)): ganan los <strong>deudores</strong> (devuelven dinero que vale menos) y pierden los acreedores.',
       },
       {
+        blockId: 'I',
+        source: 'Mankiw Cap. 29 · Reservas Bancarias y Multiplicador',
+        theory: 'El multiplicador 1/R supone préstamo completo y cero retención de efectivo por el público; retener billetes o reservas excedentes achica la expansión.',
+        formula: '$$\\Delta M_{\\text{real}} < \\frac{1}{R}\\Delta B \\quad \\text{si hay reservas excedentes o efectivo retenido}$$',
+        statement: 'Si los bancos deciden guardar reservas voluntarias por encima del mínimo obligatorio o las familias guardan parte de los préstamos en efectivo, el aumento real en la oferta monetaria será menor a (1/R)·ΔB.',
+        answer: true,
+        rubric: '<strong>Verdadero.</strong> En ambos casos se filtra liquidez del circuito de redescuentos bancarios, reduciendo el multiplicador efectivo por debajo del techo \\(1/R\\).',
+      },
+      {
+        blockId: 'I',
+        source: 'Mankiw Cap. 30 · Dicotomía Clásica',
+        theory: 'La dicotomía clásica separa variables nominales (medidas en unidades monetarias) de reales (cantidades físicas y precios relativos); la neutralidad afirma que M no afecta las reales en largo plazo.',
+        formula: '$$W_{\\text{real}} = \\frac{W_{\\text{nom}}}{P} \\;\\text{invariante en largo plazo ante } \\Delta M$$',
+        statement: 'Bajo la neutralidad monetaria en el largo plazo, duplicar el dinero circulante duplica el salario nominal pero también duplica los precios, dejando invariante el salario real.',
+        answer: true,
+        rubric: '<strong>Verdadero.</strong> Como numerador (\\(W_{\\text{nom}}\\)) y denominador (\\(P\\)) crecen en igual proporción en el largo plazo, el poder adquisitivo real permanece constante.',
+      },
+
+      // J (3)
+      {
         blockId: 'J',
+        source: 'Mankiw Cap. 33 · OALP Vertical',
+        theory: 'La producción de largo plazo (Y natural) depende exclusivamente de capital, trabajo, recursos humanos y tecnología, no del nivel nominal de dinero o precios.',
+        formula: '$$OALP \\text{ es vertical en } Y_{\\text{nat}}$$',
         statement: 'En el largo plazo, un aumento de 8% en la oferta monetaria eleva de forma permanente la producción real (\\(Y\\)) en 8%.',
         answer: false,
         rubric: '<strong>Falso.</strong> La \\(OALP\\) es vertical en \\(Y_{\\text{nat}}\\). Por neutralidad monetaria, en el largo plazo un aumento de \\(M\\) solo eleva el nivel de precios \\(P\\), sin cambiar la producción real.',
+      },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 31 · Paridad del Poder Adquisitivo (PPA)',
+        theory: 'Según PPA, un peso debe tener el mismo poder de compra internacional: si México tiene inflación anual superior a EE. UU., el peso tiende a depreciarse nominalmente.',
+        formula: '$$\\varepsilon = \\frac{e P}{P^*} \\implies \\%\\Delta e \\approx \\pi^* - \\pi$$',
+        statement: 'Según la teoría de Paridad del Poder Adquisitivo (PPA), si la inflación anual de México supera consistentemente a la de Estados Unidos en el largo plazo, el peso mexicano tiende a apreciarse frente al dólar.',
+        answer: false,
+        rubric: '<strong>Falso.</strong> Para preservar la paridad de precios internacionales cuando \\(P\\) sube más rápido que \\(P^*\\), cada dólar debe comprar más pesos: la moneda local tiende a <strong>depreciarse</strong> nominalmente.',
+      },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 34 · Estabilizadores Automáticos',
+        theory: 'Los estabilizadores automáticos (ISR progresivo, seguro de desempleo) reducen impuestos y suben transferencias automáticamente durante recesiones sin esperar nuevas leyes.',
+        formula: '$$Y\\downarrow \\implies T_{\\text{recaudación}}\\downarrow \\;\\land\\; \\text{Apoyos}\\uparrow \\;\\text{(automático)}$$',
+        statement: 'Los impuestos progresivos sobre el ingreso actúan como estabilizadores automáticos porque en una recesión recaudan menos automáticamente, suavizando la caída en el consumo agregado.',
+        answer: true,
+        rubric: '<strong>Verdadero.</strong> Amortiguan las fluctuaciones del ingreso disponible en tiempo real sin rezagos de aprobación del Congreso.',
       },
     ],
   },
@@ -70,7 +395,10 @@ export const EVALUACION_MACRO = {
     problems: [
       {
         blockId: 'G',
-        title: 'PIB Nominal, Real, Deflactor e Inflación (Cuentas Nacionales)',
+        source: 'Mankiw Cap. 23 · Tablas de Cuentas Nacionales',
+        theory: 'El Deflactor mide el cociente entre PIB nominal y real (base 100); la inflación entre años usa el deflactor previo como base y el crecimiento real mide la variación del volumen constante.',
+        formula: '$$D_t = 100\\frac{\\mathrm{PIB}_{N,t}}{\\mathrm{PIB}_{R,t}}, \\qquad \\pi_t = \\frac{D_2 - D_1}{D_1}\\times 100$$',
+        title: 'Nivel 2 · Prob. 1 (Bloque G): PIB Nominal, Real, Deflactor e Inflación',
         prompt:
           'Año 1: PIB nominal = 1,200, PIB real = 1,000. Año 2: PIB nominal = 1,386, PIB real = 1,100. Calcula: (a) deflactor del año 1, (b) deflactor del año 2, (c) inflación medida con el deflactor (%) y (d) tasa de crecimiento del PIB real (%).',
         inputs: [
@@ -88,8 +416,54 @@ export const EVALUACION_MACRO = {
           '<p><strong>Verificación por dos caminos:</strong> crecimiento nominal \\(= (1386 - 1200)/1200 = 15.5\\% \\approx 10\\% + 5\\% + (0.10)(0.05) = 15.5\\%\\) ✓.</p>',
       },
       {
+        blockId: 'G',
+        source: 'Tarea 7 Oficial · Sesión 19 (Probs. 2 y 4)',
+        theory: 'El Deflactor usa ponderación Paasche (cantidades corrientes) y obliga a pasar del nominal al real mediante división exacta (cociente de factores), nunca por resta simple de porcentajes.',
+        formula: '$$D_t = 100\\frac{\\mathrm{PIB}_{N,t}}{\\mathrm{PIB}_{R,t}}, \\qquad g_{\\text{real}} = \\frac{\\mathrm{PIB}_{R,2}}{\\mathrm{PIB}_{R,1}} - 1$$',
+        title: 'Nivel 2 · Prob. 2 [Tarea 7 Oficial · Sesión 19]: Pan y Café — Cociente Exacto vs. Resta y Compuesta',
+        prompt:
+          'Año 1 (base): 120 panes a $4.00 y 40 kg de café a $60.00 (PIB = $2,880). Año 2: 130 panes a $4.50 y 36 kg de café a $70.00. Calcula: (a) PIB nominal Año 2, (b) PIB real Año 2 a precios del Año 1, (c) Deflactor Año 2, y (d) crecimiento real EXACTO (%) usando el cociente (¡no restando tasas!). Además, si la inflación mensual es 0.42% durante 12 meses, recuerda que la anual compuesta es 5.16%.',
+        inputs: [
+          { label: '(a) PIB nominal Año 2', unit: '$', expected: 3105 },
+          { label: '(b) PIB real Año 2', unit: '$', expected: 2680 },
+          { label: '(c) Deflactor Año 2', unit: 'índice', expected: 115.86, absTol: 0.2 },
+          { label: '(d) Crecimiento real exacto (%)', unit: '%', expected: -6.94, absTol: 0.15 },
+        ],
+        hints: [
+          'Nominal 2: \\(4.5(130) + 70(36) = 585 + 2520 = 3,105\\). Real 2: \\(4(130) + 60(36) = 520 + 2160 = 2,680\\).',
+          'Deflactor = \\(100 \\times (3105/2680) = 115.86\\). Crecimiento real = \\((2680/2880 - 1)\\times 100\\).',
+        ],
+        solution:
+          '<p>(a) 3,105 (+7.81%). (b) 2,680. (c) Deflactor = 115.86 (+15.86%). (d) Crecimiento real exacto = \\(\\frac{2680}{2880} - 1 = \\frac{1.0781}{1.1586} - 1 = \\mathbf{-6.94\\%}\\) (el alumno que resta \\(7.81 - 15.86 = -8.05\\%\\) comete el error de restar en tasas amplias).</p>',
+      },
+      {
+        blockId: 'H',
+        source: 'Mankiw Caps. 26 & 28 · ENOE y Fondos Prestables',
+        theory: 'Combina la contabilidad nacional ahorro-inversión (descomponiendo ahorro privado y balance fiscal) con las razones laborales de la encuesta ENOE.',
+        formula: '$$S = (Y - T - C) + (T - G) = I; \\qquad u = \\frac{U}{E + U}; \\qquad \\mathrm{TPL} = \\frac{E + U}{\\text{Pob. 15+}}$$',
+        title: 'Nivel 2 · Prob. 3 (Bloque H): Déficit Fiscal, Ahorro Nacional y Tasas ENOE',
+        prompt:
+          'Parte A: Una economía cerrada tiene \\(Y = 1,000\\), \\(C = 650\\), impuestos \\(T = 200\\) y gasto público \\(G = 240\\). Parte B: La población de 15+ años es 100 millones, con 57 millones ocupados, 3 millones desocupados y 40 millones en PNEA. Calcula: (a) ahorro privado \\(S_{\\text{priv}}\\), (b) ahorro público \\(S_{\\text{pub}}\\), (c) inversión total \\(I\\), (d) tasa de desocupación (%) y (e) tasa de participación laboral (%).',
+        inputs: [
+          { label: '(a) S privado', unit: 'u.m.', expected: 150 },
+          { label: '(b) S público (con signo)', unit: 'u.m.', expected: -40 },
+          { label: '(c) Inversión total I', unit: 'u.m.', expected: 110 },
+          { label: '(d) Desocupación u (%)', unit: '%', expected: 5 },
+          { label: '(e) Tasa participación (%)', unit: '%', expected: 60 },
+        ],
+        hints: [
+          '\\(S_{\\text{priv}} = Y - T - C = 1000 - 200 - 650\\). \\(S_{\\text{pub}} = T - G = 200 - 240\\).',
+          '\\(\\mathrm{PEA} = 57 + 3 = 60\\) M sobre 100 M de población 15+.',
+        ],
+        solution:
+          '<p>(a) \\(S_{\\text{priv}} = 150\\). (b) \\(S_{\\text{pub}} = -40\\) (déficit). (c) \\(I = S = 150 - 40 = 110\\) (caída de 40 frente a presupuesto equilibrado = crowding out). (d) \\(u = 3/60 = 5\\%\\). (e) \\(\\mathrm{TPL} = 60/100 = 60\\%\\).</p>',
+      },
+      {
         blockId: 'I',
-        title: 'Teoría Cuantitativa, Multiplicador Monetario y Multiplicador Fiscal',
+        source: 'Mankiw Caps. 29–30 · Multiplicador Monetario y MV = PY',
+        theory: 'Une la teoría cuantitativa en niveles y tasas con la expansión de reservas fraccionarias \\((1/R)\\Delta B\\) y el multiplicador keynesiano de corto plazo.',
+        formula: '$$M\\cdot V = P\\cdot Y; \\qquad m = \\frac{1}{R}; \\qquad k = \\frac{1}{1 - \\mathrm{PMgC}}$$',
+        title: 'Nivel 2 · Prob. 4 (Bloque I): Teoría Cuantitativa, Multiplicador Monetario y Multiplicador Fiscal',
         prompt:
           '(a) Con \\(M = 500, V = 4, Y = 1000\\), calcula el nivel de precios \\(P\\). (b) Si \\(M\\) crece 10%, \\(V\\) es constante y \\(Y\\) crece 3%, ¿cuál es la inflación aproximada (%)? (c) Con coeficiente de reservas \\(R = 0.2\\) y compra de bonos por $50 millones, ¿cuál es el aumento máximo \\(\\Delta M\\)? (d) Con \\(\\mathrm{PMgC} = 0.8\\) y \\(\\Delta G = 20\\), ¿cuánto se desplaza la DA sin <em>crowding out</em>?',
         inputs: [
@@ -106,31 +480,38 @@ export const EVALUACION_MACRO = {
           '<p>(a) \\(P = (500 \\times 4)/1000 = 2\\). (b) \\(10 - 3 = 7\\%\\). (c) \\(m = 5 \\Rightarrow \\Delta M = 250\\). (d) \\(k = 5 \\Rightarrow \\Delta DA = 5 \\times 20 = 100\\).</p>',
       },
       {
-        blockId: 'G',
-        title: '[Tarea 7 Oficial · Sesión 19] Pan y Café: Cociente Exacto vs. Resta y Compuesta',
+        blockId: 'J',
+        source: 'Mankiw Caps. 31 & 34 · Abierta y Estabilización',
+        theory: 'Combina competitividad real (\\(\\varepsilon = eP/P^*\\)), la identidad de ahorro-inversión en economía abierta (\\(\\mathrm{XN} = S - I\\)) y el multiplicador del gasto público.',
+        formula: '$$\\varepsilon = \\frac{e\\cdot P}{P^*}, \\qquad \\mathrm{XN} = S - I, \\qquad \\Delta Y_{DA} = \\frac{1}{1-\\mathrm{PMgC}}\\Delta G$$',
+        title: 'Nivel 2 · Prob. 5 (Bloque J): Tipo de Cambio Real, Balanza Comercial y Multiplicador',
         prompt:
-          'Año 1 (base): 120 panes a $4.00 y 40 kg de café a $60.00 (PIB = $2,880). Año 2: 130 panes a $4.50 y 36 kg de café a $70.00. Calcula: (a) PIB nominal Año 2, (b) PIB real Año 2 a precios del Año 1, (c) Deflactor Año 2, y (d) crecimiento real EXACTO (%) usando el cociente (¡no restando tasas!). Además, si la inflación mensual es 0.42% durante 12 meses, recuerda que la anual compuesta es 5.16%.',
+          '(a) Una canasta cuesta $216 MXN en CDMX y $10 USD en EE. UU., con tipo de cambio 18 MXN/USD (\\(e = 1/18\\) USD/MXN): calcula el tipo de cambio real \\(\\varepsilon\\). (b) Si el país tiene ahorro nacional \\(S = 210\\) e inversión \\(I = 230\\), calcula sus exportaciones netas \\(\\mathrm{XN}\\). (c) Si \\(\\mathrm{PMgC} = 0.80\\) y el gobierno eleva el gasto en \\(\\Delta G = 12\\), calcula el multiplicador \\(k\\) y (d) el desplazamiento total teórico \\(\\Delta Y_{DA}\\) sin crowding out.',
         inputs: [
-          { label: '(a) PIB nominal Año 2', unit: '$', expected: 3105 },
-          { label: '(b) PIB real Año 2', unit: '$', expected: 2680 },
-          { label: '(c) Deflactor Año 2', unit: 'índice', expected: 115.86, absTol: 0.2 },
-          { label: '(d) Crecimiento real exacto (%)', unit: '%', expected: -6.94, absTol: 0.15 },
+          { label: '(a) Tipo cambio real ε', unit: 'canastas ext.', expected: 1.2, absTol: 0.03 },
+          { label: '(b) Exportaciones netas XN', unit: 'u.m.', expected: -20 },
+          { label: '(c) Multiplicador k', unit: 'adim.', expected: 5 },
+          { label: '(d) Desplazamiento ΔDA', unit: 'u.m.', expected: 60 },
         ],
         hints: [
-          'Nominal 2: \\(4.5(130) + 70(36) = 585 + 2520 = 3,105\\). Real 2: \\(4(130) + 60(36) = 520 + 2160 = 2,680\\).',
-          'Deflactor = \\(100 \\times (3105/2680) = 115.86\\). Crecimiento real = \\((2680/2880 - 1)\\times 100\\).',
+          '\\(\\varepsilon = (216 / 18) / 10 = 12 / 10 = 1.20\\). \\(\\mathrm{XN} = S - I = 210 - 230\\).',
+          '\\(k = 1 / (1 - 0.8) = 5\\); luego multiplica por \\(\\Delta G = 12\\).',
         ],
         solution:
-          '<p>(a) 3,105 (+7.81%). (b) 2,680. (c) Deflactor = 115.86 (+15.86%). (d) Crecimiento real exacto = \\(\\frac{2680}{2880} - 1 = \\frac{1.0781}{1.1586} - 1 = \\mathbf{-6.94\\%}\\) (el alumno que resta \\(7.81 - 15.86 = -8.05\\%\\) comete el error de restar en tasas amplias).</p>',
+          '<p>(a) \\(\\varepsilon = 1.20\\) (peso apreciado 20% real frente a PPA). (b) \\(\\mathrm{XN} = -20\\) (déficit comercial cubierto con entrada neta de capital por 20). (c) \\(k = 5\\). (d) \\(\\Delta Y_{DA} = 5 \\times 12 = 60\\).</p>',
       },
     ],
   },
 
   level3: {
-    examBankMinutes: 45,
+    examBankMinutes: 60,
     examBank: [
+      // Bloque G (8)
       {
         blockId: 'G',
+        source: 'Mankiw Cap. 23 · Cuentas Nacionales',
+        theory: 'El PIB incluye servicios de intermediación prestados en el año corriente, pero excluye transferencias gubernamentales y valor de bienes usados fabricados antes.',
+        formula: '$$Y = C + I + G + (X - M)$$',
         kind: 'Cuentas nacionales',
         prompt: '¿Cuál de las siguientes operaciones SÍ se contabiliza dentro del PIB de México en el año en curso?',
         options: [
@@ -144,6 +525,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'G',
         type: 'num',
+        source: 'Mankiw Cap. 23 · Identidad del Gasto',
+        theory: 'Suma consumo, inversión bruta, gasto en bienes/servicios y balanza comercial (exportaciones menos importaciones).',
+        formula: '$$Y = C + I + G + (X - M)$$',
         prompt: 'En una economía: \\(C = 640\\), \\(I = 210\\), \\(G = 130\\), exportaciones \\(X = 180\\) e importaciones \\(M = 200\\). Calcula el PIB total \\(Y\\).',
         inputLabel: 'PIB total (Y)',
         unit: 'miles M$',
@@ -154,6 +538,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'G',
         type: 'num',
+        source: 'Mankiw Cap. 23 · Deflactor Paasche',
+        theory: 'El deflactor es la razón porcentual entre valor corriente y valor real a precios base.',
+        formula: '$$D_t = 100 \\cdot \\frac{\\mathrm{PIB}_{N,t}}{\\mathrm{PIB}_{R,t}}$$',
         prompt: 'Si el PIB nominal de un año es 1,440 y el PIB real (a precios del año base) es 1,200, ¿cuánto vale el Deflactor del PIB?',
         inputLabel: 'Deflactor del PIB',
         unit: 'índice',
@@ -163,6 +550,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'G',
+        source: 'Mankiw Cap. 24 · CORE §4.3 · INPC vs. Deflactor',
+        theory: 'La canasta fija del INPC incorpora bienes de consumo importados; el deflactor excluye cualquier bien producido fuera del territorio nacional.',
+        formula: '$$\\text{Bien importado de consumo} \\implies \\Delta \\mathrm{INPC}, \\; \\Delta D_t = 0$$',
         kind: 'INPC vs. Deflactor',
         prompt: 'Si sube fuertemente el precio internacional del trigo importado que usan las panaderías mexicanas, ¿qué indicador de precios refleja el impacto más directamente?',
         options: [
@@ -176,6 +566,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'G',
         type: 'num',
+        source: 'Mankiw Cap. 24 · Ecuación de Fisher',
+        theory: 'La tasa real aproxima i − π cuando las tasas son bajas, o exactamente (1+i)/(1+π) − 1.',
+        formula: '$$r \\approx i - \\pi \\qquad (\\text{exacta: } \\frac{1+i}{1+\\pi} - 1)$$',
         prompt: 'Un pagaré ofrece tasa nominal \\(i = 11\\%\\) anual cuando la inflación es \\(\\pi = 6\\%\\). Usando la aproximación lineal de Fisher (\\(r \\approx i - \\pi\\)), ¿cuál es la tasa real aproximada (%)?',
         inputLabel: 'Tasa real aproximada',
         unit: '%',
@@ -186,6 +579,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'G',
+        source: 'Apuntes pág. 4 · Mankiw Cap. 23',
+        theory: 'Un flujo se mide durante un intervalo temporal (PIB, déficit, ahorro anual); un stock se mide en un instante dado (deuda acumulada, riqueza, stock de capital).',
+        formula: '$$\\text{Flujo (por año): PIB, déficit; \\quad Stock (instante): deuda, capital}$$',
         kind: 'Stocks vs. flujos',
         prompt: 'Según la distinción fundamental entre <em>stock</em> y <em>flujo</em>, ¿qué par está correctamente clasificado?',
         options: [
@@ -197,7 +593,39 @@ export const EVALUACION_MACRO = {
         explanation: 'El déficit anual es un flujo (por año) que se suma cada periodo al stock acumulado de deuda pública.',
       },
       {
+        blockId: 'G',
+        type: 'num',
+        source: 'Tarea 7 Prob. 1 · Valor Añadido',
+        theory: 'El PIB por valor añadido suma únicamente la aportación neta de cada sector (ventas brutas menos compras de insumos intermedios).',
+        formula: '$$\\mathrm{PIB}_{\\text{VA}} = \\sum_i (\\text{Ventas}_i - \\text{Insumos}_i)$$',
+        prompt: '[Tarea 7 Prob. 1] Tres sectores reportan: Agricultura ventas 500 e insumos 200; Manufactura ventas 800 e insumos 450; Servicios ventas 300 e insumos 50. Calcula el PIB total sin doble conteo.',
+        inputLabel: 'PIB Valor Añadido',
+        unit: 'M$',
+        expected: 900,
+        placeholder: '900',
+        explanation: '\\((500-200) + (800-450) + (300-50) = 300 + 350 + 250 = 900\\) (ventas brutas eran 1,600 con doble conteo de 700).',
+      },
+      {
+        blockId: 'G',
+        type: 'num',
+        source: 'Autoevaluación 19 P5 · Salario Real Exacto',
+        theory: 'Calcula el cambio porcentual real exacto dividiendo el salario real final entre el inicial.',
+        formula: '$$g_{W,\\text{real}} = \\frac{W_{\\text{nom},1}/\\mathrm{INPC}_1}{W_{\\text{nom},0}/\\mathrm{INPC}_0} - 1$$',
+        prompt: '[Autoevaluación 19 P5] Si un salario sube de $3,000 (INPC = 100) a $3,300 (+10%) cuando el INPC sube a 103 (+3%), ¿cuánto crece exactamente (%) su ingreso real? (2 decimales).',
+        inputLabel: 'Variación real (%)',
+        unit: '%',
+        expected: 6.8,
+        absTol: 0.15,
+        placeholder: '6.80',
+        explanation: '\\(1.10 / 1.03 - 1 = 0.06796 \\implies 6.80\\%\\) (no +7% por resta simple).',
+      },
+
+      // Bloque H (8)
+      {
         blockId: 'H',
+        source: 'Mankiw Cap. 25 · Rendimientos Decrecientes',
+        theory: 'Subir el ahorro impulsa temporalmente la acumulación de K/L hasta un nuevo estado estacionario más alto; solo la innovación tecnológica A sostiene crecimiento perpetuo.',
+        formula: '$$\\Delta s > 0 \\implies (Y/L)^*\\uparrow \\;\\text{permanente}, \\; g \\;\\text{transitorio}$$',
         kind: 'Crecimiento LP',
         prompt: 'Por rendimientos decrecientes del capital (\\(K/L\\)), un aumento permanente en la tasa de ahorro de un país produce:',
         options: [
@@ -211,6 +639,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'H',
         type: 'num',
+        source: 'Mankiw Cap. 26 · Contabilidad del Ahorro',
+        theory: 'El ahorro nacional suma el ahorro privado disponible tras impuestos/consumo más el superávit (o déficit negativo) público.',
+        formula: '$$S = (Y - T - C) + (T - G)$$',
         prompt: 'Economía cerrada con \\(Y = 1,000\\), \\(C = 650\\), impuestos netos \\(T = 180\\) y gasto público \\(G = 210\\). Calcula el ahorro nacional total \\(S\\).',
         inputLabel: 'Ahorro nacional (S)',
         unit: 'u',
@@ -220,6 +651,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'H',
+        source: 'Mankiw Cap. 26 · Fondos Prestables',
+        theory: 'Cuando el gasto estatal rebasa la recaudación, el fisco absorbe fondos privados del mercado de crédito presionando al alza la tasa real.',
+        formula: '$$G > T \\implies S\\leftarrow \\implies r\\uparrow, \\; I\\downarrow$$',
         kind: 'Fondos prestables',
         prompt: 'En el mercado de fondos prestables de una economía cerrada, un aumento del déficit público (\\(G > T\\)) provoca:',
         options: [
@@ -233,6 +667,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'H',
         type: 'num',
+        source: 'Mankiw Cap. 28 · ENOE INEGI',
+        theory: 'Divide desocupados entre Población Económicamente Activa (ocupados + desocupados), ignorando a quienes pertenecen a la PNEA.',
+        formula: '$$u = \\frac{U}{E + U} \\times 100$$',
         prompt: 'Datos ENOE simplificados: 57 millones de ocupados, 3 millones de desocupados buscando empleo y 40 millones fuera de la fuerza laboral. Calcula la tasa de desocupación oficial (%).',
         inputLabel: 'Tasa de desocupación',
         unit: '%',
@@ -242,6 +679,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'H',
+        source: 'Mankiw Cap. 28 · Trabajadores Desalentados',
+        theory: 'Quien abandona la búsqueda activa pasa a PNEA, reduciendo al numerador (U) en porcentaje mayor que al denominador (PEA).',
+        formula: '$$\\frac{U - \\Delta}{\\mathrm{PEA} - \\Delta} < \\frac{U}{\\mathrm{PEA}} \\quad (U < \\mathrm{PEA})$$',
         kind: 'Mercado laboral México',
         prompt: 'Si medio millón de desempleados se desalienta y deja de buscar trabajo activamente, ¿qué ocurre de inmediato con la tasa oficial de desempleo?',
         options: [
@@ -253,8 +693,56 @@ export const EVALUACION_MACRO = {
         explanation: 'Los trabajadores desalentados dejan de contarse en la PEA, reduciendo artificialmente la tasa oficial de desempleo.',
       },
       {
+        blockId: 'H',
+        type: 'num',
+        source: 'CORE Ej. 9.9 · Regla del 70',
+        theory: 'Aplica 70 / tasa anual para comparar cuántas veces se duplica el ingreso en un horizonte dado.',
+        formula: '$$t_{\\text{dup}} \\approx \\frac{70}{g\\%}$$',
+        prompt: 'Si México creciera de manera sostenida al 3.5% anual por habitante, ¿en cuántos años aproximados se duplicaría el PIB per cápita?',
+        inputLabel: 'Años para duplicar',
+        unit: 'años',
+        expected: 20,
+        placeholder: '20',
+        explanation: '\\(70 / 3.5 = 20\\) años.',
+      },
+      {
+        blockId: 'H',
+        source: 'Mankiw Cap. 26 · Incentivos al Ahorro vs. Inversión',
+        theory: 'Exenciones tributarias sobre cuentas de ahorro elevan la oferta de fondos (baja r, sube I); créditos fiscales a comprar maquinaria elevan la demanda de fondos (suben r e I).',
+        formula: '$$\\text{Ahorro incentivado: } S\\to \\implies r\\downarrow, \\; I\\uparrow$$',
+        kind: 'Fondos Prestables · Políticas',
+        prompt: 'Si el Congreso exenta de impuestos a los intereses del ahorro familiar de largo plazo, en el equilibrio de fondos prestables:',
+        options: [
+          'Aumenta la oferta de ahorro (desplaza S → derecha), baja la tasa de interés real \\(r\\) y sube la inversión privada.',
+          'Cae la oferta de ahorro y sube la tasa \\(r\\).',
+          'Se desplaza únicamente la curva de demanda de inversión hacia la izquierda.',
+        ],
+        answer: 0,
+        explanation: 'Al hacer más atractivo ahorrar a cada tasa \\(r\\), abundan los fondos prestables abaratando la inversión.',
+      },
+      {
+        blockId: 'H',
+        source: 'CORE §2.3 (Kalecki) · Mankiw Cap. 28',
+        theory: 'Pagar por encima del vaciado competitivo genera cola de desempleo involuntario, elevando el costo de perder el puesto y disciplinando esfuerzo y rotación.',
+        formula: '$$w_{\\text{eficiencia}} > w^* \\implies \\uparrow \\text{productividad y disciplina}, \\; \\uparrow u_{\\text{estructural}}$$',
+        kind: 'Salarios de Eficiencia',
+        prompt: 'De acuerdo con la teoría de los salarios de eficiencia (Mankiw Cap. 28; Kalecki §2.3), ¿qué consecuencia tiene pagar sueldos superiores al equilibrio competitivo?',
+        options: [
+          'Elimina por completo cualquier forma de desempleo estructural.',
+          'Eleva la productividad y reduce la rotación de plantilla, pero crea exceso de oferta laboral (desempleo estructural).',
+          'Reduce el costo de oportunidad de ser despedido.',
+        ],
+        answer: 1,
+        explanation: 'Explica por qué los salarios pueden permanecer rígidos arriba del equilibrio.',
+      },
+
+      // Bloque I (8)
+      {
         blockId: 'I',
         type: 'num',
+        source: 'Mankiw Cap. 29 · Multiplicador Bancario',
+        theory: 'El inverso del coeficiente de reserva R multiplica la compra inicial de bonos del banco central.',
+        formula: '$$\\Delta M_{\\max} = \\frac{1}{R} \\cdot \\Delta B$$',
         prompt: 'Con un coeficiente de reservas bancarias \\(R = 12.5\\%\\) (\\(0.125\\)) y una compra de bonos de Banxico por $30 millones, ¿cuál es el incremento máximo posible en la oferta monetaria (\\(\\Delta M_{\\max}\\))?',
         inputLabel: 'Expansión monetaria máxima',
         unit: 'millones $',
@@ -264,6 +752,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'I',
+        source: 'Mankiw Cap. 29 · Banxico Educa OMA',
+        theory: 'Retirar liquidez exige vender títulos públicos a cambio de dinero/reservas del sistema bancario, elevando la tasa objetivo.',
+        formula: '$$\\text{Vender bonos} \\implies OM\\leftarrow \\implies i\\uparrow$$',
         kind: 'Política monetaria Banxico',
         prompt: 'Para combatir presiones inflacionarias de demanda, Banxico adopta una postura restrictiva. En el modelo del mercado de dinero esto corresponde a:',
         options: [
@@ -277,6 +768,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'I',
         type: 'num',
+        source: 'Mankiw Cap. 30 · Teoría Cuantitativa',
+        theory: 'Con velocidad V constante, la inflación aproximada es crecimiento de dinero menos crecimiento real del producto.',
+        formula: '$$\\pi \\approx \\%\\Delta M - \\%\\Delta Y$$',
         prompt: 'Según la teoría cuantitativa del dinero (\\(M\\cdot V = P\\cdot Y\\)), si \\(V\\) es constante, la oferta monetaria crece 9% anual y el PIB real crece 2.5% anual, ¿cuál es la inflación aproximada de largo plazo (%)?',
         inputLabel: 'Inflación largo plazo',
         unit: '%',
@@ -286,6 +780,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'I',
+        source: 'Mankiw Cap. 30 · Redistribución Inflacionaria',
+        theory: 'Una sorpresa inflacionaria por encima de lo anticipado reduce el tipo real ex post y transfiere riqueza real de acreedores hacia deudores.',
+        formula: '$$r_{\\text{ex post}} \\approx i - \\pi_{\\text{efectiva}} = 9\\% - 8\\% = 1\\% < 5\\%$$',
         kind: 'Efecto distributivo',
         prompt: 'Firmaste un crédito hipotecario a tasa nominal fija del 9% esperando una inflación del 4%, pero la inflación resulta ser del 8%. En términos reales:',
         options: [
@@ -297,8 +794,71 @@ export const EVALUACION_MACRO = {
         explanation: 'La inflación inesperadamente alta abarata el valor real de las deudas pactadas a tasa nominal fija.',
       },
       {
+        blockId: 'I',
+        type: 'num',
+        source: 'Mankiw Cap. 30 · Nivel de Precios MV = PY',
+        theory: 'Despeja directamente P de la identidad cuantitativa MV = PY.',
+        formula: '$$P = \\frac{M \\cdot V}{Y}$$',
+        prompt: 'En una economía donde la cantidad de dinero \\(M = 600\\), la velocidad de circulación \\(V = 5\\) y el PIB real \\(Y = 1,500\\), ¿cuál es el nivel de precios \\(P\\)?',
+        inputLabel: 'Nivel de precios P',
+        unit: 'índice',
+        expected: 2,
+        placeholder: '2',
+        explanation: '\\(P = (600 \\times 5) / 1,500 = 3,000 / 1,500 = 2\\).',
+      },
+      {
+        blockId: 'I',
+        source: 'Mankiw Cap. 30 · Efecto Fisher Largo Plazo',
+        theory: 'En equilibrio de largo plazo la tasa real depende de ahorro/inversión reales, por lo que cada punto porcentual adicional de inflación permanente sube la tasa nominal en igual magnitud.',
+        formula: '$$\\Delta i = \\Delta \\pi^e \\quad (\\text{con } r \\;\\text{fijo en largo plazo})$$',
+        kind: 'Efecto Fisher Largo Plazo',
+        prompt: 'Si la tasa de interés real de equilibrio es \\(r = 3\\%\\) y una mayor emisión monetaria sostenida eleva la inflación esperada de largo plazo de 2% a 7%, ¿qué ocurre según el Efecto Fisher?',
+        options: [
+          'La tasa nominal sube 1 a 1 del 5% al 10%, manteniendo la tasa real invariante en 3%.',
+          'La tasa real cae a −2% para siempre.',
+          'La tasa nominal baja a cero.',
+        ],
+        answer: 0,
+        explanation: 'Mankiw Cap. 30: el Efecto Fisher describe el ajuste uno-a-uno entre inflación esperada y tasa nominal.',
+      },
+      {
+        blockId: 'I',
+        source: 'Mankiw Cap. 29 · Funciones del Dinero & M1',
+        theory: 'El dinero sirve simultáneamente como medio de cambio, unidad de cuenta y depósito de valor; M1 comprende efectivo en poder del público y depósitos a la vista.',
+        formula: '$$\\text{M1} = \\text{Efectivo} + \\text{Depósitos a la vista}$$',
+        kind: 'Agregados y Funciones del Dinero',
+        prompt: '¿Qué diferencia al dinero fiduciario actual (ej. pesos emitidos por Banxico) del dinero mercancía (ej. monedas de oro)?',
+        options: [
+          'El dinero fiduciario carece de valor intrínseco y deriva su aceptación del decreto gubernamental y la confianza institucional.',
+          'El dinero fiduciario tiene valor intrínseco igual al valor facial en papel.',
+          'El dinero mercancía solo funciona si existe un banco central autónomo.',
+        ],
+        answer: 0,
+        explanation: 'Mankiw Cap. 29: sin valor material intrínseco, la estabilidad institucional respalda el dinero fiduciario.',
+      },
+      {
+        blockId: 'I',
+        source: 'Banxico (2024b) · I. Weber Vídeo U4',
+        theory: 'La inflación subyacente excluye componentes muy volátiles (agropecuarios y energía) para diagnosticar tendencias persistentes, mientras Weber destaca choques sectoriales y márgenes.',
+        formula: '$$\\mathrm{INPC} = \\text{Subyacente} + \\text{No Subyacente (agro y energía)}$$',
+        kind: 'Banxico · Inflación Subyacente',
+        prompt: '¿Para qué calcula Banxico el índice de "inflación subyacente" además de la inflación general del INPC?',
+        options: [
+          'Para eliminar precios volátiles (agropecuarios y energéticos/tarifas) y observar la tendencia persistente de precios relevantes para la política monetaria.',
+          'Para ocultar el alza de alimentos en los informes.',
+          'Para calcular el Deflactor Paasche de exportaciones únicamente.',
+        ],
+        answer: 0,
+        explanation: 'La política monetaria actúa con rezagos y reacciona principalmente a presiones persistentes reflejadas en la subyacente.',
+      },
+
+      // Bloque J (8)
+      {
         blockId: 'J',
         type: 'num',
+        source: 'Mankiw Cap. 31 · Tipo de Cambio Real',
+        theory: 'Convierte el precio nacional en dólares usando e y divide entre el precio en dólares del bien en el exterior.',
+        formula: '$$\\varepsilon = \\frac{e \\cdot P}{P^*}$$',
         prompt: 'Una laptop cuesta $1,000 USD en EE. UU. y $22,000 MXN en México con tipo de cambio nominal de 20 MXN por USD (\\(e = 1/20\\) USD/MXN). Calcula el tipo de cambio real \\(\\varepsilon = e \\cdot P / P^*\\).',
         inputLabel: 'Tipo de cambio real ε',
         unit: 'canastas',
@@ -309,6 +869,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'J',
+        source: 'Mankiw Cap. 31 · Apreciación Real y XN',
+        theory: 'Subir el tipo de cambio real encarece bienes locales frente a extranjeros, desincentivando exportaciones e impulsando importaciones.',
+        formula: '$$\\varepsilon\\uparrow \\implies \\text{Bienes MX más caros} \\implies \\mathrm{XN}\\downarrow$$',
         kind: 'Economía abierta',
         prompt: 'Si el peso mexicano se aprecia fuertemente en términos reales (sube \\(\\varepsilon\\)), el efecto esperado sobre la balanza comercial es:',
         options: [
@@ -321,6 +884,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'J',
+        source: 'Mankiw Cap. 33 · Choques Adversos de Oferta',
+        theory: 'Aumentar costos productivos desplaza la OACP hacia la izquierda, generando simultáneamente menor producción y precios más altos (estanflación).',
+        formula: '$$\\text{Choque costos} \\implies OACP\\leftarrow \\implies Y\\downarrow \\;\\land\\; P\\uparrow$$',
         kind: 'Modelo OA–DA',
         prompt: 'Un encarecimiento súbito del gas natural y los fletes marítimos desplaza la curva OACP hacia la izquierda. En el corto plazo esto genera:',
         options: [
@@ -334,6 +900,9 @@ export const EVALUACION_MACRO = {
       {
         blockId: 'J',
         type: 'num',
+        source: 'Mankiw Cap. 34 · Multiplicador Keynesiano',
+        theory: 'El multiplicador simple 1/(1 − PMgC) amplifica cualquier impulso autónomo de gasto público sobre la demanda agregada.',
+        formula: '$$\\Delta Y_{DA} = \\frac{1}{1 - \\mathrm{PMgC}} \\cdot \\Delta G$$',
         prompt: 'En una economía con propensión marginal a consumir \\(\\mathrm{PMgC} = 0.8\\), el gobierno aumenta el gasto en \\(\\Delta G = 15\\). Ignorando crowding out, ¿cuál es el desplazamiento total de la Demanda Agregada (\\(\\Delta Y_{DA}\\))?',
         inputLabel: 'Desplazamiento total ΔDA',
         unit: 'unidades',
@@ -343,6 +912,9 @@ export const EVALUACION_MACRO = {
       },
       {
         blockId: 'J',
+        source: 'Mankiw Cap. 33 · Mecanismo de Autocorrección LP',
+        theory: 'Ante desempleo prolongado debajo del potencial, expectativas inflacionarias y salarios nominales caen desplazando OACP a la derecha hasta retomar Y natural.',
+        formula: '$$Y < Y_{\\text{nat}} \\implies P^e\\downarrow \\implies OACP\\to \\implies Y \\to Y_{\\text{nat}}$$',
         kind: 'Estabilización LP',
         prompt: 'Tras una brecha recesiva provocada por una caída de la Demanda Agregada, si ni el gobierno ni el banco central intervienen, ¿cómo retorna la economía al equilibrio de largo plazo en OA–DA?',
         options: [
@@ -353,10 +925,56 @@ export const EVALUACION_MACRO = {
         answer: 1,
         explanation: 'Al ajustarse a la baja salarios y precios esperados (\\(P^e\\)), la \\(OACP\\) se desplaza a la derecha y devuelve el producto a \\(Y_{\\text{nat}}\\).',
       },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 34 · Preferencia por la Liquidez',
+        theory: 'Keynes modeló la tasa de interés de corto plazo mediante equilibrio de dinero: expandir oferta monetaria baja i y estimula gasto de inversión y DA.',
+        formula: '$$OM\\to \\implies i\\downarrow \\implies I\\uparrow \\implies DA\\to$$',
+        kind: 'Transmisión Monetaria CP',
+        prompt: 'Según la teoría de la preferencia por la liquidez (Keynes, Mankiw Cap. 34), ¿cómo transmite una expansión monetaria su estímulo hacia la Demanda Agregada en el corto plazo?',
+        options: [
+          'Mayor oferta de dinero reduce la tasa de interés \\(i\\), abaratando el crédito y aumentando inversión y consumo (\\(DA\\) → derecha).',
+          'Mayor dinero sube la tasa \\(i\\) y contrae la inversión.',
+          'Desplaza directamente la OALP vertical hacia la izquierda.',
+        ],
+        answer: 0,
+        explanation: 'Es el canal de tasa de interés que explica por qué política monetaria mueve la DA en el corto plazo.',
+      },
+      {
+        blockId: 'J',
+        type: 'num',
+        source: 'CORE §7.2 · Identidad Abierta SNC = XN',
+        theory: 'La diferencia entre ahorro nacional e inversión doméstica equivale siempre a las exportaciones netas.',
+        formula: '$$\\mathrm{XN} = S - I$$',
+        prompt: 'En economía abierta un país genera ahorro nacional \\(S = 540\\) e inversión física interna \\(I = 490\\). ¿Cuánto valen sus exportaciones netas (\\(\\mathrm{XN}\\))?',
+        inputLabel: 'Exportaciones netas XN',
+        unit: 'miles M$',
+        expected: 50,
+        placeholder: '50',
+        explanation: '\\(\\mathrm{XN} = S - I = 540 - 490 = +50\\) (superávit comercial acompañado de salida neta de capitales por 50).',
+      },
+      {
+        blockId: 'J',
+        source: 'Mankiw Cap. 35 · Choque de Oferta en Phillips',
+        theory: 'Un choque negativo de costos hace empeorar simultáneamente inflación y desempleo, moviendo la Curva de Phillips de corto plazo hacia afuera.',
+        formula: '$$OACP\\leftarrow \\implies \\text{Phillips CP hacia arriba–derecha } (\\uparrow\\pi, \\uparrow u)$$',
+        kind: 'Phillips y Estanflación',
+        prompt: '¿Qué desplazamiento experimenta la Curva de Phillips de corto plazo cuando ocurre una crisis petrolera internacional que dispara los costos de energía?',
+        options: [
+          'Se desplaza hacia abajo y a la izquierda mejorando tanto inflación como desempleo.',
+          'Se desplaza hacia arriba y a la derecha, dejando una combinación peor de mayor inflación y mayor desempleo.',
+          'Se vuelve horizontal en cero.',
+        ],
+        answer: 1,
+        explanation: 'Es la traducción exacta en el plano \\((u, \\pi)\\) de la estanflación en OA–DA.',
+      },
     ],
 
     integration: {
       blockId: 'J',
+      source: 'Integración Macro CIDE · Caps. 25, 33 y 34',
+      theory: 'Combina estabilización de corto plazo con multiplicador keynesiano en OA–DA y dinámica de crecimiento compuesto de largo plazo con la Regla del 70.',
+      formula: '$$k = \\frac{1}{1 - \\mathrm{PMgC}}, \\qquad \\Delta G = \\frac{\\text{Brecha}}{k}, \\qquad t_{\\text{dup}} \\approx \\frac{70}{g\\%}$$',
       title: 'Integración Macro: Caída de Confianza + Estabilización Fiscal y Monetaria',
       prompt:
         'Una caída brusca de confianza contrae el consumo en una economía con \\(\\mathrm{PMgC} = 0.75\\), provocando una brecha recesiva de 200 unidades en la Demanda Agregada. Calcula: (a) el multiplicador keynesiano puro \\(k\\), (b) el aumento de gasto público \\(\\Delta G\\) necesario para cerrar la brecha de 200 ignorando <em>crowding out</em>, y (c) si el país crece al 3.5% anual en el largo plazo, ¿en cuántos años duplica su PIB per cápita (regla del 70)?',

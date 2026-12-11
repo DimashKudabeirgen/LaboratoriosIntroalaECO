@@ -136,8 +136,13 @@ export function mountDiagnosticsBento(container, tracker, { onFocusBlock } = {})
  * Entrenador interactivo de 4 pasos: "Mundo Real -> Modelo Economico"
  * Fuerza razonamiento antes de revelar respuesta + contra-argumento anti-complacencia.
  */
-export function mountRealWorldTranslator(container, cases, { tracker, sound, onLaunchSim } = {}) {
-  let caseIdx = 0;
+export function mountRealWorldTranslator(
+  container,
+  cases,
+  { tracker, sound, onLaunchSim, initialBlock = null, onJumpTheory = null, onJumpFormula = null } = {}
+) {
+  const initialIdx = initialBlock ? cases.findIndex((c) => c.blockId === initialBlock) : -1;
+  let caseIdx = initialIdx >= 0 ? initialIdx : 0;
   let stepIdx = 0;
   let answered = {}; // step -> { picked, ok }
 
@@ -153,14 +158,24 @@ export function mountRealWorldTranslator(container, cases, { tracker, sound, onL
         ${cases
           .map(
             (c, i) =>
-              `<button type="button" data-ci="${i}" class="${i === caseIdx ? 'is-on' : ''}" style="--chip-c:${c.color}"><i class="fc-dot" style="background:${c.color}"></i>${c.shortTitle}</button>`
+              `<button type="button" data-ci="${i}" class="${i === caseIdx ? 'is-on' : ''}" style="--chip-c:${c.color}"><span class="chip-bar" style="background:${c.color}"></span>${c.shortTitle}</button>`
           )
           .join('')}
       </div>
 
       <div class="rw-card" style="--rw-color:${item.color}">
         <div class="rw-headline-box">
-          <div class="rw-kicker"><i class="fc-dot" style="background:${item.color}"></i>${item.sourceTag} · Caso real → Modelo</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="rw-kicker"><span class="chip-bar" style="background:${item.color}"></span>${item.sourceTag} · Caso real → Modelo</div>
+            ${
+              onJumpTheory || onJumpFormula
+                ? `<div class="q-jump-row" style="margin-top:0">
+                    ${onJumpTheory ? `<button type="button" class="q-jump-btn" data-rw-th="${item.blockId}">Teoría Bloque ${item.blockId}</button>` : ''}
+                    ${onJumpFormula ? `<button type="button" class="q-jump-btn" data-rw-fm="${item.blockId}">Fórmulas</button>` : ''}
+                  </div>`
+                : ''
+            }
+          </div>
           <h3 class="rw-title">${item.headline}</h3>
           <p class="rw-context">${item.context}</p>
         </div>
@@ -226,7 +241,10 @@ export function mountRealWorldTranslator(container, cases, { tracker, sound, onL
             </div>
             ${
               item.simPreset && typeof onLaunchSim === 'function'
-                ? `<div style="margin-top:14px"><button type="button" class="preset-btn" data-launch-sim>Cargar este caso en el Simulador 60 FPS →</button></div>`
+                ? `<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="preset-btn" data-launch-sim>Cargar este caso en el Simulador 60 FPS →</button>
+                    ${onJumpTheory ? `<button type="button" class="glass-pill-btn" data-rw-th="${item.blockId}">Repasar Teoría del bloque</button>` : ''}
+                  </div>`
                 : ''
             }
           </div>
@@ -278,6 +296,20 @@ export function mountRealWorldTranslator(container, cases, { tracker, sound, onL
     if (simBtn && typeof onLaunchSim === 'function') {
       simBtn.addEventListener('click', () => onLaunchSim(item.simPreset));
     }
+
+    container.querySelectorAll('[data-rw-th]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (sound) sound.playTap();
+        if (typeof onJumpTheory === 'function') onJumpTheory(b.dataset.rwTh);
+      });
+    });
+
+    container.querySelectorAll('[data-rw-fm]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (sound) sound.playTap();
+        if (typeof onJumpFormula === 'function') onJumpFormula(b.dataset.rwFm);
+      });
+    });
 
     safeRenderMath(container);
   }
