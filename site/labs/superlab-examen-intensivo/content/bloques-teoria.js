@@ -65,6 +65,12 @@ export const TEORIA_EXAM = [
       curves: 'Para bienes públicos la demanda social se construye sumando alturas verticalmente (\\(\\sum \\mathrm{BMg}_i\\)). Para recursos comunes, \\(\\mathrm{IMg}\\) cae al doble de pendiente que \\(\\mathrm{IMe}\\); la renta social máxima \\((n^*)\\) es el rectángulo de altura \\(\\mathrm{IMe}(n^*) - c\\) y base \\(n^*\\).',
       shifts: 'Si sube el costo de entrada \\(c\\) o se cobra licencia \\(\\tau\\), la línea horizontal de costo privado sube paralelamente, reduciendo el exceso de usuarios desde \\(n_{\\text{libre}}\\) hasta \\(n^*\\).',
     },
+    classNote:
+      '<strong>Pizarrón de clase — Lago de acceso abierto con costo $8 mil (Pizarrones 1–4, 6–7):</strong><br>' +
+      '• Captura total \\(F(n) = 24n - n^2\\), cada tonelada vale $1 mil y operar una lancha cuesta <strong>$8 mil</strong>:<br>' +
+      '• <strong>(a) Acceso abierto (ganancia/n \\(\\ge 0\\)):</strong> \\(\\frac{24n - n^2}{n} - 8 = 0 \\implies 24 - n - 8 = 0 \\implies \\mathbf{n = 16}\\) lanchas (ganancia neta del lago = $0: se disipa el <strong>100%</strong> de la renta óptima).<br>' +
+      '• <strong>(b) Óptimo social (\\(IMg = CMg\\)):</strong> \\(\\max (24n - n^2 - 8n) \\implies 24 - 2n = 8 \\implies \\mathbf{n^* = 8}\\) lanchas (renta óptima = <strong>$64 mil</strong>; licencia \\(\\tau^* = 16 - 8 = \\$8\\) mil). En \\(n = 16\\), el beneficio marginal es negativo: <strong>\\(\\pi Mg_{16} = 16 - 2(16) = -16\\)</strong> mil.<br>' +
+      '• <strong>Pregunta clave #4 de clase:</strong> la sobreexplotación NO depende de que los pescadores sean egoístas, sino de que miran la captura promedio e <em>ignoran la externalidad de congestión</em> que imponen a los demás.',
     formulaRole: 'Regla de Samuelson (suma vertical), acceso libre vs. óptimo común y licencia',
     formulaTex: '$$\\sum_{i=1}^{N} \\mathrm{BMg}_i(Q^*) = \\mathrm{CMg} \\qquad \\mathrm{IMg}(n^*) = c \\qquad \\tau^* = \\mathrm{IMe}(n^*) - c$$',
     formulas: [
@@ -189,7 +195,11 @@ export const TEORIA_EXAM = [
       '<tr><td>2. Muchos compradores y vendedores</td><td>Libre entrada y salida al mercado</td><td>✓ Igual</td></tr>' +
       '<tr><td>3. Externalidades / bienes</td><td>Bienes homogéneos (+/−)</td><td>Exige <strong>sin externalidades</strong></td></tr>' +
       '<tr><td>4. Contratos</td><td>No lo enfatiza explícitamente</td><td>Exige <strong>contratos completos</strong></td></tr>' +
-      '</tbody></table>',
+      '</tbody></table><br>' +
+      '<strong>Envolvente de Costos Medios de Largo Plazo (<code>CTP = CMe</code>, Apuntes foto 2):</strong><br>' +
+      '• <strong>Economías de escala</strong> (tramo descendente, <em>"una unidad más cuesta menos en promedio"</em>): surgen por <strong>aprendizaje</strong> y por <strong>dividir el gasto operativo en más unidades</strong> (ejemplo de clase: <strong>CIDE</strong>).<br>' +
+      '• <strong>Economías constantes de escala</strong> (fondo plano) y <strong>Deseconomías de escala</strong> (tramo ascendente, <em>"cada unidad cuesta más y más"</em>): surgen por costos crecientes de operación —<strong>administrativos</strong>, <strong>investigación y desarrollo</strong> y <strong>marketing</strong>— (ejemplo de clase: <strong>UNAM</strong>).<br>' +
+      '• <em>Nota del cuaderno:</em> "Monopolio va a operar donde la demanda sea elástica."',
     formulaRole: 'Beneficio económico, costos promedio/marginales y reglas de cierre',
     formulaTex: '$$\\pi_{\\text{econ}} = IT - (C_{\\text{exp}} + C_{\\text{imp}}) \\qquad CMg = \\frac{\\Delta CV}{\\Delta Q} = \\frac{w}{PMg_L} \\qquad P = CMg \\ge \\min CVP$$',
     formulas: [
@@ -311,7 +321,9 @@ export const TEORIA_EXAM = [
     classNote:
       '<strong>De tus apuntes de clase (págs. 3–4):</strong><br>' +
       '• <strong>Por qué \\(IMg < P\\) (ejemplo numérico de clase):</strong> si vendes \\(Q_0 = 100\\) a \\(P_0 = 9\\) (\\(IT = 900\\)), y para vender \\(Q_1 = 101\\) debes bajar el precio a \\(P_1 = 8\\) para las 101 unidades (\\(IT = 808\\)), entonces <strong>\\(IMg = 808 - 900 = -92\\)</strong>.<br>' +
-      '• <strong>¿Qué hace el planificador central benevolente "contra" el monopolio?</strong> (1) <em>Regularlo</em> vía políticas de competencia: regular precios, colusiones y fusiones (especialmente horizontales); (2) <em>que el Estado se lo quede</em> en monopolios naturales; o (3) <em>no hacer nada</em>.',
+      '• <strong>¿Qué hace el planificador central benevolente "contra" el monopolio?</strong> (1) <em>Regularlo</em> vía políticas de competencia: regular precios, colusiones y fusiones (especialmente horizontales); (2) <em>que el Estado se lo quede</em> en monopolios naturales; o (3) <em>no hacer nada</em>.<br>' +
+      '• <strong>Derivación de elasticidad punto en el margen de Lerner (Pizarrón 5 &amp; Apuntes foto 3):</strong><br>' +
+      '\\(\\frac{P^{\\text{monop}} - CMg}{P^{\\text{monop}}} = \\frac{1}{|\\varepsilon_d|}\\), donde \\(\\varepsilon_d = \\left|\\frac{\\Delta\\%Q}{\\Delta\\%P}\\right| = \\left|\\frac{(Q_1-Q_0)/Q_0}{(P_1-P_0)/P_0}\\right| = \\left|\\frac{Q_1-Q_0}{P_1-P_0} \\cdot \\frac{P_0}{Q_0}\\right| = \\left|\\frac{dQ^d}{dP} \\cdot \\frac{P^{\\text{monop}}}{Q^{\\text{monop}}}\\right|\\) (en demanda lineal \\(\\frac{Q_1-Q_0}{P_1-P_0}\\) es constante e igual a la pendiente). <em>Alerta de cuaderno:</em> en tu hoja dice \\(P_0/Q_1\\) por lapsus; la razón exacta es \\(P_0/Q_0\\) como en el pizarrón.',
     formulaRole: 'Monopolio lineal, Margen de Lerner, Monopsonio e IHH',
     formulaTex: '$$IMg = a - 2bQ = CMg \\qquad \\frac{P - CMg}{P} = \\frac{1}{|\\varepsilon_d|} \\qquad CMg_L = VPMg_L \\qquad \\mathrm{IHH} = \\sum_i s_i^2$$',
     formulas: [
@@ -452,6 +464,10 @@ export const TEORIA_EXAM = [
       curves: 'La diagonal de 45° marca igualdad absoluta (\\(G=0\\)); la curva real siempre cuelga convexa por debajo porque los primeros grupos acumulan menos proporción que su peso poblacional. El área entre ambas \\(A\\) dividida entre \\(0.5\\) es el Gini.',
       shifts: 'Una transferencia progresiva de hogares ricos a pobres o una suma uniforme positiva desplaza la curva de Lorenz hacia arriba (acercándola a 45°), reduciendo \\(A\\) y el Gini. Un impuesto proporcional deja la curva exactamente inmóvil.',
     },
+    classNote:
+      '<strong>Método geométrico de clase para Curva de Lorenz y Gini (Apuntes foto 1):</strong><br>' +
+      '• Construye la tabla de <code>% pob. acum.</code> (\\(x_1, x_2, 100\\)) contra <code>% riqueza acum.</code> (\\(y_1, y_2, 100\\)) y grafícala en proporción de \\(0\\) a \\(1\\) frente a la diagonal de 45°.<br>' +
+      '• Divide el área roja debajo de la curva en triángulos y rectángulos elementales (\\(A+B+C+D+E+F\\)): como todo el triángulo inferior vale \\(\\frac{1}{2}\\), entonces <strong>\\(\\mathrm{Gini} = 2A_{\\text{azul}} = 2\\left(\\frac{1}{2} - (A + B + C + D + E + F)\\right) = 2(\\text{Área total} - \\text{Rojo})\\)</strong> (equivalente exacto al método de trapecios).',
     formulaRole: 'Gini por trapecios, factor CORE n/(n−1), propiedades del Gini y matriz INEGI',
     formulaTex: '$$G_{\\text{Lorenz}} = \\frac{A}{A + B} = 2A \\qquad G_{\\text{CORE}} = G_{\\text{Lorenz}} \\cdot \\frac{n}{n - 1}$$',
     formulas: [
@@ -590,7 +606,8 @@ export const TEORIA_EXAM = [
       '• <strong>¿Flujo o acervo?</strong> Flujo. ¿Los salarios de mexicanos en el extranjero son parte del PIB? <strong>No</strong> (cuentan en el <strong>PNB</strong>).<br>' +
       '• <strong>UMA (Unidad de Medida y Actualización):</strong> se actualiza cada año con la inflación acumulada del año anterior (se usa para becas, multas y obligaciones).<br>' +
       '• <strong>Ejemplo de pizarrón (Pan, Año 1 base vs. Año 2):</strong> Año 1: \\(\\$3.00\\times 100 = 300\\). Año 2: \\(\\$3.30\\times 110\\) → \\(\\mathrm{PIB}_N = 363\\) (+21%), \\(\\mathrm{PIB}_R = 330\\) (+10%), Deflactor \\(= (363/330)\\times 100 = 110\\) (+10%).<br>' +
-      '• <strong>Alerta de verificación en pág. 5:</strong> en tu apunte el denominador de Paasche tiene escrito \\(\\sum P_{i0} q_{i0}\\), pero en el Deflactor (Paasche) el denominador correcto usa <strong>\\(q_{it}\\)</strong> (cantidades del año \\(t\\)), como en \\(3 \\times 110 = 330\\); fijar \\(q_{i0}\\) es el INPC de Laspeyres.',
+      '• <strong>Alerta de verificación en pág. 5:</strong> en tu apunte el denominador de Paasche tiene escrito \\(\\sum P_{i0} q_{i0}\\), pero en el Deflactor (Paasche) el denominador correcto usa <strong>\\(q_{it}\\)</strong> (cantidades del año \\(t\\)), como en \\(3 \\times 110 = 330\\); fijar \\(q_{i0}\\) es el INPC de Laspeyres.<br>' +
+      '• <strong>Anotaciones adicionales de pizarrón y cuaderno (Pizarrón 5 &amp; Apuntes foto 2):</strong> en \\(\\mathrm{PIB}_R = \\sum_i q_{it} p_{i0}\\), \\(q_{it}\\) captura <em>"producir más, lo único que sirve"</em> y \\(p_{i0}\\) el año base (en México, INEGI utiliza <strong>Base 2018 = 100</strong> donde \\(D_{2018} = 100\\)). Dos formas idénticas de tasa de crecimiento: \\(\\frac{\\mathrm{PIB}_t - \\mathrm{PIB}_{t-1}}{\\mathrm{PIB}_{t-1}}\\times 100 = \\left(\\frac{\\mathrm{PIB}_t}{\\mathrm{PIB}_{t-1}} - 1\\right)\\times 100\\%\\). Y recuerda el contraste al pie de tu cuaderno: en el <strong>INPC</strong> <em>"mides inflación del precio, sin producción"</em>.',
     formulaRole: '3 enfoques, Índice de Paasche (Deflactor), cociente exacto y UMA',
     formulaTex: '$$D_t = 100 \\cdot \\frac{\\sum P_{it} q_{it}}{\\sum P_{i0} q_{it}} \\qquad \\mathrm{PIB}_{R,t} = \\frac{\\mathrm{PIB}_{N,t}}{D_t / 100} \\qquad 1 + g_{\\text{real}} = \\frac{1 + g_{\\text{nom}}}{1 + \\pi^{\\text{Def}}}$$',
     formulas: [

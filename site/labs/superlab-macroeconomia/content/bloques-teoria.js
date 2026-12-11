@@ -65,10 +65,11 @@ export const TEORIA_MACRO = [
       shifts: 'Cambiar el año base reescala verticalmente el PIB real sin alterar la tasa real entre años; un choque de petróleo importado salta solo la curva INPC.',
     },
     classNote:
-      '<strong>De tus apuntes de clase (págs. 4–5):</strong><br>' +
+      '<strong>De tus apuntes de clase (págs. 4–5 y apuntes PIB/INPC):</strong><br>' +
       '• <strong>Flujo y PNB:</strong> PIB = flujo; ingresos de mexicanos en el extranjero van al <strong>PNB</strong>. <strong>UMA</strong> se actualiza anual con inflación acumulada previa.<br>' +
       '• <strong>Pan (Año 1 base vs. Año 2):</strong> \\(\\$3\\times 100=300\\) → \\(\\$3.30\\times 110=363\\), \\(\\mathrm{PIB}_R=330\\) (+10%), \\(D_2=(363/330)\\times 100=110\\).<br>' +
-      '• <strong>Alerta canasta INPC y Paasche:</strong> en pág. 5 el denominador de Paasche usa \\(q_{it}\\) (no \\(q_{i0}\\)) y en la canasta Laspeyres el renglón Transporte son <strong>40</strong> viajes ($10→$11 = $400→$440), sumando $1,480 → $1,600.',
+      '• <strong>Alerta canasta INPC y Paasche:</strong> en pág. 5 el denominador de Paasche usa \\(q_{it}\\) (no \\(q_{i0}\\)) y en la canasta Laspeyres el renglón Transporte son <strong>40</strong> viajes ($10→$11 = $400→$440), sumando $1,480 → $1,600.<br>' +
+      '• <strong>De los nuevos apuntes (PIB real vs. INPC):</strong> en \\(\\mathrm{PIB}_R = \\sum q_{it}p_{i0}\\), \\(q_{it}\\) mide <em>«producir más, lo único que sirve»</em> y \\(p_{i0}\\) fija el año base (= 0). Tasa de crecimiento equivalente: \\(\\frac{\\mathrm{PIB}_t - \\mathrm{PIB}_{t-1}}{\\mathrm{PIB}_{t-1}}\\times 100 = (\\frac{\\mathrm{PIB}_t}{\\mathrm{PIB}_{t-1}}-1)\\times 100\\%\\). El <strong>Deflactor</strong> cubre toda la economía y vale siempre <strong>100 en el año base</strong> (INEGI <code>Base 2018 = 100</code>); el <strong>INPC</strong> <em>«mide inflación del precio, sin producción»</em>.',
     formulaRole: 'Identidad PIB, Valor Añadido, Paasche/Laspeyres, Cociente y Fisher',
     formulaTex: '$$Y = C + I + G + (X - M) \\qquad D_t = 100\\frac{\\mathrm{PIB}_N}{\\mathrm{PIB}_R} \\qquad 1 + g_{\\text{real}} = \\frac{1 + g_{\\text{nom}}}{1 + \\pi} \\qquad 1 + r = \\frac{1 + i}{1 + \\pi}$$',
     formulas: [

@@ -203,4 +203,29 @@ export const FLASHCARDS_EXAM = [
     back: '(a) Por <strong>capitalización compuesta</strong>: \\((1.0042)^{12} - 1 = 5.16\\%\\), ya que cada mes sube sobre el índice elevado del mes anterior. (b) La <strong>UMA</strong> es la unidad de referencia actualizada cada año con la inflación acumulada del año previo.',
     trap: 'También recuerda Paasche (Deflactor usa cantidades \\(q_{it}\\)) vs. Laspeyres (INPC fija cantidades \\(q_{i0}\\)).',
   },
+  // +4 Flashcards de los pizarrones y apuntes nuevos
+  {
+    id: 'exfc-8a', blockId: 'E1', tag: 'E1 · Pizarrón Lago ($8 mil)',
+    front: '[Pizarrón] En el lago \\(F(n) = 24n - n^2\\) con costo $8 mil/lancha: ¿cuántas lanchas entran en acceso abierto, cuál es el óptimo social, la renta óptima y \\(\\pi Mg_{16}\\)?',
+    back: 'Acceso abierto: \\(n = 16\\) (renta = $0, se disipa el <strong>100%</strong>). Óptimo: \\(n^* = 8\\) (renta = <strong>$64 mil</strong>). Beneficio marginal en acceso libre: \\(\\pi Mg_{16} = 16 - 2(16) = \\mathbf{-16}\\) mil.',
+    trap: 'Pregunta #4 de clase: no ocurre por egoísmo, sino por ignorar la externalidad de congestión impuesta a los demás.',
+  },
+  {
+    id: 'exfc-8b', blockId: 'E2', tag: 'E2 · Envolvente LP (CIDE vs. UNAM)',
+    front: '[Apuntes] ¿Por qué la envolvente de Costo Medio de Largo Plazo (<code>CTP = CMe</code>) primero cae (ej. CIDE) y luego sube (ej. UNAM)?',
+    back: 'Primero exhibe <strong>economías de escala</strong> (aprendizaje y dividir el gasto operativo en más unidades); luego exhibe <strong>deseconomías de escala</strong> (costos administrativos, I+D y marketing crecientes).',
+    trap: 'No confundas la involución administrativa LP con el producto marginal decreciente de corto plazo.',
+  },
+  {
+    id: 'exfc-8c', blockId: 'E3', tag: 'E3 · Pizarrón Mark-up y Elasticidad',
+    front: '[Pizarrón 5] En \\(\\frac{P^{\\text{monop}} - CMg}{P^{\\text{monop}}} = \\frac{1}{|\\varepsilon_d|}\\), ¿en qué tramo opera siempre el monopolio y cómo se expresa \\(|\\varepsilon_d|\\)?',
+    back: 'Opera donde la demanda es <strong>elástica</strong> (\\(|\\varepsilon_d| > 1\\)) y \\(|\\varepsilon_d| = \\left|\\frac{dQ^d}{dP} \\cdot \\frac{P^{\\text{monop}}}{Q^{\\text{monop}}}\\right|\\) (en demanda lineal \\(\\frac{Q_1-Q_0}{P_1-P_0}\\) es constante igual a la pendiente).',
+    trap: 'Verifica que el último cociente en el punto medio/derivada usa \\(P_0/Q_0\\), no \\(P_0/Q_1\\).',
+  },
+  {
+    id: 'exfc-8d', blockId: 'E4', tag: 'E4 · Método Geométrico Rojo en Lorenz',
+    front: '[Apuntes] Si al dividir en triángulos y rectángulos el área roja debajo de la Curva de Lorenz obtienes su área total (Rojo), ¿cómo hallas el Coeficiente de Gini?',
+    back: 'Como el triángulo completo bajo la diagonal de 45° mide \\(\\frac{1}{2}\\), entonces \\(\\mathrm{Gini} = 2A = 2\\left(\\frac{1}{2} - \\mathrm{Rojo}\\right) = 1 - 2\\cdot\\mathrm{Rojo}\\).',
+    trap: 'Es geométricamente idéntico al método de trapecios de la Lectura Oficial.',
+  },
 ];

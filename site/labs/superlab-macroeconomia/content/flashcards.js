@@ -104,4 +104,17 @@ export const FLASHCARDS_MACRO = [
     back: 'Multiplicador \\(k = \\frac{1}{1 - 0.75} = 4 \\Rightarrow \\Delta DA = 200\\). El desplazamiento real suele ser menor por el <strong>efecto desplazamiento</strong>: ↑\\(Y\\) → ↑demanda de dinero → ↑\\(i\\) → ↓\\(I\\).',
     trap: 'El <em>crowding out</em> reduce el tamaño del desplazamiento de la DA respecto al multiplicador puro.',
   },
+  // Refuerzo de apuntes PIB / Deflactor Base 2018 = 100 / INPC
+  {
+    id: 'mfc-g5', blockId: 'G', tag: 'Apuntes · PIB Real vs. Crecimiento',
+    front: '¿Por qué el apunte dice que en \\(\\mathrm{PIB}_R = \\sum q_{it}p_{i0}\\) el componente \\(q_{it}\\) es «lo único que sirve» y cuáles son las dos formas equivalentes de calcular la tasa de crecimiento?',
+    back: 'Porque congelar precios en el año base (\\(p_{i0}\\)) aísla el cambio en <strong>cantidades físicas producidas</strong> (bienestar/producción real), evitando ilusión por inflación. Las dos formas equivalentes son \\(\\frac{\\mathrm{PIB}_t - \\mathrm{PIB}_{t-1}}{\\mathrm{PIB}_{t-1}}\\times 100\\) y \\((\\frac{\\mathrm{PIB}_t}{\\mathrm{PIB}_{t-1}} - 1)\\times 100\\%\\).',
+    trap: 'Si \\(\\mathrm{PIB}_R\\) pasó de 1,000 a 1,050, ambos métodos dan 5%: \\((1,050/1,000 - 1)\\times 100 = 5\\%\\).',
+  },
+  {
+    id: 'mfc-g6', blockId: 'G', tag: 'Apuntes · Deflactor 2018=100 vs. INPC',
+    front: '¿Cuánto vale el Deflactor del PIB en el año base (<code>Base, 2018 = 100</code>) y qué significa la nota «INPC: mides inflación del precio, sin producción»?',
+    back: 'El Deflactor del PIB es el índice de precios de <strong>toda la economía</strong> y en el año base siempre vale <strong>100</strong>; su inflación se mide con \\(\\frac{D_t - D_{t-1}}{D_{t-1}}\\times 100\\%\\). En cambio, el <strong>INPC</strong> evalúa solo precios de una canasta fija de consumo sin cambios en cantidades producidas.',
+    trap: 'Un bien que subió de precio pero no fue producido en México este trimestre aparece en el INPC si está en la canasta familiar, pero no en el Deflactor.',
+  },
 ];

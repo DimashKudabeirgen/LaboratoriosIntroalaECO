@@ -434,6 +434,10 @@ export const TEORIA_BLOQUES = [
       shifts: 'Imponer un impuesto pigouviano \\(t = e\\) desplaza hacia arriba la curva privada de oferta \\(\\mathrm{CMg}_P + t\\) hasta hacerla coincidir exactamente con \\(\\mathrm{CMg}_S\\).',
     },
     formulaRole: 'Costo marginal social, Pigou, Coase, Suma vertical y Recursos comunes',
+    classNote:
+      '<strong>Del pizarrón de clase (Lago de acceso abierto, costo $8 mil):</strong><br>' +
+      '• Con \\(F(n) = 24n - n^2\\) toneladas, precio $1 mil/ton y costo $8 mil/lancha: en <strong>acceso abierto</strong> entra hasta \\(\\pi_{\\text{ind}} = \\frac{F(n)}{n} - 8 = 24 - n - 8 = 0 \\implies \\mathbf{n = 16}\\) lanchas (renta neta = $0; \\(\\pi Mg_{16} = 16 - 2(16) = -16\\) mil).<br>' +
+      '• <strong>Óptimo social:</strong> \\(IMg = 24 - 2n = 8 \\implies \\mathbf{n^* = 8}\\) lanchas, beneficio máximo <strong>$64 mil</strong> y licencia óptima \\(\\tau^* = 16 - 8 = \\mathbf{\\$8\\text{ mil}}\\). Se disipa el <strong>100%</strong> de la renta no por egoísmo moral, sino porque cada lancha ignora la externalidad de congestión que impone a las demás.',
     formulaTex: '$$\\mathrm{CMg}_S(Q) = \\mathrm{CMg}_P(Q) + e \\qquad \\sum_{i=1}^N \\mathrm{BMg}_i(Q^*) = \\mathrm{CMg} \\qquad \\tau^* = \\mathrm{IMe}(n^*) - c$$',
     formulas: [
       {
@@ -570,9 +574,11 @@ export const TEORIA_BLOQUES = [
       shifts: 'Un aumento del salario \\(w\\) sube \\(CMg\\) y \\(CVP\\) hacia arriba; un alza de renta fija \\(CF\\) sube solo \\(CTP\\) sin mover \\(CMg\\). Un impuesto \\(t\\) al monopolista sube \\(CMg\\) en \\(t\\) y \\(P_m\\) en \\(t/2\\).',
     },
     classNote:
-      '<strong>De tus apuntes de clase (págs. 1–4):</strong><br>' +
+      '<strong>De tus apuntes de clase (págs. 1–4 y curvas LP):</strong><br>' +
       '• <strong>Mankiw vs. CORE (Competencia):</strong> ambos exigen precio único y muchos compradores/vendedores con libre entrada; CORE añade <strong>sin externalidades</strong> y <strong>contratos completos</strong>.<br>' +
-      '• <strong>Ejemplo \\(IMg < 0\\):</strong> pasar de \\(Q_0=100, P_0=9\\) (\\(IT=900\\)) a \\(Q_1=101, P_1=8\\) (\\(IT=808\\)) da <strong>\\(IMg = -92\\)</strong>. Planificador ante monopolio: (1) regular precios/colusiones/fusiones horizontales; (2) propiedad estatal en monopolio natural; (3) no hacer nada.',
+      '• <strong>Ejemplo \\(IMg < 0\\):</strong> pasar de \\(Q_0=100, P_0=9\\) (\\(IT=900\\)) a \\(Q_1=101, P_1=8\\) (\\(IT=808\\)) da <strong>\\(IMg = -92\\)</strong>. Planificador ante monopolio: (1) regular precios/colusiones/fusiones horizontales; (2) propiedad estatal en monopolio natural; (3) no hacer nada.<br>' +
+      '• <strong>Largo plazo (<code>CTP = CMe</code>):</strong> la envolvente de largo plazo es tangente por debajo a las curvas de corto plazo. <strong>Economías de escala</strong> (ej. CIDE: aprendizaje y reparto del gasto operativo) → tramo plano constante → <strong>deseconomías de escala</strong> (ej. UNAM: costos administrativos, I+D y marketing crecientes).<br>' +
+      '• <strong>Mark-up y elasticidad punto en monopolio:</strong> el monopolio siempre opera donde la demanda es <strong>elástica</strong> (\\(|\\varepsilon_d| > 1\\)); desde \\(\\varepsilon_d = \\left|\\frac{\\Delta\\%Q}{\\Delta\\%P}\\right| = \\left|\\frac{Q_1-Q_0}{P_1-P_0}\\cdot\\frac{P_0}{Q_0}\\right| = \\left|\\frac{dQ^d}{dP}\\cdot\\frac{P^{\\text{monop}}}{Q^{\\text{monop}}}\\right|\\) se evalúa \\(\\frac{P^{\\text{monop}} - CMg}{P^{\\text{monop}}} = \\frac{1}{|\\varepsilon_d|}\\). <em>Ojo de apunte:</em> evalúa el cociente en el punto base \\(P_0/Q_0\\) (evita el lapsus manual \\(P_0/Q_1\\)).',
     formulaRole: 'Costos y cierre, Monopolio lineal, Lerner, Monopsonio e IHH',
     formulaTex: '$$P = CMg \\ge \\min CVP \\qquad IMg(Q_m) = CMg(Q_m) \\qquad \\frac{P_m - CMg}{P_m} = \\frac{1}{|\\varepsilon_d|} \\qquad \\mathrm{IHH} = \\sum_{i=1}^n s_i^2$$',
     formulas: [
@@ -705,9 +711,10 @@ export const TEORIA_BLOQUES = [
       shifts: 'Transferencias progresivas o suma igual +\\(c\\) elevan la curva hacia la diagonal; un impuesto proporcional no mueve ni un milímetro la curva de Lorenz.',
     },
     classNote:
-      '<strong>De la Lectura Oficial de Desigualdad 2026 (sustitutiva de clase):</strong><br>' +
+      '<strong>De la Lectura Oficial de Desigualdad 2026 y apunte geométrico:</strong><br>' +
       '• <strong>Contabilidad vs. Causalidad (INEGI 2024):</strong> con transferencias el Gini es 0.391 y contablemente sin ellas sería 0.450, pero esa resta asume que nadie trabajaría o ahorraría distinto sin transferencias.<br>' +
-      '• <strong>Trampa del Hogar E (Ej. 4):</strong> hogar urbano con $2,400 por persona (&lt; LPEI $2,590.61) y <strong>1 carencia</strong> está en pobreza <strong>moderada</strong>, pues extrema exige 3+ carencias.',
+      '• <strong>Trampa del Hogar E (Ej. 4):</strong> hogar urbano con $2,400 por persona (&lt; LPEI $2,590.61) y <strong>1 carencia</strong> está en pobreza <strong>moderada</strong>, pues extrema exige 3+ carencias.<br>' +
+      '• <strong>Descomposición geométrica equivalente en Lorenz:</strong> graficando proporción acumulada de población (\\(X\\)) vs. riqueza (\\(Y\\)) en \\([0,1]\\), puedes descomponer la zona bajo la curva (\\(B\\) o área roja) en triángulos y rectángulos elementales (\\(A+B+C+\\dots\\)): \\(\\mathrm{Gini} = 2\\left(\\frac{1}{2} - \\text{Rojo}\\right)\\), idéntico a la fórmula de trapecios.',
     formulaRole: 'Gini por trapecios, Factor CORE, Matriz INEGI y Brechas',
     formulaTex: '$$G_{\\text{Lorenz}} = \\frac{A}{A + B} = 2A \\qquad G_{\\text{CORE}} = G_{\\text{Lorenz}} \\cdot \\frac{n}{n - 1}$$',
     formulas: [

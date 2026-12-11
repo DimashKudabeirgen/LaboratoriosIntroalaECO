@@ -154,4 +154,29 @@ export const FLASHCARDS_MICRO = [
     back: 'Porque combina el <strong>bienestar económico</strong> (ingreso respecto a líneas de pobreza) con <strong>6 derechos sociales</strong> (educación, salud, seguridad social, vivienda, servicios básicos y alimentación).',
     trap: 'Un hogar puede tener ingreso arriba de la línea pero ser vulnerable por carencias sociales.',
   },
+  // Refuerzo de pizarrones y apuntes de clase
+  {
+    id: 'fc-d4',
+    blockId: 'D',
+    tag: 'Pizarrón · Acceso abierto',
+    front: 'En el lago \\(F(n) = 24n - n^2\\) con costo $8 mil por lancha, ¿cuánto vale la renta en acceso libre vs. el óptimo social y por qué se disipa el 100%?',
+    back: 'En acceso libre entran <strong>16 lanchas</strong> (\\(24 - n - 8 = 0\\)) y la renta es <strong>$0</strong> (\\(\\pi Mg_{16} = -16\\) mil). En el óptimo social \\(IMg = 24 - 2n = 8\\) entran <strong>8 lanchas</strong> con renta máxima de <strong>$64 mil</strong> (licencia \\(\\tau^* = \\$8\\) mil). Se disipa todo porque cada lancha ignora la congestión que impone a las demás, no por egoísmo moral.',
+    trap: 'No confundir \\(IMe = 24 - n\\) (regla de entrada privada) con \\(IMg = 24 - 2n\\) (regla social).',
+  },
+  {
+    id: 'fc-e4',
+    blockId: 'E',
+    tag: 'Apuntes · Costos LP y Lerner',
+    front: '¿Cómo se relacionan la envolvente <code>CTP = CMe</code> de largo plazo (ej. CIDE vs. UNAM) y la elasticidad punto en la regla de Mark-up del monopolio?',
+    back: 'La envolvente LP es tangente por debajo a las curvas CP: economías de escala (aprendizaje/reparto operativo, ej. <strong>CIDE</strong>), tramo plano constante y deseconomías de escala (costos administrativos, I+D y marketing, ej. <strong>UNAM</strong>). El monopolio opera siempre donde \\(|\\varepsilon_d| = |\\frac{dQ^d}{dP}\\frac{P_0}{Q_0}| > 1\\) para fijar margen \\(\\frac{P_m - CMg}{P_m} = \\frac{1}{|\\varepsilon_d|}\\).',
+    trap: 'Al derivar la elasticidad punto no uses \\(P_0/Q_1\\): siempre evalúa en \\(P_0/Q_0\\) del punto de equilibrio.',
+  },
+  {
+    id: 'fc-f4',
+    blockId: 'F',
+    tag: 'Apuntes · Lorenz geométrica',
+    front: '¿Cómo se calcula el coeficiente de Gini con el método geométrico del área roja bajo la curva de Lorenz?',
+    back: 'En el cuadrado unitario \\([0,1]\\times[0,1]\\), el triángulo bajo la diagonal de 45° mide \\(\\frac{1}{2}\\). Si descompones el área roja bajo la curva en triángulos y rectángulos, entonces \\(\\mathrm{Gini} = 2\\left(\\frac{1}{2} - \\text{Rojo}\\right)\\), resultado equivalente al método de trapecios.',
+    trap: 'Recuerda multiplicar por 2 la diferencia \\(\\frac{1}{2} - \\text{Rojo}\\), no usar solo esa resta.',
+  },
 ];

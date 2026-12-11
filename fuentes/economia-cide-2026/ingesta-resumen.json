@@ -75,5 +75,37 @@
       "pages": 9,
       "extracted": "lecturas-y-nuevos/Examen_Parcial2_VersionB_Soluciones.md"
     }
+  ],
+  "pizarrones_y_apuntes_imagenes_dic2026": [
+    {
+      "files": ["pizarron1.jpeg", "pizarron2.jpeg", "pizarron3.jpeg", "pizarron4.jpeg", "pizarron6.jpeg", "pizarron7.jpeg"],
+      "topic": "Recursos comunes: Lago F(n)=24n-n^2 con costo $8 mil, n=16, n*=8, piMg_16=-16 y pregunta #4",
+      "blocks": ["Examen E1", "Micro D"],
+      "extracted": "lecturas-y-nuevos/pizarrones_y_apuntes_dic2026.md"
+    },
+    {
+      "files": ["apuntesitos2.jpeg"],
+      "topic": "Costos medios de largo plazo (CTP=CMe), economias (CIDE) y deseconomias (UNAM) de escala",
+      "blocks": ["Examen E2", "Micro E"],
+      "extracted": "lecturas-y-nuevos/pizarrones_y_apuntes_dic2026.md"
+    },
+    {
+      "files": ["pizarron5.jpeg", "apuntesitos3.jpeg"],
+      "topic": "Monopolio mark-up de Lerner, derivacion de elasticidad punto y Deflactor Base 2018=100",
+      "blocks": ["Examen E3", "Micro E", "Examen E5", "Macro G"],
+      "extracted": "lecturas-y-nuevos/pizarrones_y_apuntes_dic2026.md"
+    },
+    {
+      "files": ["apuntesitos.jpeg"],
+      "topic": "Curva de Lorenz y descomposicion geometrica de area roja para Gini = 2(1/2 - Rojo)",
+      "blocks": ["Examen E4", "Micro F"],
+      "extracted": "lecturas-y-nuevos/pizarrones_y_apuntes_dic2026.md"
+    },
+    {
+      "files": ["apuntesitos1.jpeg"],
+      "topic": "PIB nominal/real, dos formas de tasa de crecimiento, Deflactor Base 2018=100 vs INPC sin produccion",
+      "blocks": ["Examen E5", "Examen E6", "Macro G"],
+      "extracted": "lecturas-y-nuevos/pizarrones_y_apuntes_dic2026.md"
+    }
   ]
 }
